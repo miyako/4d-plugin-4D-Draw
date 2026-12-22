@@ -212,8 +212,11 @@ Found and fixed on the way:
 ## 8. PDF pages
 
 Branch `draw-pdf` adds two commands, a panel, two DrawKit functions and a tutorial lesson
-([design](design/pdf-background.md)). Written and tested on macOS. GitHub's
-Windows build passes the native and tool4d tests. Nobody has looked at it on a Windows screen.
+([design](design/pdf-background.md)). Written on macOS, then built and checked on Windows on 23 December 2026
+(4D 21.2, 200%, ARM computer with x64 emulation).
+
+One fix in shared code, so **test macOS again**: after a password, the larger panel is in the middle
+of the area again (`pdfCentre`); it was placed for the size of the password panel.
 
 Configuration downloads a second pinned archive, PDFium (`Draw/cmake/Pdfium.cmake`, SHA-256 checked).
 Set `PDFIUM_ARCHIVE_DIR` to build offline. The build copies `pdfium.dll` next to `Draw.4DX`, and next to
@@ -222,16 +225,18 @@ Set `PDFIUM_ARCHIVE_DIR` to build offline. The build copies `pdfium.dll` next to
 **The output folder changed** from `Plugins/Draw.bundle` to `Plugins/Draw`, where the release pipeline looks. Delete the old
 `Draw/Draw-test/Plugins/Draw.bundle` on your computer, or 4D finds the plugin twice.
 
-- [x] It builds on GitHub's Windows computer.
-- [ ] It builds on yours, into the new folder, and 4D loads it from there.
-- [ ] After the build and with everything committed, this works: `python scripts/package.py stage --platform windows --output .package-inputs`.
-- [ ] All checks of section 2 pass, interpreted and compiled. New: seven tests `pdf_…` in `draw_tests`, a part of `cli.py`, `test_pdf` in 4D.
+- [x] It builds, on GitHub's Windows computer and on this one, and 4D loads it from the new folder.
+- [x] After the build and with everything committed, this works: `python scripts/package.py stage --platform windows --output .package-inputs`.
+- [x] All checks of section 2 pass, interpreted and compiled, and also without a data file.
 - [x] `pdfium.dll` imports system DLLs only: `KERNEL32`, `ADVAPI32`, `GDI32`, `USER32`.
-- [ ] Tutorial: 34 steps in tool4d, 35 in 4D. Look at lesson 12.
-- [ ] In a form, **File > Place PDF Page…**: the file dialog, the preview, a page number, and a protected file
-      (`Draw/tests/documents/locked.pdf`, password `open sesame`). Also a path with Japanese letters.
-- [ ] Drag a rectangle around shapes that lie on the locked page: they get selected. A click selects the page.
-- [ ] Remove `pdfium.dll`: error 69 for PDF pages, everything else works.
-- [ ] Print a drawing with a page behind it.
+- [x] Tutorial: 34 steps in tool4d, 35 in 4D, with lesson 12.
+- [x] In a 4D form, driven by a script: the real file dialog, a path with Japanese letters, `locked.pdf` with its
+      password, the preview, the arrow to page 2 of 3, and Cancel.
+- [x] Real mouse input in the same form: a rectangle around shapes on the locked page selects them and not the page.
+      A click selects the page.
+- [x] Without `pdfium.dll`: error 69 for PDF pages, all other tests pass.
+- [x] Lesson 12 on Microsoft Print to PDF: the page lies behind the see-through rooms, on white paper.
+- [ ] A customer's plan or scan, and paper.
+- [ ] The same page on macOS and Windows, compared (test 6 of the design).
 
 The release pipeline ships this library since `bundle_libraries` was added: see "In the release" in the design.

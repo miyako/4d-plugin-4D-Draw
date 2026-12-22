@@ -19,6 +19,7 @@ void EditorImpl::closePdf() {
     if (pdfTexture) removeTexture(pdfTexture);
     pdfTexture = 0;
     pdfShown = 0;
+    pdfCentre = 0;
     pdf.reset();
 }
 
@@ -104,6 +105,7 @@ bool EditorImpl::applyPdf() {
         pdf->pages = std::move(r.value);
         message.clear();
         panelNew = true;                                               // larger now: in the middle again
+        pdfCentre = 3;
         frames = std::max(frames, 3);
         return false;
     }

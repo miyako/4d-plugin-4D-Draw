@@ -509,7 +509,9 @@ void EditorImpl::drawPanel() {
     double w0 = std::min(width - 16, (wide ? 2 * column + 20 : panel == 7014 ? std::max(column, 430.0) : panel == 4024 ? std::max(column, 480.0) : panel == 4025 ? std::max(column, 360.0) : panel == 5006 || panel == 1001 || panel == 4017 ? std::max(column, 300.0) : column) + 24);
     ImGui::SetNextWindowSizeConstraints({float(w0 * scale), 0}, {float(w0 * scale), most.y});
     bool aside = panel == 4025;                                   // the drawing shows the style while it is chosen
-    if (panelNew) { ImGui::SetNextWindowPos({float(width * scale) * (aside ? 1.f : 0.5f), float(height * scale / 2)}, ImGuiCond_Always, {aside ? 1.f : 0.5f, 0.5f}); ImGui::SetNextWindowFocus(); }
+    if (panelNew || pdfCentre > 0) ImGui::SetNextWindowPos({float(width * scale) * (aside ? 1.f : 0.5f), float(height * scale / 2)}, ImGuiCond_Always, {aside ? 1.f : 0.5f, 0.5f});
+    if (panelNew) ImGui::SetNextWindowFocus();
+    if (pdfCentre > 0) --pdfCentre;
     if (!aside) ImGui::GetBackgroundDrawList()->AddRectFilled({0, 0}, {float(width * scale), float(height * scale)}, IM_COL32(0, 0, 0, 40));
     bool open = true, ok = false, cancel = false;
     ImGui::Begin((title() + "###panel").c_str(), &open, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);

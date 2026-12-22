@@ -17,7 +17,7 @@ All 152 commands, the editor, [styles, connectors and live data](manual/08-style
 
 `python3 tools/package_local.py` makes a macOS package signed with a Developer ID. The last one includes everything above, and tool4d places PDF pages with it. It is **not notarized**, so Gatekeeper rejects a downloaded copy. The Build workflow notarizes.
 
-## Works on Windows, without PDF pages
+## Works on Windows
 
 Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 21.2, on an ARM computer that runs the x64 code in emulation:
 
@@ -27,13 +27,13 @@ Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 
 | `run_4d_tests.py`, interpreted and compiled | pass |
 | `run_gui_tests.py` | 7 of 7 |
 | Imports of `Draw.4DX` | system DLLs only |
-| Tutorial | 32 steps in tool4d, 33 in 4D |
+| Tutorial | 34 steps in tool4d, 35 in 4D |
 | Styles, Data and Connector panels, in five languages | no cut-off text |
+| **File > Place PDF Page…** in a form: file dialog, password, pages, selection | works |
 | Print to Microsoft Print to PDF, as a form and with `DR PRINT` | looks right |
 
 ## Not done
 
-- **PDF pages on Windows, by hand.** They build and pass the native and tool4d tests on GitHub. The rest is in the [handover](WINDOWS-HANDOVER.md#8-pdf-pages).
 - **Enrollment for Windows signing.** Proposed in [4d-windows-signing#146](https://github.com/miyako/4d-windows-signing/pull/146). Merge it after `release.yml` is on `main`.
 - **Windows, by hand.** 100% and 150% scaling, a display of another scale, the Microsoft IME, a real printer, keyboard menus, a computer without Visual Studio, 4D 21.3 and a real x64 processor. See the [handover](WINDOWS-HANDOVER.md#6-done-means).
 - **Speed on Windows.** 1,000 card objects take 58 ms to draw, not 33, on the emulating ARM computer. Not measured on a real x64 processor.
@@ -43,7 +43,7 @@ Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 
 
 ## Not tested
 
-- The file dialog of **File > Place PDF Page…** in 4D: the panel was tested with `drawctl`
+- The file dialog of **File > Place PDF Page…** in 4D on macOS: the panel was tested with `drawctl`. On Windows it works
 - PDF plans and scans from customers: the test files were made for the test
 - PDF pages on macOS 11 and 12
 - An Intel Mac: the Intel code ran through Rosetta

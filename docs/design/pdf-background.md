@@ -1,7 +1,6 @@
 # PDF page as a background
 
-Status: **implemented and tested on macOS**, branch `draw-pdf`, 23 December 2026. On Windows it builds and
-passes the automated checks on GitHub; checks by hand are open.
+Status: **implemented and tested on macOS and Windows**, branch `draw-pdf`, 23 December 2026.
 
 A floor plan, a site map or a form often arrives as a PDF. This design places one page of it in a
 drawing, as a locked picture at the back. People then draw on top and connect their shapes to records
@@ -153,7 +152,7 @@ notarized: only the Build workflow can do that.
 ## Tests
 
 1 to 5, 7 and 8 pass on macOS: `Draw/tests/pdf.cpp`, `Draw/tests/cli.py` and `test_pdf` in 4D. 8 was tried with `drawctl`.
-Open: 6, and 9, which needs a notarized release.
+1 to 5, 7 and 8 also pass on Windows. Open: 6, which compares both, and 9, which needs a notarized release.
 
 | | Test | Expected |
 |:--|:--|:--|

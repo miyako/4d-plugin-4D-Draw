@@ -155,6 +155,7 @@ struct EditorImpl {
     unsigned long long pdfTexture = 0;
     double pdfWidth = 0, pdfHeight = 0;                       // of the preview, in points
     bool pdfRetry = false;
+    int pdfCentre = 0;                                        // frames until the size of the larger panel is known
     int pdfShown = 0;                                         // the page in the preview
     void pdfRows();
     bool applyPdf();
