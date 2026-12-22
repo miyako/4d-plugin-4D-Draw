@@ -113,6 +113,11 @@ def lines():  # C2, C3, C4
         code, out, _ = run("exec", "--root", root, data="\n".join(json.dumps({"id": i, "cmd": c, "args": a}) for i, (c, a) in enumerate(requests)).encode())
     answers = [json.loads(x) for x in out.splitlines()]
     check([a.get("error") for a in answers[1:3]] == [-54, -54], f"outside the root: {answers[1:3]}")
+    with tempfile.TemporaryDirectory() as folder:  # without --root: the current folder, for files that do not exist yet
+        save = lambda i, p: json.dumps({"id": i, "cmd": "DR SAVE DOCUMENT", "args": [1, p, "", 0]})
+        r = subprocess.run([str(Path(TOOL).resolve()), "exec"], input="\n".join([json.dumps({"id": 0, "cmd": "DR New offscreen area", "args": []}), save(1, "new.4dw"), save(2, "../new.4dw")]).encode(),
+                           capture_output=True, timeout=60, cwd=folder)
+        check([json.loads(x).get("error") for x in r.stdout.splitlines()] == [0, 0, -54] and (Path(folder) / "new.4dw").exists(), f"relative paths: {r.stdout}")
     for a in answers + faults:
         check(valid(a, SCHEMA, SCHEMA), f"response schema: {json.dumps(a)[:200]}")
 

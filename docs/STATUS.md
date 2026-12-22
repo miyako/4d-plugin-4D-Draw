@@ -17,9 +17,7 @@ All 150 commands, the editor, [styles, connectors and live data](manual/08-style
 
 `python3 tools/package_local.py` makes a macOS package signed with a Developer ID. The last one was made before the additions. It is **not notarized**, so Gatekeeper rejects a downloaded copy. The Build workflow notarizes.
 
-## Works on Windows, without the additions
-
-**Styles, connectors and live data have not been built or run on Windows.** See the [handover](WINDOWS-HANDOVER.md#7-next-styles-connectors-and-live-data). The results below are for the code before them.
+## Works on Windows
 
 Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 21.2, on an ARM computer that runs the x64 code in emulation:
 
@@ -29,12 +27,14 @@ Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 
 | `run_4d_tests.py`, interpreted and compiled | pass |
 | `run_gui_tests.py` | 7 of 7 |
 | Imports of `Draw.4DX` | system DLLs only |
-| Tutorial | 28 steps in tool4d, 29 in 4D |
+| Tutorial | 32 steps in tool4d, 33 in 4D |
+| Styles, Data and Connector panels, in five languages | no cut-off text |
 | Print to Microsoft Print to PDF, as a form and with `DR PRINT` | looks right |
 
 ## Not done
 
 - **Windows, by hand.** 100% and 150% scaling, a display of another scale, the Microsoft IME, a real printer, keyboard menus, a computer without Visual Studio, 4D 21.3 and a real x64 processor. See the [handover](WINDOWS-HANDOVER.md#6-done-means).
+- **Speed on Windows.** 1,000 card objects take 58 ms to draw, not 33, on the emulating ARM computer. Not measured on a real x64 processor.
 - **A release.** Nothing is published. The site is built, not deployed.
 - **Translations** of the editor and the brochure have not been read by native speakers.
 - **`draw_export`**, in the migration guide, has not been run in 4D 2004.

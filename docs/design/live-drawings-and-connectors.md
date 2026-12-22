@@ -1,6 +1,6 @@
 # Live drawings and connectors
 
-Design for 4D Draw 1.1. Status: **implemented and tested on macOS**, not yet on Windows. 23 December 2026.
+Design for 4D Draw 1.1. Status: **implemented and tested on macOS and Windows**. 23 December 2026.
 
 Where the plugin differs from this design, [the manual](../manual/08-styles-connectors-data.md) is right:
 

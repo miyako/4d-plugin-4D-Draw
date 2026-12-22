@@ -67,9 +67,11 @@ Err writeFile(const std::string& path, const Bytes& b) {
     return ok ? Err::permission : Err::io;
 }
 bool inside(const fs::path& root, const fs::path& file) {
-    std::error_code e;
-    fs::path r = fs::weakly_canonical(root, e), f = fs::weakly_canonical(file.is_absolute() ? file : root / file, e);
-    if (e) return false;
+    // Absolute first: for a relative path to a new file, Visual C++ gives back a relative path.
+    std::error_code e, e2, e3;
+    fs::path base = fs::absolute(root, e);
+    fs::path r = fs::weakly_canonical(base, e2), f = fs::weakly_canonical(file.is_absolute() ? file : base / file, e3);
+    if (e || e2 || e3) return false;
     auto [a, b] = std::mismatch(r.begin(), r.end(), f.begin(), f.end());
     (void)b;
     return a == r.end() || (std::next(a) == r.end() && a->empty());

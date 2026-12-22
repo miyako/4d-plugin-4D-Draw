@@ -188,14 +188,23 @@ Report anything you could not do. A build that succeeds is not a test that passe
 - `test_manual` and `test_migration` run as part of `test_all`.
 - The words "in preparation" are gone from the site, the brochures and the READMEs, because the Windows build passed.
 
-## 7. Next: styles, connectors and live data
+## 7. Styles, connectors and live data
 
 Branch `draw-1.1.0` adds two commands, file version 2, a connector tool and three panels. It was written and tested on
-macOS. **Nothing of it has been built or run on Windows.** Shared code changed in `core`, `render`, `ui` and `cli`; nothing in `HostWin.cpp`.
+macOS, then built and checked on Windows on 23 December 2026 (4D 21.2, 200%, ARM computer with x64 emulation).
 
-1. Build, then run all checks of section 2. New: `test_extensions` in 4D, and `format2` and `editor` in `Draw/tests/cli.py`.
-   `run_4d_tests.py --compiled` now compiles DrawKit too.
-2. Run the tutorial: 32 steps in tool4d.
-3. Print `lesson11_styles` to Microsoft Print to PDF. Windows prints pixels, so shadows and see-through fills must sit on white paper, without a black or grey box.
-4. Drag a connected box in the editor at 200%: the lines follow without lag. `draw_tests drawing_speed` prints times for 1,000 objects; the goal is 33 ms, and an Apple silicon Mac needs about 30 ms for cards.
-5. Open **Object > Styles**, **Data** and **Connector** in all five languages: no cut-off text.
+- [x] It builds without changes, and all checks of section 2 pass, interpreted and compiled.
+- [x] Tutorial: 32 steps in tool4d, 33 in 4D.
+- [x] `lesson11_styles` on Microsoft Print to PDF: shadows and see-through fills sit on white paper.
+- [x] **Styles**, **Data** and **Connector** in all five languages, rendered with `drawctl`: no cut-off text.
+- [x] A line follows a dragged box, in `drawctl` at 200%: 5.5 ms for each move with two boxes.
+- [ ] The same drag by hand, in a 4D form.
+- [ ] Speed goal of 33 ms for 1,000 objects. `draw_tests drawing_speed` took 58 ms for cards, 65 ms for oval cards,
+      32 ms for glass and 35 ms for oval glass; classic and flat took 6 to 22 ms. The computer emulates x64: measure on a real one.
+
+Found and fixed on the way:
+
+- `drawctl exec` without `--root` refused every new file with a relative path (error -54), so `tools/render_images.py`
+  could not work on Windows. See `inside()` in `cli/Files.cpp`.
+- The Build and Test workflow runs tool4d with `--dataless`. `test_all` now skips what needs a record there:
+  `test_records`, `test_references`, `manual_bind` and a part of `test_extensions`. `run_4d_tests.py` still runs everything.

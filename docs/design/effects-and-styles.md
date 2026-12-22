@@ -1,6 +1,6 @@
 # Effects and styles
 
-Design for 4D Draw 1.1. Status: **implemented and tested on macOS**, not yet on Windows. 23 December 2026.
+Design for 4D Draw 1.1. Status: **implemented and tested on macOS and Windows**. 23 December 2026.
 It shares file format 2 and `DR SET OBJECT` with
 [live drawings and connectors](live-drawings-and-connectors.md).
 
