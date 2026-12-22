@@ -1,6 +1,19 @@
 {
   "build_dir": "Draw/build",
   "bundle_identifier": "com.4d.draw",
+  "bundle_libraries": [
+    {
+      "component": "pdfium",
+      "macos": {
+        "name": "libpdfium.dylib",
+        "sha256": "9add619361feab85101e50fcfb7518047bd3e31975d75a8866c8a769df0a3e27"
+      },
+      "windows": {
+        "name": "pdfium.dll",
+        "sha256": "11d98455fb929224ae006ee7ff4166acd8e251a76bd258938e8baf8a4458d710"
+      }
+    }
+  ],
   "bundle_resources": [
     "Internal Components"
   ],

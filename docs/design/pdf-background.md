@@ -1,7 +1,7 @@
 # PDF page as a background
 
-Status: **implemented and tested on macOS**, branch `draw-pdf`, 23 December 2026. Not built on Windows yet. A release
-needs a [change in the shared pipeline](#before-a-release) first.
+Status: **implemented and tested on macOS**, branch `draw-pdf`, 23 December 2026. On Windows it builds and
+passes the automated checks on GitHub; checks by hand are open.
 
 A floor plan, a site map or a form often arrives as a PDF. This design places one page of it in a
 drawing, as a locked picture at the back. People then draw on top and connect their shapes to records
@@ -130,17 +130,15 @@ All were made for the test. **No customer's plan or scan has been tried.**
 **Chosen: a separate file.** On macOS it is `Draw.bundle/Contents/Frameworks/libpdfium.dylib`, on Windows
 `pdfium.dll` next to `Draw.4DX`. The macOS library needs macOS 13, the rest of the plugin macOS 11.
 
-### Before a release
+### In the release
 
-The Build workflow can't make a complete package yet. Its scripts are generated, so the change belongs in the
-skills repository, not here:
+`.github/plugin-pipeline.json` declares the library as a [bundle library](../plugin-pipeline.md), with the SHA-256 of
+both files. The scripts accept only these bytes, sign `libpdfium.dylib` before the bundle, and put `pdfium.dll` next to
+`Draw.4DX`. `pdfium.dll` itself is not signed: the central service signs `Draw.4DX` only. When PDFium is updated, change
+the sums there and in `Pdfium.cmake`.
 
-- `scripts/package.py` accepts an exact list of files in `Draw.bundle`. Both libraries must be allowed in it,
-  and brought along from the build jobs.
-- `scripts/sign-package.sh` signs the plugin and the components' libraries. It must also sign
-  `libpdfium.dylib`, before the bundle, or Apple's notarization rejects the package. On Windows, sign `pdfium.dll` too.
-
-`tools/package_local.py` already does this for a local macOS package.
+A package was made and signed this way on macOS, with a stand-in for `Draw.4DX`, and passes the 4D tests. It was not
+notarized: only the Build workflow can do that.
 
 ## Risks
 
@@ -155,7 +153,7 @@ skills repository, not here:
 ## Tests
 
 1 to 5, 7 and 8 pass on macOS: `Draw/tests/pdf.cpp`, `Draw/tests/cli.py` and `test_pdf` in 4D. 8 was tried with `drawctl`.
-Open: 6 needs Windows, 9 needs the pipeline.
+Open: 6, and 9, which needs a notarized release.
 
 | | Test | Expected |
 |:--|:--|:--|

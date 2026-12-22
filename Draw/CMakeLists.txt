@@ -134,7 +134,7 @@ if(DRAW_BUILD_PLUGIN)
     set(CLOSURE "$<TARGET_FILE:Draw>")
     draw_copy_pdfium(Draw "$<TARGET_BUNDLE_CONTENT_DIR:Draw>/Frameworks")
   else()
-    set(contents "${PLUGINS}/Draw.bundle/Contents")
+    set(contents "${PLUGINS}/Draw/Contents")              # where the pipeline looks; it packs Draw.bundle
     add_library(Draw SHARED ${PLUGIN} "${SDK}/4DPluginAPI.c" src/cli/Files.cpp "${GENERATED}/icu.rc")
     set_target_properties(Draw PROPERTIES PREFIX "" SUFFIX ".4DX"
       RUNTIME_OUTPUT_DIRECTORY "${contents}/Windows64" RUNTIME_OUTPUT_DIRECTORY_DEBUG "${contents}/Windows64"

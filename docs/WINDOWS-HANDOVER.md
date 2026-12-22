@@ -50,7 +50,7 @@ cmake -S Draw -B Draw/build -A x64
 cmake --build Draw/build --config Release --parallel
 ```
 
-The result is `Draw/Draw-test/Plugins/Draw.bundle/Contents/Windows64/Draw.4DX`. Configuration
+The result is `Draw/Draw-test/Plugins/Draw/Contents/Windows64/Draw.4DX`. Configuration
 downloads the pinned Skia archive and checks its SHA-256. Set `SKIA_ARCHIVE_DIR` to build offline.
 
 Look here first if the build fails:
@@ -212,15 +212,21 @@ Found and fixed on the way:
 ## 8. PDF pages
 
 Branch `draw-pdf` adds two commands, a panel, two DrawKit functions and a tutorial lesson
-([design](design/pdf-background.md)). Written and tested on macOS. **Never built on Windows.**
+([design](design/pdf-background.md)). Written and tested on macOS. GitHub's
+Windows build passes the native and tool4d tests. Nobody has looked at it on a Windows screen.
 
 Configuration downloads a second pinned archive, PDFium (`Draw/cmake/Pdfium.cmake`, SHA-256 checked).
 Set `PDFIUM_ARCHIVE_DIR` to build offline. The build copies `pdfium.dll` next to `Draw.4DX`, and next to
 `drawctl.exe` and `draw_tests.exe`. The plugin loads it on first use, so it is not in the imports of `Draw.4DX`.
 
-- [ ] It builds. Look first at the Windows part of `Draw/src/render/Pdf.cpp` (`LoadLibraryExW`) and the `pdf` file type in `SdkHost.cpp`.
+**The output folder changed** from `Plugins/Draw.bundle` to `Plugins/Draw`, where the release pipeline looks. Delete the old
+`Draw/Draw-test/Plugins/Draw.bundle` on your computer, or 4D finds the plugin twice.
+
+- [x] It builds on GitHub's Windows computer.
+- [ ] It builds on yours, into the new folder, and 4D loads it from there.
+- [ ] After the build and with everything committed, this works: `python scripts/package.py stage --platform windows --output .package-inputs`.
 - [ ] All checks of section 2 pass, interpreted and compiled. New: seven tests `pdf_…` in `draw_tests`, a part of `cli.py`, `test_pdf` in 4D.
-- [ ] `dumpbin /dependents` on `pdfium.dll`: system DLLs only.
+- [x] `pdfium.dll` imports system DLLs only: `KERNEL32`, `ADVAPI32`, `GDI32`, `USER32`.
 - [ ] Tutorial: 34 steps in tool4d, 35 in 4D. Look at lesson 12.
 - [ ] In a form, **File > Place PDF Page…**: the file dialog, the preview, a page number, and a protected file
       (`Draw/tests/documents/locked.pdf`, password `open sesame`). Also a path with Japanese letters.
@@ -228,4 +234,4 @@ Set `PDFIUM_ARCHIVE_DIR` to build offline. The build copies `pdfium.dll` next to
 - [ ] Remove `pdfium.dll`: error 69 for PDF pages, everything else works.
 - [ ] Print a drawing with a page behind it.
 
-The release pipeline does not know this library yet. See "Before a release" in the design.
+The release pipeline ships this library since `bundle_libraries` was added: see "In the release" in the design.

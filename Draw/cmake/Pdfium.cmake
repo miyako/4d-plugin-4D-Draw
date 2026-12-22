@@ -1,5 +1,6 @@
 # PDFium, for Place PDF Page. A shared library, loaded on first use: see src/render/Pdf.cpp.
-# To update: take the newest release, change TAG and the four SHA-256 sums, and run all tests.
+# To update: take the newest release, change TAG and the SHA-256 sums of the archives here and of the
+# libraries in .github/plugin-pipeline.json (bundle_libraries), and run all tests.
 set(PDFIUM_TAG "8218")
 set(PDFIUM_BASE "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F${PDFIUM_TAG}")
 set(PDFIUM_SHA_mac-univ  e024ecf4dbfaaee032266bfafd58fdc297a972e57968e3f89e60ba73e607d497)

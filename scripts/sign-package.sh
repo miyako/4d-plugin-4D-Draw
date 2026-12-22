@@ -122,8 +122,8 @@ notarize() {
     python3 scripts/release_checks.py notarization --report "$report"
 }
 
-# Components' Apple silicon libraries, signed like the plugin (the ZIP and DMG notarize them).
-python3 scripts/package.py component-libraries --payload "$PAYLOAD" > "$SIGNING_TEMP/libraries"
+# Libraries in the bundle and in components, signed like the plugin (the ZIP and DMG notarize them).
+python3 scripts/package.py signable-libraries --payload "$PAYLOAD" > "$SIGNING_TEMP/libraries"
 while IFS= read -r -d '' LIBRARY; do
     codesign --force --timestamp --options runtime --keychain "$KEYCHAIN_PATH" --sign "$IDENTITY" "$LIBRARY"
     codesign --verify --strict "$LIBRARY"

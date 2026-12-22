@@ -427,6 +427,25 @@ class PipelineGenerationTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "bundle_resources|schema-1"):
                 generator.render({**self.config, "bundle_resources": value}, root=self.fixture)
 
+    def test_bundle_libraries_need_a_declared_component(self):
+        dependencies = {
+            "profile": "static", "windows": "none", "notices_dir": "THIRD-PARTY-NOTICES",
+            "allowed_licenses": ["MIT"], "copyleft_acknowledged": [],
+            "components": {"helper": {"license": "MIT", "notice": "helper.txt", "platforms": ["macos", "windows"]}}}
+        entry = {"component": "helper", "macos": {"name": "libhelper.dylib", "sha256": "a" * 64},
+                 "windows": {"name": "helper.dll", "sha256": "b" * 64}}
+        config = {**self.config, "dependencies": dependencies, "bundle_libraries": [entry]}
+        files = generator.render(config, root=self.fixture)
+        self.assertEqual(json.loads(files[".github/plugin-pipeline.json"])["bundle_libraries"], [entry])
+        for value in (None, "helper", [1], [entry, entry], [{**entry, "component": "other"}],
+                      [{"component": "helper", "macos": entry["macos"]}],
+                      [{**entry, "windows": {"name": "helper.exe", "sha256": "b" * 64}}],
+                      [{**entry, "macos": {"name": "libhelper.dylib", "sha256": "A" * 64}}]):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "bundle_libraries"):
+                generator.render({**config, "bundle_libraries": value}, root=self.fixture)
+        with self.assertRaisesRegex(ValueError, "bundle_libraries"):
+            generator.render({**config, "dependencies": []}, root=self.fixture)
+
     def test_components_compile_and_ignore_outputs(self):
         config = {**self.config, "components": ["Component/Kit"]}
         files = generator.render(config, root=self.fixture)

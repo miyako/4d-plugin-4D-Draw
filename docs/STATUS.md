@@ -33,8 +33,8 @@ Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 
 
 ## Not done
 
-- **PDF pages on Windows.** Not built there yet. See the [handover](WINDOWS-HANDOVER.md#8-pdf-pages).
-- **PDF pages in a release.** The Build workflow can't package and sign the PDFium library yet. See the [design](design/pdf-background.md#before-a-release).
+- **PDF pages on Windows, by hand.** They build and pass the native and tool4d tests on GitHub. The rest is in the [handover](WINDOWS-HANDOVER.md#8-pdf-pages).
+- **Enrollment for Windows signing.** Proposed in [4d-windows-signing#146](https://github.com/miyako/4d-windows-signing/pull/146). Merge it after `release.yml` is on `main`.
 - **Windows, by hand.** 100% and 150% scaling, a display of another scale, the Microsoft IME, a real printer, keyboard menus, a computer without Visual Studio, 4D 21.3 and a real x64 processor. See the [handover](WINDOWS-HANDOVER.md#6-done-means).
 - **Speed on Windows.** 1,000 card objects take 58 ms to draw, not 33, on the emulating ARM computer. Not measured on a real x64 processor.
 - **A release.** Nothing is published. The site is built, not deployed.

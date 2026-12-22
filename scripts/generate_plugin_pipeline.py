@@ -132,7 +132,8 @@ def ownership(files):
 
 def validate_config(config):
     if (not isinstance(config, dict) or not FIELDS.issubset(config)
-            or set(config) - FIELDS - {"consumer_workflows", "bundle_resources", "components"}):
+            or set(config) - FIELDS - {"consumer_workflows", "bundle_resources", "bundle_libraries",
+                                      "components"}):
         raise ValueError("Configuration must contain exactly the schema-1 fields")
     components = config.get("components", [])
     # Repository paths of 4D component projects (<path>/Project/<name>.4DProject), each
@@ -211,6 +212,7 @@ def validate_config(config):
     if build == project or build in project.parents or project in build.parents:
         raise ValueError("build_dir must not overlap test_project")
     validate_dependencies(config)
+    validate_bundle_libraries(config)
     return config
 
 
@@ -252,6 +254,37 @@ def sorted_unique(value, field):
             or value != sorted(set(value))):
         raise ValueError(f"dependencies.{field} must be a sorted list of unique strings")
     return value
+
+
+def validate_bundle_libraries(config):
+    """Prebuilt libraries loaded at run time from the bundle; each is a declared component."""
+    libraries = config.get("bundle_libraries", [])
+    if (not isinstance(libraries, list)
+            or any(not isinstance(item, dict) or not isinstance(item.get("component"), str)
+                   for item in libraries)):
+        raise ValueError("bundle_libraries must be a list of component objects")
+    names = [item["component"] for item in libraries]
+    if names != sorted(set(names)):
+        raise ValueError("bundle_libraries must have sorted unique components")
+    dependencies = config["dependencies"]
+    declared = dependencies["components"] if isinstance(dependencies, dict) else {}
+    patterns = {"macos": r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.dylib",
+                "windows": r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.dll"}
+    seen = set()
+    for item in libraries:
+        platforms = set(item) - {"component"}
+        if (item["component"] not in declared or not platforms
+                or platforms != set(declared[item["component"]]["platforms"])):
+            raise ValueError("bundle_libraries must match a declared dependency component and its platforms")
+        for platform in platforms:
+            entry = item[platform]
+            if (not isinstance(entry, dict) or set(entry) != {"name", "sha256"}
+                    or not all(isinstance(value, str) for value in entry.values())
+                    or not re.fullmatch(patterns[platform], entry["name"])
+                    or not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])
+                    or (platform, entry["name"].casefold()) in seen):
+                raise ValueError(f"Invalid {platform} entry in bundle_libraries")
+            seen.add((platform, entry["name"].casefold()))
 
 
 def validate_dependencies(config):

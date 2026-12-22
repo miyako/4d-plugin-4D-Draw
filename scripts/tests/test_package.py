@@ -239,6 +239,125 @@ class BundleResourceTests(BundleResourceFixture):
             self.assemble()
 
 
+LIBRARIES = {"macos": ("Frameworks", "libhelper.dylib", b"prebuilt Mach-O"),
+             "windows": ("Windows64", "helper.dll", make_pe())}
+LIBRARY_PROFILE = {
+    "profile": "static", "windows": "none", "notices_dir": "THIRD-PARTY-NOTICES",
+    "allowed_licenses": ["MIT"], "copyleft_acknowledged": [],
+    "components": {"helper": {"license": "MIT", "notice": "helper.txt", "platforms": ["macos", "windows"]}}}
+
+
+def library_entry():
+    return {"component": "helper", **{
+        platform: {"name": name, "sha256": hashlib.sha256(data).hexdigest()}
+        for platform, (_, name, data) in LIBRARIES.items()}}
+
+
+class BundleLibraryTests(Fixture):
+    """A plugin declaring bundle_libraries: prebuilt, loaded at run time, never linked."""
+
+    def setUp(self):
+        original = create_source
+
+        def with_libraries(root, settings=CONFIG):
+            plugins = original(root, {**settings, "dependencies": LIBRARY_PROFILE,
+                                      "bundle_libraries": [library_entry()]})
+            for platform, folder in (("macos", "get-icon.bundle"), ("windows", "get-icon")):
+                place, name, data = LIBRARIES[platform]
+                target = plugins / folder / "Contents" / place / name
+                target.parent.mkdir(exist_ok=True)
+                target.write_bytes(data)
+            return plugins
+
+        with patch(f"{__name__}.create_source", with_libraries), \
+                patch.object(package, "committed_notices", return_value={"helper.txt": b"MIT\n"}):
+            super().setUp()
+        self.stack.enter_context(patch.object(package, "committed_notices", return_value={"helper.txt": b"MIT\n"}))
+        self.mac = "get-icon.bundle/Contents/Frameworks/libhelper.dylib"
+        self.win = "get-icon.bundle/Contents/Windows64/helper.dll"
+
+    def test_libraries_staged_shipped_and_listed_for_signing(self):
+        payload = self.assemble_windows_signed()
+        self.assertEqual((payload / self.win).read_bytes(), LIBRARIES["windows"][2])
+        record = package.read_json(payload / package.THIRD_PARTY_RECORD)
+        self.assertEqual(record["bundled_libraries"], [library_entry()])
+        with patch("sys.stdout") as out:
+            package.signable_libraries(payload)
+        self.assertEqual(out.write.call_args[0][0], str(payload / self.mac) + "\0")
+        library = payload / self.mac
+        library.write_bytes(library.read_bytes() + b"signed")
+        package.inventory(payload, payload / "PROVENANCE.json")
+        package.verify(payload, payload / "PROVENANCE.json")
+
+    def test_library_other_than_pinned_rejected(self):
+        for platform, folder in (("macos", "get-icon.bundle"), ("windows", "get-icon")):
+            place, name, data = LIBRARIES[platform]
+            path = self.plugins / folder / "Contents" / place / name
+            with self.subTest(platform=platform):
+                path.write_bytes(data + b"x")
+                shutil.rmtree(self.inputs / platform)
+                with self.assertRaisesRegex(package.PackageError, "pinned SHA-256"):
+                    package.stage(platform, self.inputs)
+                path.unlink()
+                with self.assertRaisesRegex(package.PackageError, "layout mismatch"):
+                    package.stage(platform, self.inputs)
+
+    def test_library_changed_after_staging_rejected(self):
+        for platform, key in (("macos", self.mac), ("windows", self.win)):
+            with self.subTest(platform=platform):
+                path = self.inputs / platform / "payload" / key
+                original = path.read_bytes()
+                path.write_bytes(original + b"x")
+                with self.assertRaises(package.PackageError):
+                    self.assemble()
+                path.write_bytes(original)
+        payload = self.assemble()
+        (payload / self.win).write_bytes(LIBRARIES["windows"][2] + b"x")
+        with self.assertRaisesRegex(package.PackageError, "pinned SHA-256"):
+            package.inventory(payload, payload / "PROVENANCE.json")
+
+    def test_undeclared_library_rejected(self):
+        (self.plugins / "get-icon/Contents/Windows64/other.dll").write_bytes(make_pe())
+        with self.assertRaisesRegex(package.PackageError, "layout mismatch"):
+            package.stage("windows", self.inputs)
+
+    def test_dll_with_foreign_imports_rejected(self):
+        data = make_pe(("KERNEL32.dll", "VCRUNTIME140.dll"))
+        entry = library_entry()
+        entry["windows"]["sha256"] = hashlib.sha256(data).hexdigest()
+        settings = package.read_json(self.root / ".github/plugin-pipeline.json")
+        package.write_json(self.root / ".github/plugin-pipeline.json", {**settings, "bundle_libraries": [entry]})
+        (self.plugins / "get-icon/Contents/Windows64/helper.dll").write_bytes(data)
+        with self.assertRaisesRegex(package.PackageError, "runtime import forbidden"):
+            package.stage("windows", self.inputs)
+
+    def test_only_a_library_may_name_itself_by_rpath(self):
+        listing = ("lib:\n\t@rpath/libhelper.dylib (compatibility version 0.0.0)\n"
+                   "\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0)\n").encode()
+        answers = {"lipo": b"arm64 x86_64", "otool -L": listing, "otool -l": b""}
+        with patch.object(package, "run", side_effect=lambda args: answers[args[0] if args[0] == "lipo" else " ".join(args[:2])]), \
+                patch.object(sys, "platform", "darwin"):
+            self.real_native(Path("libhelper.dylib"), library=True)
+            for path, library in ((Path("libhelper.dylib"), False), (Path("libother.dylib"), True)):
+                with self.subTest(path=path), self.assertRaisesRegex(package.PackageError, "Non-system"):
+                    self.real_native(path, library=library)
+
+    def test_config_contract(self):
+        path = self.root / ".github/plugin-pipeline.json"
+        settings, good = package.read_json(path), library_entry()
+        bad_name = {**good, "windows": {**good["windows"], "name": "../helper.dll"}}
+        bad_hash = {**good, "macos": {**good["macos"], "sha256": "0" * 63}}
+        for value in (None, "helper", [1], [{}], [good, good], [{**good, "component": "other"}], [bad_name], [bad_hash],
+                      [{"component": "helper", "macos": good["macos"]}], [{**good, "linux": good["macos"]}]):
+            with self.subTest(value=value):
+                package.write_json(path, {**settings, "bundle_libraries": value})
+                with self.assertRaisesRegex(package.PackageError, "bundle_libraries"):
+                    package.config()
+        package.write_json(path, {**settings, "dependencies": [], "bundle_libraries": [good]})
+        with self.assertRaisesRegex(package.PackageError, "bundle_libraries"):
+            package.config()
+
+
 COMPONENT = "Component/Kit"
 
 
@@ -297,7 +416,7 @@ class ComponentTests(ComponentFixture):
         package.inventory(payload, payload / "PROVENANCE.json")
         package.verify(payload, payload / "PROVENANCE.json")
         with patch("sys.stdout") as out:
-            package.component_libraries(payload)
+            package.signable_libraries(payload)
         self.assertEqual(out.write.call_args[0][0], str(payload / "Kit.4dbase/Libraries/lib4d-arm64.dylib") + "\0")
 
     def test_signed_library_accepted_other_changes_rejected(self):
