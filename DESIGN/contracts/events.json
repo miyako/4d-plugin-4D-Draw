@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "defaultMask": 8,
+  "events": [
+    {
+      "code": 1,
+      "key": "areaCreated"
+    },
+    {
+      "code": 2,
+      "key": "areaDeleted"
+    },
+    {
+      "code": 4,
+      "key": "areaActivated"
+    },
+    {
+      "code": 8,
+      "key": "areaDeactivated"
+    },
+    {
+      "code": 16,
+      "key": "objectCreated"
+    },
+    {
+      "code": 32,
+      "key": "objectDeleted"
+    },
+    {
+      "code": 64,
+      "key": "commandClick"
+    },
+    {
+      "code": 128,
+      "key": "objectMoved"
+    },
+    {
+      "code": 256,
+      "key": "objectResized"
+    },
+    {
+      "code": 512,
+      "key": "objectRotated"
+    },
+    {
+      "code": 1024,
+      "key": "selectionChanged"
+    },
+    {
+      "code": 2048,
+      "key": "doubleClick"
+    },
+    {
+      "code": 4096,
+      "key": "objectReshaped"
+    }
+  ]
+}

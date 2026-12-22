@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "note": "Entries 1-16 confirmed against the manual colour table; 17-256 to be captured from 4D (decision D2).",
+  "entries": [
+    {
+      "index": 1,
+      "rgb": "#FFFFFF",
+      "confirmed": true
+    },
+    {
+      "index": 2,
+      "rgb": "#FCF305",
+      "confirmed": true
+    },
+    {
+      "index": 3,
+      "rgb": "#FF6402",
+      "confirmed": true
+    },
+    {
+      "index": 4,
+      "rgb": "#DD0806",
+      "confirmed": true
+    },
+    {
+      "index": 5,
+      "rgb": "#F20884",
+      "confirmed": true
+    },
+    {
+      "index": 6,
+      "rgb": "#4600A5",
+      "confirmed": true
+    },
+    {
+      "index": 7,
+      "rgb": "#0000D4",
+      "confirmed": true
+    },
+    {
+      "index": 8,
+      "rgb": "#02ABEA",
+      "confirmed": true
+    },
+    {
+      "index": 9,
+      "rgb": "#1FB714",
+      "confirmed": true
+    },
+    {
+      "index": 10,
+      "rgb": "#006411",
+      "confirmed": true
+    },
+    {
+      "index": 11,
+      "rgb": "#562C05",
+      "confirmed": true
+    },
+    {
+      "index": 12,
+      "rgb": "#90713A",
+      "confirmed": true
+    },
+    {
+      "index": 13,
+      "rgb": "#C0C0C0",
+      "confirmed": true
+    },
+    {
+      "index": 14,
+      "rgb": "#808080",
+      "confirmed": true
+    },
+    {
+      "index": 15,
+      "rgb": "#404040",
+      "confirmed": true
+    },
+    {
+      "index": 16,
+      "rgb": "#000000",
+      "confirmed": true
+    }
+  ]
+}

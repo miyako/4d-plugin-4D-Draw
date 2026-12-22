@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "objectTypes": {
+    "1": "text",
+    "3": "picture",
+    "4": "bitmap",
+    "5": "rectangle",
+    "6": "polygon",
+    "7": "oval",
+    "8": "arc",
+    "9": "line",
+    "10": "group"
+  },
+  "attributes": [
+    {
+      "code": 0,
+      "key": "id",
+      "idealType": "Longint",
+      "modifiable": false,
+      "searchable": false
+    },
+    {
+      "code": 1,
+      "key": "objectType",
+      "idealType": "Integer",
+      "modifiable": false,
+      "searchable": true
+    },
+    {
+      "code": 2,
+      "key": "refnum",
+      "idealType": "Longint",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 3,
+      "key": "name",
+      "idealType": "Text",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 4,
+      "key": "lockCode",
+      "idealType": "Longint",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 5,
+      "key": "width",
+      "idealType": "Real",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 6,
+      "key": "height",
+      "idealType": "Real",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 7,
+      "key": "left",
+      "idealType": "Real",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 8,
+      "key": "right",
+      "idealType": "Real",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 9,
+      "key": "top",
+      "idealType": "Real",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 10,
+      "key": "bottom",
+      "idealType": "Real",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 11,
+      "key": "rotation",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 12,
+      "key": "fillPattern",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 13,
+      "key": "fillColor",
+      "idealType": "Longint",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 14,
+      "key": "linePattern",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 15,
+      "key": "lineColor",
+      "idealType": "Longint",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 16,
+      "key": "lineWidth",
+      "idealType": "Real",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 17,
+      "key": "endmarkKind",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 18,
+      "key": "endmarkEnd",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 19,
+      "key": "textFont",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 20,
+      "key": "textSize",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 21,
+      "key": "textStyle",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 22,
+      "key": "textJustification",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 23,
+      "key": "textCharacters",
+      "idealType": "Text",
+      "modifiable": true,
+      "searchable": false
+    },
+    {
+      "code": 24,
+      "key": "cornerRounding",
+      "idealType": "Real",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 25,
+      "key": "area",
+      "idealType": "Real",
+      "modifiable": false,
+      "searchable": false
+    },
+    {
+      "code": 26,
+      "key": "perimeter",
+      "idealType": "Real",
+      "modifiable": false,
+      "searchable": false
+    },
+    {
+      "code": 27,
+      "key": "visible",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    },
+    {
+      "code": 28,
+      "key": "background",
+      "idealType": "Integer",
+      "modifiable": true,
+      "searchable": true
+    }
+  ],
+  "locks": [
+    {
+      "attributeNum": 0,
+      "mask": 1,
+      "key": "deletion"
+    },
+    {
+      "attributeNum": 1,
+      "mask": 2,
+      "key": "ungroup"
+    },
+    {
+      "attributeNum": 3,
+      "mask": 8,
+      "key": "name"
+    },
+    {
+      "attributeNum": 5,
+      "mask": 32,
+      "key": "size"
+    },
+    {
+      "attributeNum": 7,
+      "mask": 128,
+      "key": "location"
+    },
+    {
+      "attributeNum": 11,
+      "mask": 2048,
+      "key": "rotation"
+    },
+    {
+      "attributeNum": 12,
+      "mask": 4096,
+      "key": "fillPattern"
+    },
+    {
+      "attributeNum": 13,
+      "mask": 8192,
+      "key": "fillColor"
+    },
+    {
+      "attributeNum": 14,
+      "mask": 16384,
+      "key": "linePattern"
+    },
+    {
+      "attributeNum": 15,
+      "mask": 32768,
+      "key": "lineColor"
+    },
+    {
+      "attributeNum": 16,
+      "mask": 65536,
+      "key": "lineWidth"
+    },
+    {
+      "attributeNum": 17,
+      "mask": 131072,
+      "key": "endmarks"
+    },
+    {
+      "attributeNum": 19,
+      "mask": 524288,
+      "key": "textFont"
+    },
+    {
+      "attributeNum": 20,
+      "mask": 1048576,
+      "key": "textSize"
+    },
+    {
+      "attributeNum": 21,
+      "mask": 2097152,
+      "key": "textStyle"
+    },
+    {
+      "attributeNum": 22,
+      "mask": 4194304,
+      "key": "textJustification"
+    },
+    {
+      "attributeNum": 23,
+      "mask": 8388608,
+      "key": "textEditing"
+    },
+    {
+      "attributeNum": 24,
+      "mask": 16777216,
+      "key": "cornerRounding"
+    },
+    {
+      "attributeNum": 25,
+      "mask": 33554432,
+      "key": "shape"
+    }
+  ],
+  "units": [
+    {
+      "code": 1,
+      "key": "inch",
+      "points": 72,
+      "base": true
+    },
+    {
+      "code": 2,
+      "key": "foot",
+      "points": 864,
+      "base": false
+    },
+    {
+      "code": 3,
+      "key": "yard",
+      "points": 2592,
+      "base": false
+    },
+    {
+      "code": 4,
+      "key": "mile",
+      "points": 4561920,
+      "base": false
+    },
+    {
+      "code": 5,
+      "key": "millimeter",
+      "points": 2.834645669291339,
+      "base": false
+    },
+    {
+      "code": 6,
+      "key": "centimeter",
+      "points": 28.346456692913385,
+      "base": true
+    },
+    {
+      "code": 7,
+      "key": "decimeter",
+      "points": 283.46456692913387,
+      "base": false
+    },
+    {
+      "code": 8,
+      "key": "meter",
+      "points": 2834.6456692913384,
+      "base": false
+    },
+    {
+      "code": 9,
+      "key": "decameter",
+      "points": 28346.456692913387,
+      "base": false
+    },
+    {
+      "code": 10,
+      "key": "kilometer",
+      "points": 2834645.6692913384,
+      "base": false
+    },
+    {
+      "code": 11,
+      "key": "point",
+      "points": 1,
+      "base": true
+    }
+  ]
+}

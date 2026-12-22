@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/4d-draw/request-1.json",
+  "title": "drawctl exec request (one line)",
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "cmd"
+      ],
+      "properties": {
+        "id": {},
+        "cmd": {
+          "type": "string",
+          "pattern": "^DR "
+        },
+        "args": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "oneOf": [
+              {
+                "type": [
+                  "null",
+                  "number",
+                  "string"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                }
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "expect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "error": {
+              "type": "integer"
+            },
+            "result": {
+              "oneOf": [
+                {
+                  "type": [
+                    "null",
+                    "number",
+                    "string"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "number",
+                      "string"
+                    ]
+                  }
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "out": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": [
+                      "null",
+                      "number",
+                      "string"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "string"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "op"
+      ],
+      "properties": {
+        "id": {},
+        "op": {
+          "enum": [
+            "version",
+            "ping",
+            "reset",
+            "close"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "op",
+        "area",
+        "events"
+      ],
+      "properties": {
+        "id": {},
+        "op": {
+          "const": "input"
+        },
+        "area": {
+          "type": "integer"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "mouseDown",
+                  "mouseUp",
+                  "mouseMove",
+                  "wheel",
+                  "text",
+                  "key",
+                  "marked",
+                  "focusIn",
+                  "focusOut"
+                ]
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "dx": {
+                "type": "number"
+              },
+              "dy": {
+                "type": "number"
+              },
+              "clicks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "modifiers": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "key": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "op",
+        "area",
+        "path"
+      ],
+      "properties": {
+        "id": {},
+        "op": {
+          "const": "snapshot"
+        },
+        "area": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "appearance": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "path": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "op",
+        "values"
+      ],
+      "properties": {
+        "id": {},
+        "op": {
+          "const": "variables"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

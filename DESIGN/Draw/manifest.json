@@ -1,0 +1,751 @@
+{
+  "name": "4D Draw",
+  "id": 28410,
+  "commands": [
+    {
+      "theme": "",
+      "syntax": "_4D Draw",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR ADD TO BACKGROUND(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR DO COMMAND(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR Error(&T):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR EVENT FILTER(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR EXPERT COMMAND(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR EXPERT MODE(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR GET AREA BOUNDARY(&L;&8;&8;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR Get update mode(&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR GET MOUSE(&L;&8;&8)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR Get zoom(&L):8",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR LAST CLICK(&L;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR Last event(&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR MENU STATUS(&L;&L;&L;&L;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR ON ERROR(&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR ON EVENT(&T)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR ON MENU(&L;&T)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR REDRAW(&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR RELEASE BACKGROUND(&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR REMOVE FROM BACKGROUND(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR SCROLL DOCUMENT(&L;&8;&8;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR SET ENTERABLE(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR SET UPDATE MODE(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Control",
+      "syntax": "DR ZOOM(&L;&8;&8;&8;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR COORDINATES(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR DISPLAY OPTIONS(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR Get display(&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR GET DOCUMENT SIZE(&L;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR Get draw mode(&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR GET GLOBAL PREFERENCES(&L;&L;&L;&L;&T;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR GET PREFERENCES(&L;&L;&L;&L;&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR SET DISPLAY(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR SET DOCUMENT SIZE(&L;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR SET DRAW MODE(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR SET GLOBAL PREFERENCES(&L;&L;&L;&L;&T;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Area Options",
+      "syntax": "DR SET PREFERENCES(&L;&L;&L;&L;&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR AREA TO AREA(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR AREA TO FIELD(&L;&L;&L;&L;&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR Area to picture(&L;&L):P",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR DELETE OFFSCREEN AREA(&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR FIELD TO AREA(&L;&L;&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR NEW DRAWING(&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR New offscreen area:L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR OPEN DOCUMENT(&L;&T;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR PICTURE TO AREA(&L;&P)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Areas",
+      "syntax": "DR SAVE DOCUMENT(&L;&T;&T;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Binding",
+      "syntax": "DR ACTIVATE BIND(&L;&L;&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Binding",
+      "syntax": "DR ADD TO BIND(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Binding",
+      "syntax": "DR DEACTIVATE BIND(&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Binding",
+      "syntax": "DR DELETE BIND(&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Binding",
+      "syntax": "DR New bind:L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Binding",
+      "syntax": "DR REMOVE FROM BIND(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET ARC SPECS(&L;&L;&L;&L;&8;&8;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get attribute lock(&L;&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET BOUNDARY(&L;&L;&8;&8;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get corner rounding(&L;&L):8",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET ENDMARKS(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET FILL ATTRIBUTES(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get handle state(&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET HIGHLIGHT(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get ID(&L;&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET LINE ATTRIBUTES(&L;&L;&L;&L;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET LINE SPECS(&L;&L;&8;&8;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get name(&L;&L):T",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get object type(&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET POLYGON VERTEX(&L;&L;&L;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get refnum(&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get rotation(&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get text(&L;&L):T",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR GET TEXT ATTRIBUTES(&L;&L;&L;&L;&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Get Attributes",
+      "syntax": "DR Get text width(&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Import and Export",
+      "syntax": "DR ARRAY TO ATTRIBUTE(&L;&L;&L;&Y)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Import and Export",
+      "syntax": "DR Array to polygon(&L;&Y;&Y):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Import and Export",
+      "syntax": "DR ATTRIBUTE TO ARRAY(&L;&L;&L;&Y)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Import and Export",
+      "syntax": "DR POLYGON TO ARRAY(&L;&L;&Y;&Y;&Y)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR Draw arc(&L;&L;&L;&8;&8;&8;&8):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR Draw line(&L;&8;&8;&8;&8;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR Draw oval(&L;&8;&8;&8;&8;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR Draw rectangle(&L;&8;&8;&8;&8;&L;&8):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR Draw text(&L;&8;&8;&8;&8;&T;&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR End polygon(&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR Objects to bitmap(&L;&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR PLACE PICTURE(&L;&P;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR POLYGON CURVE(&L;&8;&8;&8;&8;&8;&8;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR POLYGON LINE(&L;&8;&8;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Creation",
+      "syntax": "DR START POLYGON(&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR ADD TO BITMAP(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR ALIGN(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR Count(&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR DELETE(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR GROUP(&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR HIDE(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR LOCK(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR MOVE(&L;&L;&8;&8;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR ROTATE(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR SCALE(&L;&L;&L;&L;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR SIZE(&L;&L;&L;&L;&8;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Manipulation",
+      "syntax": "DR UNGROUP(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Selection",
+      "syntax": "DR SELECT(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Selection",
+      "syntax": "DR SELECT BY ATTRIBUTE(&L;&L;&L;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Object Selection",
+      "syntax": "DR SELECT BY REGION(&L;&L;&L;&8;&8;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Printing",
+      "syntax": "DR PRINT(&L;&L;&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Printing",
+      "syntax": "DR PRINT BACKGROUND(&L;&L;&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Printing",
+      "syntax": "DR PRINT FOREGROUND(&L;&L;&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Printing",
+      "syntax": "DR PRINT MERGE(&L;&L;&L;&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: References",
+      "syntax": "DR INSERT EXPRESSION(&L;&L;&L;&L;&T;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: References",
+      "syntax": "DR INSERT FIELD(&L;&L;&L;&L;&L;&L;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: References",
+      "syntax": "DR Place field(&L;&L;&L;&T;&L):L",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: References",
+      "syntax": "DR SET FORMAT(&L;&L;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR ARRAY BASE TO SCALE(&L;&Y;&Y)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR ARRAY SCALE TO BASE(&L;&Y;&Y)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR Base to scale(&L;&8):8",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR GET ORIGIN(&L;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR GET RULER(&L;&L;&L;&8;&8;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR GET RULER OPTIONS(&L;&L;&L;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR Scale to base(&L;&8):8",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR SET ORIGIN(&L;&8;&8;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR SET RULER(&L;&L;&L;&8;&8;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Rulers",
+      "syntax": "DR SET RULER OPTIONS(&L;&L;&L;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET ARC SPECS(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET ATTRIBUTE LOCK(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET CORNER ROUNDING(&L;&L;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET ENDMARKS(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET FILL ATTRIBUTES(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET HANDLE STATE(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET HIGHLIGHT(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET LINE ATTRIBUTES(&L;&L;&L;&L;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET LINE SPECS(&L;&L;&8;&8;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET NAME(&L;&L;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET POLYGON VERTEX(&L;&L;&L;&8;&8)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET REFNUM(&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET TEXT(&L;&L;&T)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Set Attributes",
+      "syntax": "DR SET TEXT ATTRIBUTES(&L;&L;&L;&L;&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR Calculate area(&L;&L):8",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR Calculate perimeter(&L;&L):8",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR Clipboard to picture:P",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR Color to index(&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR COLOR TO RGB(&L;&L;&L;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR Font name(&L):T",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR Font number(&T):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR Index to color(&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR PICTURE TO CLIPBOARD(&P)",
+      "threadSafe": false
+    },
+    {
+      "theme": "4D Draw: Utilities",
+      "syntax": "DR RGB to color(&L;&L;&L):L",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR SET AREA OPTIONS(&L;&J)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR Get area options(&L):J",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR Export to blob(&L;&L;&T;&J):O",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR Get document(&L):J",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR SET DOCUMENT(&L;&J;&L)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR Get object(&L;&L):J",
+      "threadSafe": true
+    }
+  ]
+}
