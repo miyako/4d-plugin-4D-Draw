@@ -59,6 +59,43 @@ $area.save($folder.file("flow.pdf"))
 
 `DR PLACE PICTURE` keeps the original file: a JPEG is not compressed again, and an SVG stays sharp. `DR Objects to bitmap` turns objects into one picture.
 
+## A PDF page as background
+
+An architect's plan or a site map often comes as a PDF. Place one page behind the drawing, then draw on it:
+
+![Rooms on a PDF plan](images/lesson12_rooms.png)
+
+<!-- BEGIN lesson lesson12_place -->
+```4d
+// The page becomes a locked picture behind everything. "resize" makes the drawing as large as the page.
+var $file : 4D.File
+$file:=tutorial_plan()  // a PDF as an architect would send it
+$area.clear().units("cm"; "m"; 0.75)
+$area.placePdf($file; {page: 1; resize: true})
+```
+<!-- END lesson -->
+
+The [last lesson of the tutorial](../../Samples/DrawTutorial/README.md) draws the rooms on it and links them to records. With commands, use `DR Place PDF page`. In the editor, use **File > Place PDF Page…**.
+
+| Option | Without it | |
+|:--|:--|:--|
+| `page` | 1 | In `.placePdf()`. `DR Place PDF page` has a parameter for it |
+| `dpi` | 200 | 72 to 600. A page over 64 million pixels gets less, unless you set it |
+| `x`, `y` | The ruler's origin | The top left corner, in the unit of lengths |
+| `lock` | True | |
+| `resize` | False | Makes the drawing as large as the page |
+| `password` | | For a protected PDF. It is not stored |
+
+What to expect:
+
+- The page becomes a **picture**. Its lines and text can't be edited, and it is less sharp than the PDF when you zoom in far. Use a higher `dpi` for small print.
+- The drawing doesn't keep the PDF: no hidden text, links or layers go with it. What was visible stays visible.
+- An A0 plan at 200 dpi adds about 10 MB to the drawing and takes 250 MB of memory while it is shown.
+- A page keeps its real size, so a plan at 1:50 fits a drawing with the [scale](02-concepts.md) 1:50.
+- PDF pages need macOS 13 or later, or Windows. If the PDFium library is missing from the plug-in, you get error 69.
+
+A PDF in a BLOB field must be written to a file first.
+
 ## Print
 
 <!-- BEGIN lesson lesson9_print -->

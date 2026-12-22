@@ -494,6 +494,8 @@ class SkiaServices final : public Services {
     Result<Resource> decode(Bytes b) override { return decodeResource(std::move(b)); }
     Result<Bytes> embedded(const Bytes& b) override { return embeddedDocument(b); }
     std::vector<Object> svgObjects(const Bytes& b) override { return render::svgObjects(b); }
+    Result<std::vector<Point>> pdfPages(const Bytes& b, const std::string& p) override { return render::pdfPages(b, p); }
+    Result<PdfPicture> pdfPage(const Bytes& b, const std::string& p, int page, double dpi, double most) override { return render::pdfPage(b, p, page, dpi, most); }
     std::vector<std::string> families() override { return render::families(); }
     bool installed(const std::string& f) override { return render::installed(f); }
 };

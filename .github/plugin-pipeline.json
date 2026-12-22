@@ -14,8 +14,11 @@
   "dependencies": {
     "allowed_licenses": [
       "Apache-2.0",
+      "BSD-2-Clause",
       "BSD-3-Clause",
+      "FTL",
       "IJG",
+      "LicenseRef-AGG-2.3",
       "LicenseRef-Adobe-DNG-SDK",
       "MIT",
       "MIT-Modern-Variant",
@@ -91,6 +94,14 @@
       "libwebp": {
         "license": "BSD-3-Clause",
         "notice": "libwebp.txt",
+        "platforms": [
+          "macos",
+          "windows"
+        ]
+      },
+      "pdfium": {
+        "license": "BSD-3-Clause AND Apache-2.0 AND MIT AND BSD-2-Clause AND FTL AND IJG AND Zlib AND Unicode-3.0 AND MIT-Modern-Variant AND LicenseRef-AGG-2.3",
+        "notice": "pdfium.txt",
         "platforms": [
           "macos",
           "windows"

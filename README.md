@@ -18,6 +18,8 @@ Shapes can have [styles, lines that stay attached, and colours that come from yo
 
 ![A live plan](docs/manual/images/lesson11_live.png)
 
+A [page of a PDF](docs/manual/05-files-and-printing.md#a-pdf-page-as-background), such as an architect's plan, can lie behind the drawing.
+
 It has all 142 commands of the 4D Draw plug-in that came with 4D 2004, so old code runs again.
 
 ## Install
@@ -28,7 +30,7 @@ It runs on macOS (Apple silicon and Intel) and Windows x64. [Status](docs/STATUS
 
 ## Learn
 
-- [Tutorial project](Samples/DrawTutorial/README.md): eleven lessons to run
+- [Tutorial project](Samples/DrawTutorial/README.md): twelve lessons to run
 - [Manual](docs/manual/README.md) and [command reference](docs/manual/reference/README.md)
 - [Migration guide](docs/migration/README.md) from 4D Draw 2004
 - [Brochure](docs/brochure/4D-Draw-brochure.pdf), also in [Japanese](docs/brochure/4D-Draw-brochure.ja.pdf), [French](docs/brochure/4D-Draw-brochure.fr.pdf), [German](docs/brochure/4D-Draw-brochure.de.pdf) and [Spanish](docs/brochure/4D-Draw-brochure.es.pdf)

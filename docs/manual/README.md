@@ -19,7 +19,7 @@ This plug-in runs in **4D 21 LTS or later**, on macOS (Apple silicon and Intel) 
 
 ## Reference
 
-- [Commands](reference/README.md): all 150, by theme
+- [Commands](reference/README.md): all 152, by theme
 - [Codes](reference/codes.md): attributes, units, events, patterns, menus
 - [Error codes](reference/errors.md)
 - [Compatibility](../compatibility.md) with the 2004 plug-in, command by command

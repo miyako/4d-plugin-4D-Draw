@@ -53,6 +53,11 @@
     },
     {
       "menu": "File",
+      "name": "Place PDF Page",
+      "code": 1015
+    },
+    {
+      "menu": "File",
       "name": "Export Selection as...",
       "code": 1014
     },

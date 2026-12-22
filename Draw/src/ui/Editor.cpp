@@ -70,6 +70,7 @@ EditorImpl::EditorImpl(std::shared_ptr<Area> a) : area(std::move(a)) {
     ImGui::SetCurrentContext(previous);
 }
 EditorImpl::~EditorImpl() {
+    closePdf();
     ImGuiContext* previous = ImGui::GetCurrentContext();
     ImGui::DestroyContext(imgui);
     if (previous != imgui) ImGui::SetCurrentContext(previous);
@@ -415,6 +416,7 @@ void EditorImpl::mouseDown(const Input& e) {
     startView = lastView = e.at;
     start = last = toDoc(e.at);
     moved = lockH = lockV = false;
+    pressed = 0;
     preview.clear();
     ghost.reset();
     if (inside(tools, e.at)) {
@@ -549,6 +551,11 @@ void EditorImpl::mouseDown(const Input& e) {
             if (q < best) { best = q; at = i + 1; }
         }
         if (at) { v.insert(v.begin() + std::ptrdiff_t(at), {p.x, p.y, false}); setVertices(n, std::move(v)); preview[n.id] = std::move(n); Err r = commit("Reshape", 25); apply(r); if (r == Err::ok) event(4096); }
+        return;
+    }
+    if (locked(d, o->id, 7)) {      // can't be dragged, such as a plan under the drawing: a drag selects what is on it
+        pressed = o->id;                    // and a click selects it, when the button goes up
+        drag = e.modifiers & option ? Drag::crossing : Drag::marquee;
         return;
     }
     if (e.modifiers & shift) {
@@ -817,7 +824,14 @@ void EditorImpl::mouseUp(const Input& e) {
             break;
         }
         case Drag::marquee: case Drag::crossing: {
-            if (!moved) break;
+            ObjectId under = std::exchange(pressed, 0);
+            if (!moved) {
+                if (!under) break;
+                Ids now = modifiers & shift ? d.selection() : Ids{};
+                if (auto i = std::find(now.begin(), now.end(), under); i != now.end()) now.erase(i); else now.push_back(under);
+                select(now);
+                break;
+            }
             Ids found;
             bool touched = (globalPreferences().selection == 2) != bool(modifiers & command);
             if (was == Drag::crossing) {
@@ -831,6 +845,7 @@ void EditorImpl::mouseUp(const Input& e) {
                 Rect r{std::min(start.x, last.x), std::min(start.y, last.y), std::fabs(last.x - start.x), std::fabs(last.y - start.y)};
                 for (const auto& o : d.state().objects) if (!o->background && visible(d, *o) && (touched ? intersects(r, boundary(*o)) : contains(r, boundary(*o)))) found.push_back(o->id);
             }
+            std::erase(found, under);
             if (modifiers & shift) {
                 Ids now = d.selection();
                 for (ObjectId id : found) if (auto i = std::find(now.begin(), now.end(), id); i != now.end()) now.erase(i); else now.push_back(id);

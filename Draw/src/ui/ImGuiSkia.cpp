@@ -68,6 +68,18 @@ sk_sp<SkImage> textureFor(ImTextureID id) {
 
 }  // namespace
 
+unsigned long long addTexture(const void* bgra, int w, int h) {
+    SkBitmap b;
+    SkImageInfo info = SkImageInfo::Make(w, h, kBGRA_8888_SkColorType, kOpaque_SkAlphaType);
+    if (!b.tryAllocPixels(info) || !b.writePixels(SkPixmap(info, bgra, std::size_t(w) * 4))) return 0;
+    b.setImmutable();
+    std::lock_guard<std::mutex> lock(gTextureMutex);
+    ImTextureID id = gNextTexture++;
+    gTextures[id] = b.asImage();
+    return id;
+}
+void removeTexture(unsigned long long id) { std::lock_guard<std::mutex> lock(gTextureMutex); gTextures.erase(ImTextureID(id)); }
+
 void renderImGui(ImDrawData* data, SkCanvas* canvas) {
     if (!data) return;
     if (data->Textures)

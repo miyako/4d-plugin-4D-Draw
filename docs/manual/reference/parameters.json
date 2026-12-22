@@ -172,5 +172,10 @@
  "DR GET LINE ATTRIBUTES.pattern": "Pattern 1 to 36",
  "DR ADD TO BACKGROUND.scope": "0 the selection, -1 all, or an object ID",
  "DR SET DATA.data": "One property per source, such as {rooms: [{ID: 1; free: 3}]}. See [Live data](../08-styles-connectors-data.md#live-data)",
- "DR SET OBJECT.properties": "Any of style, data, connector, shadow, fill, line and picture. See [Styles, connectors and live data](../08-styles-connectors-data.md)"
+ "DR SET OBJECT.properties": "Any of style, data, connector, shadow, fill, line and picture. See [Styles, connectors and live data](../08-styles-connectors-data.md)",
+ "DR Get PDF pages.path": "Path of the PDF file.",
+ "DR Get PDF pages.password": "For a protected file.",
+ "DR Place PDF page.path": "Path of the PDF file.",
+ "DR Place PDF page.page": "1 for the first page.",
+ "DR Place PDF page.options": "{dpi; x; y; lock; resize; password}. See [A PDF page as background](../05-files-and-printing.md#a-pdf-page-as-background)"
 }

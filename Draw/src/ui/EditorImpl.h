@@ -53,6 +53,7 @@ struct EditorImpl {
     std::uint32_t modifiers = 0;
     int handle = -1;                                          // 0-7 clockwise from the top left; endpoints 0 and 1; or a vertex
     ObjectId target = 0;
+    ObjectId pressed = 0;                      // an object that can't be dragged, under the pointer when the button went down
     double angle = 0, barStart = 0;
     std::map<ObjectId, Object> preview;                       // objects as they will be when the drag ends
     std::map<ObjectId, ObjectPtr> following;                  // connectors of the objects in preview
@@ -150,6 +151,14 @@ struct EditorImpl {
     void previewStyle();
     bool applyData();
     Err applyConnector();
+    std::shared_ptr<PendingPdf> pdf;                          // of panel 1015
+    unsigned long long pdfTexture = 0;
+    double pdfWidth = 0, pdfHeight = 0;                       // of the preview, in points
+    bool pdfRetry = false;
+    int pdfShown = 0;                                         // the page in the preview
+    void pdfRows();
+    bool applyPdf();
+    void closePdf();
     bool ruled(int code) const;                               // a rule of live data sets this attribute
     bool applyPanel();                                        // false: a value is not acceptable
     void loadAttributes(std::vector<int> codes);

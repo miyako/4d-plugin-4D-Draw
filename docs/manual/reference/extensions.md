@@ -12,6 +12,8 @@ Commands the 2004 plug-in did not have.
 - [DR Get object](#dr-get-object)
 - [DR SET DATA](#dr-set-data)
 - [DR SET OBJECT](#dr-set-object)
+- [DR Get PDF pages](#dr-get-pdf-pages)
+- [DR Place PDF page](#dr-place-pdf-page)
 
 ### DR SET AREA OPTIONS
 
@@ -128,3 +130,35 @@ Merges style, data, connector, shadow and parts of fill, line and picture into e
 | `properties` | Object | → | Any of style, data, connector, shadow, fill, line and picture. See [Styles, connectors and live data](../08-styles-connectors-data.md). |
 
 **Errors** [1](errors.md#error-1 "Invalid 4D Draw area reference."), [2](errors.md#error-2 "Invalid object ID."), [28](errors.md#error-28 "Object(s) specified do not have this attribute."), [37](errors.md#error-37 "There are no selected objects."), [38](errors.md#error-38 "All of these objects have this attribute locked."), [47](errors.md#error-47 "This operation cannot be performed on this type of object."), [57](errors.md#error-57 "Invalid scope."), [58](errors.md#error-58 "One or more values are out of range.")
+
+### DR Get PDF pages
+
+`DR Get PDF pages (path; password) → Object`
+
+{pages: [{width, height}]}, in points as the page is shown. -54: the password is missing or wrong. A damaged page has the size 0.
+
+| Parameter | Type | | Description |
+|:--|:--|:--|:--|
+| `path` | Text | → | Path of the PDF file. |
+| `password` | Text | → | For a protected file. |
+
+**Returns** Object
+
+**Errors** [-54](errors.md#error--54 "Permission denied."), [-43](errors.md#error--43 "File not found."), [52](errors.md#error-52 "Invalid file type."), [69](errors.md#error-69 "This command is disabled.")
+
+### DR Place PDF page
+
+`DR Place PDF page (area; path; page; options) → Longint`
+
+A page as a locked picture behind all objects, in its real size. Options: dpi 72 to 600 (default 200, less for very large pages), x and y in base units, lock (default true), resize (default false: the drawing keeps its size), password. The PDF itself is not kept. Returns the object ID.
+
+| Parameter | Type | | Description |
+|:--|:--|:--|:--|
+| `area` | Longint | → | Area reference. |
+| `path` | Text | → | Path of the PDF file. |
+| `page` | Longint | → | 1 for the first page. |
+| `options` | Object | → | {dpi; x; y; lock; resize; password}. See [A PDF page as background](../05-files-and-printing.md#a-pdf-page-as-background). |
+
+**Returns** Longint
+
+**Errors** [-54](errors.md#error--54 "Permission denied."), [-43](errors.md#error--43 "File not found."), [1](errors.md#error-1 "Invalid 4D Draw area reference."), [52](errors.md#error-52 "Invalid file type."), [58](errors.md#error-58 "One or more values are out of range."), [62](errors.md#error-62 "Invalid coordinate(s)."), [63](errors.md#error-63 "Invalid document size."), [69](errors.md#error-69 "This command is disabled."), [76](errors.md#error-76 "Bitmapped image is too large.")

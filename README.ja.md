@@ -24,7 +24,7 @@ macOS（AppleシリコンとIntel）とWindows x64で動作します。テスト
 
 ## 使い方を学ぶ
 
-- [チュートリアル](Samples/DrawTutorial/README.md)：実行できる11レッスン（英語）
+- [チュートリアル](Samples/DrawTutorial/README.md)：実行できる12レッスン（英語）
 - [マニュアル](docs/manual/README.md)と[コマンドリファレンス](docs/manual/reference/README.md)（英語）
 - 4D Draw 2004からの[移行ガイド](docs/migration/README.md)（英語）
 - [製品パンフレット](docs/brochure/4D-Draw-brochure.ja.pdf)

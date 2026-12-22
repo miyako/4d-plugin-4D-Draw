@@ -68,7 +68,10 @@ public:
     }
     Result<Bytes> readFile(const std::string& p) override { std::string f; if (Err e = allowed(p, f); e != Err::ok) return {{}, e}; return cli::readFile(f); }
     Err writeFile(const std::string& p, const Bytes& b) override { std::string f; if (Err e = allowed(p, f); e != Err::ok) return e; return cli::writeFile(f, b); }
-    Result<std::string> chooseFile(bool, std::string&) override { return {{}, Err::cancelled}; }
+    Result<std::string> chooseFile(bool, std::string&) override {               // DR_FILE answers the dialog in tests
+        const char* p = std::getenv("DR_FILE");
+        return p ? Result<std::string>{p} : Result<std::string>{{}, Err::cancelled};
+    }
     void callMethod(const std::string&, std::span<const dr::Value>) override {}
     Result<PictureValue> clipboard() override { return board.empty() ? Result<PictureValue>{{}, Err::clipboardNoPicture} : Result<PictureValue>{{board, "image/png"}}; }
     Err setClipboard(const PictureValue& p) override { board = p.bytes; boardText.clear(); return Err::ok; }

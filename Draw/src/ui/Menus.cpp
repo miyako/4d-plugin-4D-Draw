@@ -93,7 +93,7 @@ void EditorImpl::drawMenus() {
         if (openMenu) { openMenu = 0; ImGui::SetWindowFocus(); ImGui::OpenPopup("###menu.file"); }
         if (menu("menu.file")) {
             item(1001, CMD "N"); item(1002, CMD "O"); item(1003, CMD "S"); item(1004, SHIFTED "S"); item(1006); sep();
-            item(1013); item(1014); sep();
+            item(1013); item(1015); item(1014); sep();
             item(1008); item(1009, CMD "P"); item(1012); sep();
             item(1011);
             ImGui::EndMenu();

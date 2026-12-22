@@ -1,6 +1,6 @@
 ---
 title: Files and printing
-description: "Save drawings as JSON, PNG, SVG, PDF or JPEG. PNG and SVG can be edited again. Print shapes and text as vectors."
+description: "Save drawings as JSON, PNG, SVG, PDF or JPEG. PNG and SVG can be edited again. Print shapes and text as vectors. Draw on a page of a PDF."
 ---
 
 import Figure from '../../../components/Figure.astro';
@@ -22,6 +22,18 @@ $blob:=$area.toBlob("svg")
 ```
 
 <Figure name="lesson5_flow" />
+
+## Draw on a PDF plan
+
+Put a page of a PDF behind the drawing, in its real size. Then draw rooms, machines or seats on it, and colour them by your records.
+
+<Figure name="lesson12_rooms" />
+
+```4d
+$area.placePdf($file; {resize: true})
+```
+
+The page becomes a locked picture. The PDF itself, with its hidden text and layers, is not kept.
 
 ## Print
 

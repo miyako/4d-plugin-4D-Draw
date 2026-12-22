@@ -443,8 +443,8 @@ Result<std::string> SdkHost::chooseFile(bool save, std::string& type) {
         std::string kind = lower(type), ext = kind == "jpeg" ? "jpg" : kind.empty() ? "4DW" : kind == "4dw" ? "4DW" : kind;
         std::vector<Var> a;
         a.push_back(Var::text(save ? "Untitled." + ext : std::string()));
-        a.push_back(Var::text(save ? "." + ext : std::string(".4DW;.json;.png;.jpg;.svg")));
-        a.push_back(Var::text(tr(language(), save ? "menu.1004" : "menu.1002")));
+        a.push_back(Var::text(save ? "." + ext : std::string(kind == "pdf" ? ".pdf" : ".4DW;.json;.png;.jpg;.svg")));
+        a.push_back(Var::text(tr(language(), save ? "menu.1004" : kind == "pdf" ? "menu.1015" : "menu.1002")));
         a.push_back(Var::number(save ? 8 : 0));                                  // 8: file name entry
         a.push_back(Var::of(eVK_ArrayUnicode));
         run4D(cmd::selectDocument, a);

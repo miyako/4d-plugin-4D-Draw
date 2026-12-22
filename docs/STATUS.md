@@ -1,10 +1,10 @@
 # Status
 
-Version 1.0.0 with the additions of branch `draw-1.1.0`, 23 December 2026. Not released yet.
+Version 1.0.0 with the additions of branches `draw-1.1.0` and `draw-pdf`, 23 December 2026. Not released yet.
 
 ## Works on macOS
 
-All 150 commands, the editor, [styles, connectors and live data](manual/08-styles-connectors-data.md), printing, DrawKit and the documentation. Checked on Apple silicon with 4D 21.3 LTS:
+All 152 commands, the editor, [styles, connectors and live data](manual/08-styles-connectors-data.md), [PDF pages as background](manual/05-files-and-printing.md#a-pdf-page-as-background), printing, DrawKit and the documentation. Checked on Apple silicon with 4D 21.3 LTS:
 
 | Check | How to run it | Result |
 |:--|:--|:--|
@@ -12,12 +12,12 @@ All 150 commands, the editor, [styles, connectors and live data](manual/08-style
 | The same core tests on the Intel code, through Rosetta | `arch -x86_64 Draw/build/draw_tests` | pass |
 | Commands and classes in tool4d, interpreted and compiled | `python3 tools/run_4d_tests.py`, then with `--compiled` | pass |
 | Forms, input methods, templates, records, windows, print in 4D | `python3 tools/run_gui_tests.py` | 7 of 7 |
-| Tutorial | [tutorial](../Samples/DrawTutorial/README.md#check-it) | 32 steps in tool4d, 33 in 4D |
+| Tutorial | [tutorial](../Samples/DrawTutorial/README.md#check-it) | 34 steps in tool4d, 35 in 4D |
 | Pipeline scripts | `python3 tools/run_pipeline_tests.py` | 230 pass |
 
-`python3 tools/package_local.py` makes a macOS package signed with a Developer ID. The last one was made before the additions. It is **not notarized**, so Gatekeeper rejects a downloaded copy. The Build workflow notarizes.
+`python3 tools/package_local.py` makes a macOS package signed with a Developer ID. The last one includes everything above, and tool4d places PDF pages with it. It is **not notarized**, so Gatekeeper rejects a downloaded copy. The Build workflow notarizes.
 
-## Works on Windows
+## Works on Windows, without PDF pages
 
 Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 21.2, on an ARM computer that runs the x64 code in emulation:
 
@@ -33,6 +33,8 @@ Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 
 
 ## Not done
 
+- **PDF pages on Windows.** Not built there yet. See the [handover](WINDOWS-HANDOVER.md#8-pdf-pages).
+- **PDF pages in a release.** The Build workflow can't package and sign the PDFium library yet. See the [design](design/pdf-background.md#before-a-release).
 - **Windows, by hand.** 100% and 150% scaling, a display of another scale, the Microsoft IME, a real printer, keyboard menus, a computer without Visual Studio, 4D 21.3 and a real x64 processor. See the [handover](WINDOWS-HANDOVER.md#6-done-means).
 - **Speed on Windows.** 1,000 card objects take 58 ms to draw, not 33, on the emulating ARM computer. Not measured on a real x64 processor.
 - **A release.** Nothing is published. The site is built, not deployed.
@@ -41,6 +43,9 @@ Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 
 
 ## Not tested
 
+- The file dialog of **File > Place PDF Page…** in 4D: the panel was tested with `drawctl`
+- PDF plans and scans from customers: the test files were made for the test
+- PDF pages on macOS 11 and 12
 - An Intel Mac: the Intel code ran through Rosetta
 - Paper: prints went to PDF
 - Client/server: templates and global preferences kept on the server

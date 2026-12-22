@@ -27,6 +27,8 @@ struct AreaOptions {
 
 inline constexpr std::int32_t kToolCount = 10;            // 10: connector, since 1.1
 
+struct PendingPdf { Bytes file; std::string password; std::vector<Point> pages; };   // pages is empty while a password is missing
+
 struct Area {
     std::mutex mutex;
     AreaId id = 0;
@@ -49,6 +51,7 @@ struct Area {
     std::int32_t tool = 1;                                // tool code 1 to kToolCount
     enum class Mode { select, reshape, rotate } mode = Mode::select;
     std::int32_t panel = 0;                               // menu code of a panel the editor must open
+    std::shared_ptr<PendingPdf> pdf;                      // the file that panel 1015 is about
     std::string path, pathType;                           // the file behind Save
     std::int32_t bind = 0, bindProcess = 0;               // active bind
     std::map<std::int32_t, Value> bound;                  // last value exchanged per attribute

@@ -31,6 +31,7 @@ option(DRAW_BUILD_UI "Build the editor (also used by drawctl)" ${DRAW_BUILD_PLUG
 option(DRAW_BUILD_CLI "Build drawctl" ON)
 option(DRAW_BUILD_TESTS "Build native tests" ON)
 include(cmake/Skia.cmake)                                # defines draw_skia, pinned by SHA-256
+include(cmake/Pdfium.cmake)                              # defines draw_pdfium, pinned by SHA-256
 
 set(GENERATED "${CMAKE_BINARY_DIR}/generated")
 configure_file(cmake/Version.h.in "${GENERATED}/Version.h" @ONLY)
@@ -53,12 +54,13 @@ target_include_directories(draw_core PUBLIC src "${GENERATED}")   # no third-par
 
 file(GLOB RENDER CONFIGURE_DEPENDS src/render/*.cpp)
 add_library(draw_render STATIC ${RENDER})
-target_link_libraries(draw_render PUBLIC draw_core PRIVATE draw_skia)
+target_link_libraries(draw_render PUBLIC draw_core PRIVATE draw_skia draw_pdfium)
 
 if(DRAW_BUILD_CLI)
   file(GLOB CLI CONFIGURE_DEPENDS src/cli/*.cpp)
   add_executable(drawctl ${CLI})
   target_link_libraries(drawctl PRIVATE draw_render)
+  draw_copy_pdfium(drawctl "$<TARGET_FILE_DIR:drawctl>")
 endif()
 
 if(DRAW_BUILD_TESTS)
@@ -66,6 +68,7 @@ if(DRAW_BUILD_TESTS)
   file(GLOB TESTS CONFIGURE_DEPENDS tests/*.cpp)
   add_executable(draw_tests ${TESTS})
   target_link_libraries(draw_tests PRIVATE draw_render)
+  draw_copy_pdfium(draw_tests "$<TARGET_FILE_DIR:draw_tests>")
   add_test(NAME draw_tests COMMAND draw_tests)
   add_test(NAME conformance_core COMMAND drawctl exec --check
            --input "${CMAKE_CURRENT_SOURCE_DIR}/tests/conformance/conformance-core.jsonl")
@@ -129,6 +132,7 @@ if(DRAW_BUILD_PLUGIN)
     target_link_options(Draw PRIVATE -Wl,-dead_strip -Wl,-exported_symbol,_FourDPackex)
     set(COMPONENTS "$<TARGET_BUNDLE_CONTENT_DIR:Draw>/Resources/Internal Components")
     set(CLOSURE "$<TARGET_FILE:Draw>")
+    draw_copy_pdfium(Draw "$<TARGET_BUNDLE_CONTENT_DIR:Draw>/Frameworks")
   else()
     set(contents "${PLUGINS}/Draw.bundle/Contents")
     add_library(Draw SHARED ${PLUGIN} "${SDK}/4DPluginAPI.c" src/cli/Files.cpp "${GENERATED}/icu.rc")
@@ -147,6 +151,7 @@ if(DRAW_BUILD_PLUGIN)
       COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/manifest.json"
               "${CMAKE_CURRENT_SOURCE_DIR}/constants.xlf" "${contents}/Resources")
     set(COMPONENTS "${contents}/Resources/Internal Components")
+    draw_copy_pdfium(Draw "$<TARGET_FILE_DIR:Draw>")
     set(CLOSURE "${CMAKE_BINARY_DIR}/Draw.map" --search "${CMAKE_BINARY_DIR}")
   endif()
   target_include_directories(Draw PRIVATE "${SDK}")

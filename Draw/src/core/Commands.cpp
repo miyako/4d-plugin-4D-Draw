@@ -227,7 +227,7 @@ void Ctx::edit(const std::function<void(Document&)>& fn) {
 static const std::vector<Handler>& handlers() {
     static const auto table = [] {
         std::vector<Handler> v(commandTable().size() + 2, nullptr);
-        for (auto list : {areaHandlers(), objectHandlers(), attributeHandlers(), fileHandlers()})
+        for (auto list : {areaHandlers(), objectHandlers(), attributeHandlers(), fileHandlers(), pdfHandlers()})
             for (const Entry& e : list) if (auto* c = findCommand(e.name)) v[std::size_t(c->selector)] = e.run;
         return v;
     }();

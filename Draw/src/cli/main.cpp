@@ -30,6 +30,7 @@ const char* kHelp =
     "  drawctl render INPUT --output OUT [--format png|svg|pdf|jpeg|4dw] [--scale N | --dpi N]\n"
     "          [--background transparent|#RRGGBB] [--scope document|foreground|background | --ids 1,2]\n"
     "          [--canvas paper|adaptive] [--values FILE] [--quality 1-100] [--no-embed] [--text-as-paths]\n"
+    "  drawctl pdf INPUT [--page N --output OUT] [--dpi N] [--password TEXT]\n"
     "  drawctl exec [--input FILE] [--output FILE] [--check] [--stop-on-error] [--root DIR] [--blob-dir DIR]\n"
     "  drawctl diff A B [--scale N] [--channel-threshold N] [--max-ratio N] [--output DIFF.png]\n"
     "  drawctl contract check|emit --root DIR\n\n"
@@ -233,6 +234,23 @@ int renderCommand(const Arguments& a) {
     write(out, result);
     return 0;
 }
+int pdfCommand(const Arguments& a) {
+    count(a, 1, 1);
+    Bytes b = read(a.positional[0]);
+    auto need = [&](Err e) { if (e != Err::ok) throw Failure{e == Err::badFileType || e == Err::permission ? 3 : 1, errorMessage(e)}; };
+    if (a.has("page") != a.has("output")) throw Usage{"--page and --output belong together."};
+    if (a.has("page")) {
+        auto r = render::pdfPage(b, a.get("password"), int(a.number("page", 1, 1, 1e6)), a.number("dpi", 200, 72, 600), a.has("dpi") ? 0 : 64e6);
+        need(r.error);
+        write(a.get("output"), *r.value.picture.bytes);
+        log(2, std::to_string(r.value.pixelWidth) + " x " + std::to_string(r.value.pixelHeight) + " " + r.value.picture.mime);
+        return 0;
+    }
+    auto r = render::pdfPages(b, a.get("password"));
+    need(r.error);
+    for (Point s : r.value) std::cout << json::formatNumber(s.x) << " x " << json::formatNumber(s.y) << "\n";
+    return 0;
+}
 int diff(const Arguments& a) {
     count(a, 2, 2);
     double scale = a.number("scale", 2, 0.1, 16), threshold = a.number("channel-threshold", 2, 0, 255), most = a.number("max-ratio", 0, 0, 1);
@@ -295,6 +313,7 @@ int run(const std::vector<std::string>& a) {
     if (c == "info") return info(parse(v, 1, {}, {}));
     if (c == "validate") return validate(parse(v, 1, {}, {}));
     if (c == "render") return renderCommand(parse(v, 1, {"output", "format", "scale", "dpi", "background", "scope", "ids", "canvas", "values", "quality"}, {"no-embed", "text-as-paths"}));
+    if (c == "pdf") return pdfCommand(parse(v, 1, {"page", "output", "dpi", "password"}, {}));
     if (c == "diff") return diff(parse(v, 1, {"scale", "channel-threshold", "max-ratio", "output"}, {}));
     if (c == "exec") {
         Arguments k = parse(v, 1, {"input", "output", "root", "blob-dir"}, {"check", "stop-on-error"});

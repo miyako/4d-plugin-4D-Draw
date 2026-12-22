@@ -6,6 +6,8 @@
 | `DR Error` is 1 in a form | The area's variable is not a Longint, or belongs to another process |
 | I set a fill colour and nothing changed | The pattern is still 2, white. Pass pattern 3 |
 | Everything is far too large | The area counts in inches. Call `DR SET RULER($area; 6; 6; 1; 1; 10)` for centimetres or `(11; 11; …)` for points |
+| Error 69 with a PDF | `libpdfium.dylib` or `pdfium.dll` is missing from `Draw.bundle`. Copy the whole bundle again |
+| Error -54 with a PDF | It needs a password, or the password is wrong: `$area.placePdf($file; {password: "…"})` |
 | A button is where the drawing should be | The area is smaller than 300 × 150 points. Make it larger, or `DR SET ENTERABLE($area; 1; 1)` |
 | `<<[Table]Field>>` instead of the value | Values are not shown: `DR DO COMMAND($area; 7006)`. Or the expression is [not trusted](04-database.md#expressions-and-safety) |
 | Error 53 on opening an old file | It is a drawing of the 2004 plug-in. See the [migration guide](../migration/README.md#old-drawings) |

@@ -1,5 +1,6 @@
 // Menu commands. The interface, DR DO COMMAND and the keyboard all end here.
 #include "Internal.h"
+#include "PdfPage.h"
 #include "Strings.h"
 #include <algorithm>
 #include <cmath>
@@ -113,7 +114,7 @@ MenuState menuState(const Area& a, std::int32_t code) {
         case 1006: m.enabled = !a.name.empty(); break;
         case 1009: case 1012: m.enabled = objects; break;
         case 1011: m.enabled = a.kind == Area::Kind::form; break;
-        case 1013: m.enabled = on; break;
+        case 1013: case 1015: m.enabled = on; break;
         case 1014: m.enabled = any; break;
         case 2001: m.enabled = on && d.canUndo(); break;
         case kRedo: m.enabled = on && d.canRedo(); break;
@@ -389,6 +390,7 @@ Err run(Host& host, const std::shared_ptr<Area>& area, std::int32_t code) {
         case 1009: return invoke(host, "DR PRINT", {L(id), L(1), L(1)});
         case 1011: host.openFullWindow(area); return Err::ok;
         case 1013: return invoke(host, "DR OPEN DOCUMENT", {L(id), T(""), L(1)});
+        case 1015: return openPdf(host, area);
         case 1014: return invoke(host, "DR SAVE DOCUMENT", {L(id), T(""), T("PNG"), L(1)});
         case 2003: return copy(host, area, true);
         case 2004: return copy(host, area, false);

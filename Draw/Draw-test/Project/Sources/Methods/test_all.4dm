@@ -14,6 +14,7 @@ If (Application info.headless)
 	End if 
 	test_step("test_component")
 	test_step("test_extensions")
+	test_step("test_pdf")
 	test_step("test_manual")
 	test_step("test_migration")
 	test_step("test_workers")

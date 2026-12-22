@@ -57,6 +57,7 @@ std::span<const Entry> areaHandlers();
 std::span<const Entry> objectHandlers();
 std::span<const Entry> attributeHandlers();
 std::span<const Entry> fileHandlers();
+std::span<const Entry> pdfHandlers();
 
 // ---- objects ---------------------------------------------------------------------------------
 Object object(Document&, ObjectId);                       // a copy to edit; fails with 2

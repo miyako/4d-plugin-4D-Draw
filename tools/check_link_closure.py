@@ -78,7 +78,7 @@ def main():
             found[component] = hits
     print(f"{platform}: linked third-party components: " + ", ".join(f"{k} ({v})" for k, v in sorted(found.items())))
     undeclared = sorted(set(found) - declared)
-    unused = sorted(declared - set(found) - {"four-d-chart"})  # source code, not a library
+    unused = sorted(declared - set(found) - {"four-d-chart", "pdfium"})  # source code; a separate library
     if unused:
         print("declared but not detected (notice kept, verify): " + ", ".join(unused))
     if undeclared:

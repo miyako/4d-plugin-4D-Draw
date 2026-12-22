@@ -8,6 +8,14 @@
   "height": 732
  },
  {
+  "name": "lesson12_rooms",
+  "group": "drawing",
+  "title": "On a PDF plan",
+  "caption": "A page of a PDF lies behind the rooms.",
+  "width": 1020,
+  "height": 850
+ },
+ {
   "name": "lesson11_styles",
   "group": "drawing",
   "title": "Styles",
@@ -204,6 +212,14 @@
   "group": "screen",
   "title": "Data panel",
   "caption": "Rules without code.",
+  "width": 1800,
+  "height": 1240
+ },
+ {
+  "name": "pdf",
+  "group": "screen",
+  "title": "Place PDF Page",
+  "caption": "A page of a PDF goes behind the drawing.",
   "width": 1800,
   "height": 1240
  }

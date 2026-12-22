@@ -756,6 +756,16 @@
       "theme": "4D Draw: Extensions",
       "syntax": "DR SET OBJECT(&L;&L;&J)",
       "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR Get PDF pages(&T;&T):J",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR Place PDF page(&L;&T;&L;&J):L",
+      "threadSafe": true
     }
   ]
 }

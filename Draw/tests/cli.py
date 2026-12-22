@@ -3,6 +3,7 @@
 
     tests/cli.py <drawctl>"""
 import json
+import os
 import re
 import struct
 import subprocess
@@ -205,6 +206,15 @@ def editor():  # the connector tool and the panels, by mouse and keyboard
     check(a[11]["result"] == 4, "one line was made")
     a = session(boxes + [tool, drag((200, 400), (300, 440)), ("DR Get object", [1, 4])])
     check("from" not in a[7]["result"]["connector"] and "to" not in a[7]["result"]["connector"], f"free ends: {a[7]}")
+    # A drag that starts on an object that can't move, such as a plan at the back, selects what is on it
+    plan = [boxes[0], ("DR Draw rectangle", [1, 0.5, 0.5, 7, 6, 0, 0]), ("DR LOCK", [1, 1, 128, 1]), *boxes[1:], ("DR SELECT", [1, -1, 0])]
+    around, spot = ((185, 85), (530, 200)), (300, 300)
+    ids = [{"cmd": "DR Get ID", "args": [1, 0, i]} for i in (1, 2, 3)]
+    a = session(plan + [drag(*around), ("DR Count", [1, 0]), *ids, drag(spot, spot), ("DR Count", [1, 0]), ids[0], drag(spot, (320, 320)), ("DR Count", [1, 0])])
+    n = len(plan)
+    check(a[n + 1]["result"] == 3 and [x["result"] for x in a[n + 2:n + 5]] == [2, 3, 4], f"a drag on a locked plan selects: {a[n + 1:n + 5]}")
+    check(a[n + 6]["result"] == 1 and a[n + 7]["result"] == 1, f"a click selects the plan: {a[n + 6:n + 8]}")
+    check(a[n + 9]["result"] == 0, f"a drag around nothing: {a[n + 9]}")
     # Every panel: Escape changes nothing, OK without a change changes nothing
     linked = boxes + [("DR SET OBJECT", [1, 1, {"data": NEW["data"], "shadow": NEW["shadow"]}]), ("DR SET OBJECT", [1, 2, {"fill": NEW["fill"]}]), tool, drag(first, second)]
     for panel in (4018, 4023, 4024, 4025):
@@ -213,7 +223,38 @@ def editor():  # the connector tool and the panels, by mouse and keyboard
             check(a[-1]["result"] == a[-4]["result"], f"panel {panel} {end} changes nothing: {json.dumps(a[-4]['result']['objects'])} {json.dumps(a[-1]['result']['objects'])}")
 
 
-for test in (options, lines, files, format2, editor):
+def pdf():  # drawctl pdf, and the panel of Place PDF Page
+    locked = HERE / "documents/locked.pdf"
+    with tempfile.TemporaryDirectory() as folder:
+        plan, png = Path(folder) / "plan.pdf", Path(folder) / "page.png"
+        check(run("render", EXAMPLE, "--output", plan)[0] == 0, "a PDF to place")
+        code, out, _ = run("pdf", plan)
+        width, height = (float(v) for v in out.split(b" x "))
+        check(code == 0 and width > 100, f"page sizes: {out}")
+        check(run("pdf", plan, "--page", 1, "--output", png, "--dpi", 144)[0] == 0 and png.read_bytes()[:4] == b"\x89PNG", "a page as PNG")
+        size = struct.unpack(">II", png.read_bytes()[16:24])
+        check(abs(size[0] - 2 * width) <= 1 and abs(size[1] - 2 * height) <= 1, f"144 dpi: {size}")
+        check([run("pdf", plan, "--page", 2, "--output", png)[0], run("pdf", plan, "--page", 1)[0], run("pdf", EXAMPLE)[0], run("pdf", locked)[0],
+               run("pdf", locked, "--password", "open sesame")[0]] == [1, 2, 3, 3, 0], "exit codes")
+    key = lambda k: {"op": "input", "area": 1, "events": [{"type": "key", "key": k}]}
+    frame = {"op": "input", "area": 1, "events": [{"type": "mouseMove", "x": 5, "y": 5}]}  # as in the window, where one is drawn before the next key
+    typed = lambda t: {"op": "input", "area": 1, "events": [{"type": "text", "text": t}]}
+    os.environ["DR_FILE"] = "locked.pdf"
+    begin = [("DR New offscreen area", []), ("DR DO COMMAND", [1, 1015]), frame]
+    try:
+        a = session(begin + [typed("guess"), key("enter"), frame, typed("open sesame"), key("enter"), ("DR Count", [1, -1]), frame, key("enter"), ("DR Get document", [1])], str(locked.parent))
+        d = a[-1]["result"]
+        check(a[8]["result"] == 0 and len(d["objects"]) == 1, f"placed after the right password: {a[8]}")
+        check(d["objects"][0]["frame"] == {"x": 0, "y": 0, "width": 300, "height": 200} and d["objects"][0]["locks"] != 0, f"in its real size, locked: {d['objects'][0]}")
+        check([d["settings"]["width"], d["settings"]["height"]] == [300, 200], f"an empty drawing takes the page's size: {d['settings']}")
+        check("sesame" not in json.dumps(d), "the password is not kept")
+        a = session(begin + [typed("open sesame"), key("enter"), frame, key("escape"), ("DR Count", [1, -1])], str(locked.parent))
+        check(a[-1]["result"] == 0, "Escape places nothing")
+    finally:
+        del os.environ["DR_FILE"]
+
+
+for test in (options, lines, files, format2, editor, pdf):
     test()
 print("cli: ok" if not failed else f"cli: {failed} failed")
 sys.exit(1 if failed else 0)

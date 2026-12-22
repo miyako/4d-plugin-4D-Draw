@@ -1,6 +1,7 @@
 // Skia raster and PDF output, and the plugin's own SVG writer.
 #pragma once
 #include "../core/Scene.h"
+#include "../core/Services.h"
 #include <span>
 
 namespace dr::render {
@@ -23,6 +24,9 @@ Result<Bytes> encode(const Scene&, Format, const ExportOptions&, const Bytes* do
 Result<Bytes> pdf(std::span<const Scene> pages, double pageWidth, double pageHeight, Point at = {});   // at: where each scene's area starts on the page
 Result<Bytes> embeddedDocument(const Bytes& picture);        // Err::noPicture when absent
 Result<Resource> decodeResource(Bytes picture);              // validates and measures
+
+Result<std::vector<Point>> pdfPages(const Bytes& file, const std::string& password);      // see Services
+Result<PdfPicture> pdfPage(const Bytes& file, const std::string& password, int page, double dpi, double mostPixels);
 
 Result<Bytes> encodeAdaptive(const Scene&, const ExportOptions&, const Bytes* document);     // PNG as on a dark screen
 Result<Bytes> encodePixels(const void* bgra, int width, int height, std::size_t rowBytes, double scale);

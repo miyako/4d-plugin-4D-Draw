@@ -501,6 +501,12 @@ static constexpr ParamInfo kParams[] = {
     {"area", 'L', false},
     {"scope", 'L', false},
     {"properties", 'J', false},
+    {"path", 'T', false},
+    {"password", 'T', false},
+    {"area", 'L', false},
+    {"path", 'T', false},
+    {"page", 'L', false},
+    {"options", 'J', false},
 };
 
 static constexpr CommandRow kCommands[] = {
@@ -654,6 +660,8 @@ static constexpr CommandRow kCommands[] = {
     {"DR Get object", 149, 493, 2, 'J', true},
     {"DR SET DATA", 150, 495, 2, 0, true},
     {"DR SET OBJECT", 151, 497, 3, 0, true},
+    {"DR Get PDF pages", 152, 500, 2, 'J', true},
+    {"DR Place PDF page", 153, 502, 4, 'L', true},
 };
 
 static constexpr CodeText kErrors[] = {
@@ -782,6 +790,7 @@ static constexpr MenuRow kMenus[] = {
     {1011, 1011, "File", "Go to Full Page"},
     {1012, 1012, "File", "Print Merge"},
     {1013, 1013, "File", "Import..."},
+    {1015, 1015, "File", "Place PDF Page"},
     {1014, 1014, "File", "Export Selection as..."},
     {2001, 2001, "Edit", "Undo"},
     {2003, 2003, "Edit", "Cut"},

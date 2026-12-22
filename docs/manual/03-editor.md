@@ -19,6 +19,14 @@
 
 A shape with no fill is selected by its outline.
 
+## Draw on a plan
+
+**File > Place PDF Page…** puts one page of a PDF behind the drawing, in its real size. Choose the page, then **OK**.
+
+![The Place PDF Page panel](images/pdf-en.png)
+
+The page is a locked picture: it doesn't move while you draw on it, and a drag that starts on it selects the shapes inside the rectangle. To move or remove it, click it, clear its locks in **Object > Lock…**, and then drag or delete it. [More about PDF pages](05-files-and-printing.md#a-pdf-page-as-background).
+
 ## Draw
 
 Choose a tool, then drag. The tool returns to the pointer after one object; double-click a tool to keep it.

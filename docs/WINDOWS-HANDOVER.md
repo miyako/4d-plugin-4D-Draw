@@ -37,7 +37,7 @@ You need Visual Studio 2022 with **C++ Clang tools for Windows** (ClangCL), CMak
 Git, Python 3.12 or later and 4D 21 LTS (tested here with 21.3).
 
 ```powershell
-git clone --branch draw-1.1.0 https://github.com/miyako/4d-plugin-4D-Draw.git
+git clone --branch draw-pdf https://github.com/miyako/4d-plugin-4D-Draw.git
 cd 4d-plugin-4D-Draw
 git submodule update --init --recursive
 ./tools/build-windows.ps1
@@ -156,7 +156,7 @@ window procedure is restored).
 |:--|:--|
 | Windows: drawing, printing, clipboard, input method | `Draw/src/plugin/HostWin.cpp` (macOS: `HostMac.mm`; interface: `Adapter.h`) |
 | Area events, autosave, templates, full window | `Draw/src/plugin/PluginArea.cpp` |
-| Arguments of the 150 commands | `Draw/src/plugin/Marshal.cpp`, generated table `Draw/src/core/Tables.inc` |
+| Arguments of the 152 commands | `Draw/src/plugin/Marshal.cpp`, generated table `Draw/src/core/Tables.inc` |
 | 4D calls | `Draw/src/plugin/SdkHost.cpp` |
 | Commands and drawing model, without 4D | `Draw/src/core` |
 | PNG, PDF, SVG, text layout | `Draw/src/render` |
@@ -208,3 +208,24 @@ Found and fixed on the way:
   could not work on Windows. See `inside()` in `cli/Files.cpp`.
 - The Build and Test workflow runs tool4d with `--dataless`. `test_all` now skips what needs a record there:
   `test_records`, `test_references`, `manual_bind` and a part of `test_extensions`. `run_4d_tests.py` still runs everything.
+
+## 8. PDF pages
+
+Branch `draw-pdf` adds two commands, a panel, two DrawKit functions and a tutorial lesson
+([design](design/pdf-background.md)). Written and tested on macOS. **Never built on Windows.**
+
+Configuration downloads a second pinned archive, PDFium (`Draw/cmake/Pdfium.cmake`, SHA-256 checked).
+Set `PDFIUM_ARCHIVE_DIR` to build offline. The build copies `pdfium.dll` next to `Draw.4DX`, and next to
+`drawctl.exe` and `draw_tests.exe`. The plugin loads it on first use, so it is not in the imports of `Draw.4DX`.
+
+- [ ] It builds. Look first at the Windows part of `Draw/src/render/Pdf.cpp` (`LoadLibraryExW`) and the `pdf` file type in `SdkHost.cpp`.
+- [ ] All checks of section 2 pass, interpreted and compiled. New: seven tests `pdf_…` in `draw_tests`, a part of `cli.py`, `test_pdf` in 4D.
+- [ ] `dumpbin /dependents` on `pdfium.dll`: system DLLs only.
+- [ ] Tutorial: 34 steps in tool4d, 35 in 4D. Look at lesson 12.
+- [ ] In a form, **File > Place PDF Page…**: the file dialog, the preview, a page number, and a protected file
+      (`Draw/tests/documents/locked.pdf`, password `open sesame`). Also a path with Japanese letters.
+- [ ] Drag a rectangle around shapes that lie on the locked page: they get selected. A click selects the page.
+- [ ] Remove `pdfium.dll`: error 69 for PDF pages, everything else works.
+- [ ] Print a drawing with a page behind it.
+
+The release pipeline does not know this library yet. See "Before a release" in the design.

@@ -148,6 +148,7 @@ For `DR DO COMMAND`, `DR MENU STATUS`, `DR EXPERT COMMAND` and `DR ON MENU`.
 | File | Go to Full Page | 1011 |
 | File | Print Merge | 1012 |
 | File | Import... | 1013 |
+| File | Place PDF Page | 1015 |
 | File | Export Selection as... | 1014 |
 | Edit | Undo | 2001 |
 | Edit | Cut | 2003 |

@@ -330,6 +330,13 @@ void EditorImpl::openPanel(std::int32_t code) {
             }
             break;
         case 4023: case 4024: case 4025: loadPanel(); break;
+        case 1015:
+            pdf = std::exchange(area->pdf, nullptr);
+            pdfShown = 0;
+            f.text[1] = "1";
+            f.choice[2] = d.state().objects.empty();
+            if (!pdf) panel = 0;
+            break;
         case 5006: f.choice[1] = f.choice[2] = 0; break;
         case 6010: f.text[1] = plain(s.width / unit); f.text[2] = plain(s.height / unit); break;
         case 6011:
@@ -386,6 +393,7 @@ bool EditorImpl::applyPanel() {
         case 3005: case 4015: case 4018: case 16006: return finish(applyAttributes());
         case 4023: return finish(applyConnector());
         case 4024: return applyData();
+        case 1015: return applyPdf();
         case 4025:
             for (int k : {13, 14}) if (f.touched[k] && !f.text[k].empty() && !value(k, 0, 100)) return false;
             return finish(commit("Style", -1));
@@ -522,7 +530,7 @@ void EditorImpl::drawPanel() {
             ImGui::EndCombo();
         }
     };
-    if (panelNew && panel != 4017 && panel != 6012 && panel != 4025) ImGui::SetKeyboardFocusHere();
+    if (panelNew && panel != 4017 && panel != 6012 && panel != 4025 && panel != 1015) ImGui::SetKeyboardFocusHere();
     switch (panel) {
         case 1001: ImGui::PushTextWrapPos(float(std::min(320.0, width - 50) * scale)); ImGui::TextUnformatted(t("panel.new.text").c_str()); ImGui::PopTextWrapPos(); break;
         case 3005: case 4015: case 4018: case 16006:
@@ -563,6 +571,7 @@ void EditorImpl::drawPanel() {
             break;
         }
         case 4024: ruleRows(); break;
+        case 1015: pdfRows(); break;
         case 4025: styleRows(); break;
         case 5006:
             comboRow(1, "panel.horizontal", words({"align.none", "align.left", "align.center", "align.right"}));
@@ -668,7 +677,7 @@ void EditorImpl::drawPanel() {
     panelNew = false;
     if (cancel || !open) panel = 0;
     else if (ok && applyPanel()) panel = 0;
-    if (!panel) { preview.clear(); fields = {}; frames = std::max(frames, 2); ImGui::SetWindowFocus(nullptr); }
+    if (!panel) { closePdf(); preview.clear(); fields = {}; frames = std::max(frames, 2); ImGui::SetWindowFocus(nullptr); }
 }
 
 }  // namespace dr::ui

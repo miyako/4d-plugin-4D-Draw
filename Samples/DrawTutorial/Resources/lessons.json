@@ -199,5 +199,19 @@
     "method": "lesson11_refresh"
    }
   ]
+ },
+ {
+  "title": "12. Draw on a PDF plan",
+  "text": "Put a page of a PDF behind the drawing, then draw rooms on it and link them to records.",
+  "steps": [
+   {
+    "label": "Place the plan",
+    "method": "lesson12_place"
+   },
+   {
+    "label": "Rooms on the plan",
+    "method": "lesson12_rooms"
+   }
+  ]
  }
 ]

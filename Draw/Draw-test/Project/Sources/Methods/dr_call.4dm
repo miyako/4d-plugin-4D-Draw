@@ -2732,6 +2732,44 @@ Case of
 	End if 
 	DR SET OBJECT($l1; $l2; $o3)
 	$answer.error:=DR Error($text)
+: ($name="DR Get PDF pages")
+	If ($n>=1)
+	If ($args[0]#Null)
+	$t1:=$args[0]
+	End if 
+	End if 
+	If ($n>=2)
+	If ($args[1]#Null)
+	$t2:=$args[1]
+	End if 
+	End if 
+	$object:=DR Get PDF pages($t1; $t2)
+	$answer.result:=$object
+	$answer.error:=DR Error($text)
+: ($name="DR Place PDF page")
+	If ($n>=1)
+	If ($args[0]#Null)
+	$l1:=$args[0]
+	End if 
+	End if 
+	If ($n>=2)
+	If ($args[1]#Null)
+	$t2:=$args[1]
+	End if 
+	End if 
+	If ($n>=3)
+	If ($args[2]#Null)
+	$l3:=$args[2]
+	End if 
+	End if 
+	If ($n>=4)
+	If ($args[3]#Null)
+	$o4:=$args[3]
+	End if 
+	End if 
+	$integer:=DR Place PDF page($l1; $t2; $l3; $o4)
+	$answer.result:=$integer
+	$answer.error:=DR Error($text)
 End case 
 $answer.out:=$out
 return $answer

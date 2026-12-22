@@ -1,11 +1,11 @@
 {
-  "config_sha256": "8be62a3d64549a70cbe4f2507ca9e6a6572221284497258eb153b049751c100f",
+  "config_sha256": "7e5690478406a1e1b58eb3bcff3ec954c3a58587f10b3c465e07542deb38adca",
   "contract_sha256": "01b63bccddc8c7f699da3dd1c850b31fcd89789c6152cab8f8b830509acbe941",
   "files": {
     ".gitattributes": "73b69243a53059f07cf5a68a2283eb2483bdd5b3912067ec9b10c4ec33f15c4b",
     ".github/actions/tool4d-test/action.yml": "16d5316cf61142aded1c17fd7a9bc3a568992357cf3b34438a92b6d5d9b6a705",
     ".github/plugin-pipeline-contract.json": "01b63bccddc8c7f699da3dd1c850b31fcd89789c6152cab8f8b830509acbe941",
-    ".github/plugin-pipeline.json": "8be62a3d64549a70cbe4f2507ca9e6a6572221284497258eb153b049751c100f",
+    ".github/plugin-pipeline.json": "7e5690478406a1e1b58eb3bcff3ec954c3a58587f10b3c465e07542deb38adca",
     ".github/workflows/bump-version.yml": "21a646243297ae8650bcbfc2c70abcae4ba73f977f116ced18bec83e67fe6607",
     ".github/workflows/release.yml": "e223ad6de673b6b3cd8b2a48c6ec03c6205f9da9db4fa26c1d2c49ed7c404596",
     ".github/workflows/test.yml": "c9f4b75bafbcfab76f78a7fe6f0e9b0817e5b46b438de27afc5ebb55e8d35792",

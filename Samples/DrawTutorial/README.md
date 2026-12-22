@@ -1,6 +1,6 @@
 # Tutorial project
 
-Eleven lessons for 4D Draw. Each step shows its code beside the drawing it makes. The drawing is live: change it with the mouse, the tools and the menus.
+Twelve lessons for 4D Draw. Each step shows its code beside the drawing it makes. The drawing is live: change it with the mouse, the tools and the menus.
 
 | Lesson | Steps |
 |:--|:--|

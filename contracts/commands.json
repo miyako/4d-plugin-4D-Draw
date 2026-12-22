@@ -5801,6 +5801,87 @@
       ],
       "contract": "Merges style, data, connector, shadow and parts of fill, line and picture into each object of the scope, as in the document schema. Null removes one. style, a name or {name, palette, color}, is applied first and not stored. On error nothing changes.",
       "syntax": "DR SET OBJECT(&L;&L;&J)"
+    },
+    {
+      "selector": 152,
+      "name": "DR Get PDF pages",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "path",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "password",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": "Object",
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "-54",
+        "-43",
+        "52",
+        "69"
+      ],
+      "contract": "{pages: [{width, height}]}, in points as the page is shown. -54: the password is missing or wrong. A damaged page has the size 0.",
+      "syntax": "DR Get PDF pages(&T;&T):J"
+    },
+    {
+      "selector": 153,
+      "name": "DR Place PDF page",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "path",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "page",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "options",
+          "legacyType": "Object",
+          "token": "&J",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "-54",
+        "-43",
+        "1",
+        "52",
+        "58",
+        "62",
+        "63",
+        "69",
+        "76"
+      ],
+      "contract": "A page as a locked picture behind all objects, in its real size. Options: dpi 72 to 600 (default 200, less for very large pages), x and y in base units, lock (default true), resize (default false: the drawing keeps its size), password. The PDF itself is not kept. Returns the object ID.",
+      "syntax": "DR Place PDF page(&L;&T;&L;&J):L"
     }
   ]
 }

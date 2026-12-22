@@ -10,6 +10,7 @@ by another program: the lessons are the tutorial's, the art is the DR commands b
 import argparse
 import concurrent.futures
 import json
+import os
 import math
 import shutil
 import struct
@@ -24,6 +25,7 @@ BROCHURE = ROOT / "docs/brochure/images"
 GALLERY = ROOT / "site/public/gallery"
 LESSONS = {
     "lesson11_live": ("Live plan", "Records decide the colours, the texts and the gauges."),
+    "lesson12_rooms": ("On a PDF plan", "A page of a PDF lies behind the rooms."),
     "lesson11_styles": ("Styles", "Six ready-made looks, and one of your own."),
     "lesson11_connectors": ("Connectors", "Lines that stay attached when a box moves."),
     "lesson6_plan": ("Floor plan", "One rectangle per record, at 1:75."),
@@ -46,11 +48,12 @@ LESSONS = {
 }
 SCREENS = {"editor": ("Editor", "Menus, tools, rulers and coordinates around a drawing."), "editor-dark": ("Dark appearance", "The page keeps its colours."),
            "editor-ja": ("Japanese", "One of five interface languages."), "panel": ("Attributes", "A panel inside the area."),
-           "styles": ("Styles panel", "The drawing shows each style before you choose."), "data": ("Data panel", "Rules without code.")}
+           "styles": ("Styles panel", "The drawing shows each style before you choose."), "data": ("Data panel", "Rules without code."),
+           "pdf": ("Place PDF Page", "A page of a PDF goes behind the drawing.")}
 # What showData sends for the rooms of tutorial_seed: a drawing never holds its data.
 ROOMS = [(2, 2, "Reception"), (10, 10, "Meeting room"), (4, 4, "Kitchen"), (0, 0, "Corridor"), (12, 9, "Open space"), (3, 2, "Studio"), (0, 0, "Archive")]
 IN_MANUAL = {"lesson1_shapes", "lesson2_scale", "lesson3_frames", "lesson4_curves", "lesson5_named", "lesson5_group", "lesson6_plan", "lesson6_find", "lesson8_label",
-             "lesson10_errors", "lesson10_batch", "lesson11_styles", "lesson11_connectors", "lesson11_live"}
+             "lesson10_errors", "lesson10_batch", "lesson11_styles", "lesson11_connectors", "lesson11_live", "lesson12_rooms"}
 NAVY, NAVY2, BLUE, TEAL, AMBER, CORAL, PALE = 0x1B2A4A, 0x2C4068, 0x4C86F0, 0x2BB8B6, 0xF5B23B, 0xEF6F51, 0x8FD9D8
 
 
@@ -239,21 +242,23 @@ def cover_wide():
 ART = {"cover": cover, "back": back, "plan": plan, "curves": curves, "mosaic": mosaic, "flow": flow, "cover-wide": cover_wide}
 
 
-def rows():
-    keys = [o["data"]["key"] for o in json.loads((CHECK / "lesson11_live.4dw").read_text(encoding="utf-8"))["objects"] if "data" in o]
-    return {"rooms": [{"ID": k, "name": n, "seats": s, "taken": t, "free": s - t, "used": t / s if s else 0} for k, (s, t, n) in zip(keys, ROOMS)]}
+def rows(name):
+    keys = [o["data"]["key"] for o in json.loads((CHECK / f"{name}.4dw").read_text(encoding="utf-8"))["objects"] if "data" in o]
+    return {"rooms": [{"ID": k, "name": n, "seats": s, "taken": t, "free": s - t, "used": t / s if s else 0} for k, (s, t, n) in zip(keys, ROOMS if name == "lesson11_live" else [r for r in ROOMS if r[0]])]}
 
 
 def screen(drawing, options, selected, menu=None, width=900, height=620):
     s = Script()
     s.cmd("DR SET AREA OPTIONS", 1, options)
-    s.cmd("DR OPEN DOCUMENT", 1, drawing + ".4dw", 0)
+    if drawing:
+        s.cmd("DR OPEN DOCUMENT", 1, drawing + ".4dw", 0)
     if menu == 4024:
         s.cmd("DR SET DATA", 1, {"orders": [{"ID": 1024, "customer": "Miller & Co", "late": True, "done": 0.6}]})
         s.cmd("DR SET OBJECT", 1, selected, {"data": {"source": "orders", "key": 1024, "rules": [
             {"set": "fill.color", "when": [{"field": "late", "op": "=", "value": True}], "value": "#B4371F"}, {"set": "level", "field": "done"}]}})
     s.cmd("DR DISPLAY OPTIONS", 1, 1 + 8 + 16 + 32 + 64 + 2048, 1)
-    s.cmd("DR SELECT", 1, -1, 0)
+    if drawing:
+        s.cmd("DR SELECT", 1, -1, 0)
     for i in selected if isinstance(selected, tuple) else (selected,):
         s.cmd("DR SELECT", 1, i, 1)
     if menu:
@@ -273,8 +278,9 @@ def main():
         with tempfile.TemporaryDirectory() as folder:
             for name in ("lesson5_flow", "lesson6_plan", "lesson8_label", "lesson11_connectors"):
                 shutil.copy(CHECK / f"{name}.4dw", folder)
+            shutil.copy(CHECK.parent / "floor plan.pdf", folder)
             (Path(folder) / "in.jsonl").write_text("\n".join(script.lines) + "\n", encoding="utf-8")
-            r = subprocess.run([drawctl, "exec", "--input", "in.jsonl"], cwd=folder, capture_output=True, text=True)
+            r = subprocess.run([drawctl, "exec", "--input", "in.jsonl"], cwd=folder, capture_output=True, text=True, env={**os.environ, "DR_FILE": "floor plan.pdf"})  # what the file dialog answers
             bad = [x for x in r.stdout.splitlines() if json.loads(x).get("error")]
             if r.returncode or bad:
                 raise SystemExit(f"{targets[0].name}: {bad[:3]} {r.stderr[:300]}")
@@ -283,10 +289,10 @@ def main():
 
     def lesson(name):
         out = GALLERY / f"{name}.png"
-        if name == "lesson11_live":
+        if name in ("lesson11_live", "lesson12_rooms"):
             s = Script()
             s.cmd("DR OPEN DOCUMENT", 1, f"{name}.4dw", 0)
-            s.cmd("DR SET DATA", 1, rows())
+            s.cmd("DR SET DATA", 1, rows(name))
             s.cmd("DR SELECT", 1, -1, 1)
             s.cmd("DR Export to blob", 1, 0, "png", {"scale": 2, "background": "#FFFFFF", "embed": False})
             with tempfile.TemporaryDirectory() as folder:
@@ -329,6 +335,7 @@ def main():
                  (run, (screen("lesson11_connectors", {"language": lang}, (-1,), 4025), p / "styles.png", *extra("styles"), *([MANUAL / "styles-en.png"] if lang == "en" else [])))]
         if lang == "en":
             jobs.append((run, (screen("lesson11_connectors", {"language": lang}, 1, 4024), p / "data.png", *extra("data"), MANUAL / "data-en.png")))
+            jobs.append((run, (screen(None, {"language": lang}, (), 1015), GALLERY / "pdf.png", MANUAL / "pdf-en.png")))
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         for f in [pool.submit(f, *a) for f, a in jobs]:
             f.result()

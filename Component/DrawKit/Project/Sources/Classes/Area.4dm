@@ -204,6 +204,26 @@ Function picture($picture : Picture; $x : Real; $y : Real) : cs.Shape
 	DR SET ORIGIN(This.ref; $h; $v; 0)
 	return $id=0 ? cs.Shape.new(This; 0) : This._shape($id; "DR SET ORIGIN")
 	
+	// A page of a PDF file as a locked picture behind everything, in its real size: a plan to draw on.
+	// $options: {page; dpi; x; y; lock; resize; password}. page is 1 when omitted. resize gives the
+	// drawing the size of the page. The PDF itself is not kept in the drawing.
+	//   $area.placePdf($file; {page: 2; resize: true})
+Function placePdf($file : 4D.File; $options : Object) : cs.Shape
+	var $o : Object
+	var $page; $id : Integer
+	$o:=$options=Null ? {} : OB Copy($options)
+	$page:=$o.page=Null ? 1 : $o.page
+	OB REMOVE($o; "page")
+	$id:=DR Place PDF page(This.ref; $file.platformPath; $page; $o)
+	This._check("DR Place PDF page")
+	return cs.Shape.new(This; $id)
+	
+	// The size of each page of a PDF file, in points: [{width; height}]. Null on error.
+Function pdfPages($file : 4D.File; $password : Text) : Collection
+	var $pages : Object
+	$pages:=DR Get PDF pages($file.platformPath; $password)
+	return This._check("DR Get PDF pages") ? $pages.pages : Null
+	
 	// A line that stays attached to both objects when one of them moves. $from and $to are Shapes, or
 	// {x; y} for a free end. $options: {route; bend; endmarks; kind; from; to}. route is "straight",
 	// "elbow" or "curve"; bend 0 to 1; endmarks and kind as for .endmarks(); from and to are {port; gap}
