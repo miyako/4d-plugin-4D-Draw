@@ -1,8 +1,8 @@
 # Windows handover
 
 For the agent, or person, who takes over on **Windows**. The plugin is complete and tested on
-macOS. The Windows code is written, but it has **never been compiled**: there was no Windows
-computer in the first session. Your job is to build it, run the checks below, fix what fails and
+macOS. The Windows code is written, but it has **never been built completely**: there was no
+Windows computer in the first session. Your job is to build it, run the checks below, fix what fails and
 record the results.
 
 Read first: [AGENTS.md](../AGENTS.md) and [SKILL.md](../SKILL.md) for the repository's rules, then
@@ -22,6 +22,18 @@ Read first: [AGENTS.md](../AGENTS.md) and [SKILL.md](../SKILL.md) for the reposi
   `winspool.drv`.
 
 ## 1. Build
+
+**Start here: the build fails.** The [first Windows build](https://github.com/miyako/4d-plugin-4D-Draw/actions/runs/51153172994),
+on GitHub at commit `14d2361`, compiled `draw_core` and then stopped in `draw_render`:
+
+```
+third_party/externals/icu/source/common/unicode/udata.h(22,10): fatal error: 'unicode/utypes.h' file not found
+```
+
+`Draw/src/render/Icu_win.cpp` includes that header, and ICU's own folder is not in the include
+paths. Likely fix, not tried: in `Draw/cmake/Skia.cmake`, near line 65, add
+`"${dir}/third_party/externals/icu/source/common"` to the Windows include directories of
+`draw_skia`. Nothing after this point has been compiled on Windows, so expect more errors.
 
 You need Visual Studio 2022 with **C++ Clang tools for Windows** (ClangCL), CMake 3.21 or later,
 Git, Python 3.12 or later and 4D 21 LTS (tested here with 21.3).

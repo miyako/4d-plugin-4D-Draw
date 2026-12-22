@@ -19,7 +19,7 @@ All 148 commands, the editor, printing, DrawKit and the documentation. Checked o
 
 ## Not done
 
-- **Windows.** The code is written but has never been compiled. Start with the [handover](WINDOWS-HANDOVER.md). The Build workflow needs the Windows build too, so there is no release before that.
+- **Windows.** The code is written but does not build yet: the first build, on GitHub, stopped at a missing include folder. Start with the [handover](WINDOWS-HANDOVER.md). The Build workflow needs the Windows build too, so there is no release before that.
 - **A release.** Nothing is published. The site is built, not deployed.
 - **Translations** of the editor and the brochure have not been read by native speakers.
 - **`draw_export`**, in the migration guide, has not been run in 4D 2004.
