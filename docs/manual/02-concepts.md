@@ -57,7 +57,7 @@ $area.clear().units("cm"; "m"; 0.5)
 DR SET DISPLAY($area.ref; 1; 1)  // rulers
 $area.rectangle(1; 1; 12; 8).fill("#F7F9FB").stroke("#1F2933"; 3).name("Room")
 $desk:=$area.rectangle(2; 2; DR Scale to base($area.ref; 1.6); DR Scale to base($area.ref; 0.8)).fill("#E8D5B5").stroke("#8A6D3B"; 1)
-$area.text("Desk 1.60 × 0.80 m"; 2; 3.8; 5).font("Helvetica"; 10)
+$area.text("Desk 1.60 × 0.80 m"; 2; 3.8; 5).font("Arial"; 10)
 ```
 <!-- END lesson -->
 
@@ -73,7 +73,7 @@ A fill and a line each have a colour and a **pattern**. New shapes have pattern 
 
 ![The 36 patterns](images/patterns.png)
 
-Text has a font number, valid for this session only. Get it with `DR Font number("Helvetica")`. Drawings store the font's name, so they look the same elsewhere when that font is installed. Another font replaces a missing one, and the name is kept.
+Text has a font number, valid for this session only. Get it with `DR Font number("Arial")`. Drawings store the font's name, so they look the same elsewhere when that font is installed. Another font replaces a missing one, and the name is kept.
 
 ## Errors
 

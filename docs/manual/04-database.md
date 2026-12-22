@@ -18,8 +18,8 @@ For each ($room; ds.Rooms.all())
 	$width:=DR Scale to base($area.ref; $room.width)
 	$height:=DR Scale to base($area.ref; $room.height)
 	$area.rectangle($left; $top; $width; $height).fill($room.color).stroke("#334E68"; 2.5).name("Room").refnum($room.ID)
-	$area.text($room.name; $left; $top+0.4; $width).font("Helvetica"; 12; "bold"; "#243B53").justify("center")
-	$area.text(String($room.width*$room.height; "##0.0")+" m²"; $left; $top+1; $width).font("Helvetica"; 10; "plain"; "#52606D").justify("center")
+	$area.text($room.name; $left; $top+0.4; $width).font("Arial"; 12; "bold"; "#243B53").justify("center")
+	$area.text(String($room.width*$room.height; "##0.0")+" m²"; $left; $top+1; $width).font("Arial"; 10; "plain"; "#52606D").justify("center")
 End for each
 ```
 <!-- END lesson -->
@@ -81,11 +81,11 @@ ALL RECORDS([Rooms])
 ORDER BY([Rooms]; [Rooms]name)
 $area.rectangle(1; 1; 12; 7; 0.4).fill("#FFFFFF").stroke("#1F6FB4"; 3)
 $area.rectangle(1; 1; 12; 1.6; 0.4).fill("#1F6FB4").stroke("#1F6FB4"; 3)
-$id:=$area.text(" "; 1.5; 3.2; 11).font("Helvetica"; 30; "bold"; "#243B53").id
+$id:=$area.text(" "; 1.5; 3.2; 11).font("Arial"; 30; "bold"; "#243B53").id
 DR INSERT FIELD($area.ref; $id; 0; 0; Table(->[Rooms]); Field(->[Rooms]name); "")
-$id:=$area.text(" seats"; 1.5; 5; 11).font("Helvetica"; 16).id
+$id:=$area.text(" seats"; 1.5; 5; 11).font("Arial"; 16).id
 DR INSERT FIELD($area.ref; $id; 0; 0; Table(->[Rooms]); Field(->[Rooms]seats); "")
-$id:=$area.text(" m²"; 1.5; 6; 11).font("Helvetica"; 16).id
+$id:=$area.text(" m²"; 1.5; 6; 11).font("Arial"; 16).id
 DR INSERT EXPRESSION($area.ref; $id; 0; 0; "[Rooms]width*[Rooms]height"; "##0.0")
 ```
 <!-- END lesson -->

@@ -1,9 +1,8 @@
 # Windows handover
 
 For the agent, or person, who takes over on **Windows**. The plugin is complete and tested on
-macOS. The Windows code is written, but it has **never been built completely**: there was no
-Windows computer in the first session. Your job is to build it, run the checks below, fix what fails and
-record the results.
+macOS. On Windows it builds and passes the automated checks of section 2.
+The checks by hand in section 3 are open. [Section 6](#6-done-means) has the state.
 
 Read first: [AGENTS.md](../AGENTS.md) and [SKILL.md](../SKILL.md) for the repository's rules, then
 [DESIGN/docs/SPEC.md](../DESIGN/docs/SPEC.md) ("Editor", "Pitfalls", "Acceptance tests") as needed.
@@ -23,17 +22,16 @@ Read first: [AGENTS.md](../AGENTS.md) and [SKILL.md](../SKILL.md) for the reposi
 
 ## 1. Build
 
-**Start here: the build fails.** The [first Windows build](https://github.com/miyako/4d-plugin-4D-Draw/actions/runs/51153172994),
-on GitHub at commit `14d2361`, compiled `draw_core` and then stopped in `draw_render`:
+**The build works** since 23 December 2026, on Windows 11 with Visual Studio 2022 (ClangCL 19.1.5).
+What it needed after the [first attempt](https://github.com/miyako/4d-plugin-4D-Draw/actions/runs/51153172994):
 
-```
-third_party/externals/icu/source/common/unicode/udata.h(22,10): fatal error: 'unicode/utypes.h' file not found
-```
-
-`Draw/src/render/Icu_win.cpp` includes that header, and ICU's own folder is not in the include
-paths. Likely fix, not tried: in `Draw/cmake/Skia.cmake`, near line 65, add
-`"${dir}/third_party/externals/icu/source/common"` to the Windows include directories of
-`draw_skia`. Nothing after this point has been compiled on Windows, so expect more errors.
+- ICU's own folder in the include paths (`cmake/Skia.cmake`), and `<algorithm>` in two files of `src/plugin`.
+- ICU names: the Skia archive builds ICU with the suffix `_skiko`, not `_74`. `Icu_win.cpp` sets the macros.
+- ICU data: Skia's `SkLoadICU()` accepts only a file `icudtl.dat` beside the program. `Icu_win.cpp`
+  replaces that function and loads the embedded resource.
+- LF line endings for files that are compared byte for byte (`.gitattributes`).
+- White paper under printed pixels: GDI ignores alpha, so prints had a black background. `gui_print`
+  does not notice this. Look at the PDF.
 
 You need Visual Studio 2022 with **C++ Clang tools for Windows** (ClangCL), CMake 3.21 or later,
 Git, Python 3.12 or later and 4D 21 LTS (tested here with 21.3).
@@ -77,8 +75,8 @@ python tools/run_gui_tests.py --engine "C:\Program Files\4D\<version>\4D\4D.exe"
 |:--|:--|
 | `ctest` | `draw_tests`, `conformance_core` (72 requests), `sources`, `dialogs`, `test_methods`, `cli`, `contract`, `link_closure` |
 | `run_4d_tests.py` | One `ok` line per test, then `PASS` |
+| `run_4d_tests.py test_component_compile` | `PASS`: DrawKit compiles. Run it first: a compiled project cannot load DrawKit before that |
 | `run_4d_tests.py test_compile`, then `run_4d_tests.py --compiled` | `PASS` both times. The second runs eight preemptive processes |
-| `run_4d_tests.py test_component_compile` | `PASS`: DrawKit compiles |
 | `run_gui_tests.py` | `ok` for `gui_form`, `gui_ime`, `gui_template`, `gui_record`, `gui_full`, `gui_window`, `gui_print` |
 
 Run one 4D at a time. Two of them on the same project fight over its `DerivedData`.
@@ -170,14 +168,17 @@ A `drawctl` that works while the plugin does not points at `Draw/src/plugin`.
 
 ## 6. Done means
 
-- [ ] The build has no errors, and `link_closure` lists only declared components.
-- [ ] `dumpbin /dependents` shows system DLLs only: no `VCRUNTIME`, `MSVCP` or `api-ms-win-crt`.
-- [ ] All automated checks of section 2 pass, interpreted and compiled.
-- [ ] `gui_form` looks right at 100%, 150% and 200%.
+- [x] The build has no errors, and `link_closure` lists only declared components.
+- [x] `dumpbin /dependents` shows system DLLs only: no `VCRUNTIME`, `MSVCP` or `api-ms-win-crt`.
+- [x] All automated checks of section 2 pass, interpreted and compiled (4D 21.2, not 21.3).
+- [ ] `gui_form` looks right at 100%, 150% and 200%. Done at 200% only.
 - [ ] Japanese input checked by hand.
-- [ ] Printing checked with Microsoft Print to PDF and with a real printer.
+- [ ] Printing checked with Microsoft Print to PDF and with a real printer. Done to PDF only.
 - [ ] Hand checks H2, H5, H10 and H12 done, or listed as open with the reason.
-- [ ] The Windows lines of `docs/STATUS.md` updated with the Windows version, scaling and printer.
+- [x] The Windows lines of `docs/STATUS.md` updated with the Windows version, scaling and printer.
+
+- [x] Samples use `Arial`. `Helvetica` is not installed on Windows, so `DR Font number("Helvetica")`
+      gives error 3 there. Use fonts in samples and tests that both systems have.
 
 Report anything you could not do. A build that succeeds is not a test that passed.
 

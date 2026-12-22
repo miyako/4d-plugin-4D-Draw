@@ -7,6 +7,6 @@ $l:=$area.polygon([{x: 1; y: 1}; {x: 9; y: 1}; {x: 9; y: 4}; {x: 5; y: 4}; {x: 5
 // In base units: cm² and cm. At 1 cm = 1 m the numbers are also m² and m.
 $surface:=DR Calculate area($area.ref; $l.id)
 $length:=DR Calculate perimeter($area.ref; $l.id)
-$area.text(String($surface)+" m²"; 1.5; 2; 6).font("Helvetica"; 24; "bold"; "#1F6FB4")
-$area.text("Perimeter "+String($length)+" m"; 1.5; 3.2; 6).font("Helvetica"; 12)
+$area.text(String($surface)+" m²"; 1.5; 2; 6).font("Arial"; 24; "bold"; "#1F6FB4")
+$area.text("Perimeter "+String($length)+" m"; 1.5; 3.2; 6).font("Arial"; 12)
 return "Exact values, curves and rotated objects included."

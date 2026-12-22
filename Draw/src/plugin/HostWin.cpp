@@ -29,6 +29,14 @@ std::string narrow(const std::wstring& w) {
     return s;
 }
 std::u16string_view view(const std::wstring& w) { return {reinterpret_cast<const char16_t*>(w.data()), w.size()}; }
+// Premultiplied pixels over white paper: GDI ignores alpha, so transparent pixels would come out black.
+void overWhite(Bytes& bgra) {
+    for (std::size_t i = 0; i + 3 < bgra.size(); i += 4) {
+        unsigned a = 255u - bgra[i + 3];
+        for (std::size_t k = 0; k < 3; ++k) bgra[i + k] = std::uint8_t(std::min(255u, bgra[i + k] + a));
+        bgra[i + 3] = 255;
+    }
+}
 BITMAPINFO dib(int width, int height) {
     BITMAPINFO b{};
     b.bmiHeader.biSize = sizeof b.bmiHeader;
@@ -55,6 +63,12 @@ void present(const DrawTarget& t, const void* pixels, int width, int height, std
     HDC dc = static_cast<HDC>(t.context);
     if (!dc || width <= 0 || height <= 0) return;
     BITMAPINFO b = dib(int(row / 4), height);
+    Bytes paper;
+    if (t.printing) {
+        paper.assign(static_cast<const std::uint8_t*>(pixels), static_cast<const std::uint8_t*>(pixels) + row * std::size_t(height));
+        overWhite(paper);
+        pixels = paper.data();
+    }
     int saved = SaveDC(dc);
     if (t.printing) {                             // 4D's print DC is in device pixels, the area in points
         SetMapMode(dc, MM_ANISOTROPIC);
@@ -151,11 +165,7 @@ Err writeClipboardPicture(const Bytes& png, const Bytes& svg) {
     if (!svg.empty()) ok = c.put(svgFormat(), svg.data(), svg.size()) && ok;
     render::Pixels p = render::pixels(png);                                       // for programs that know only bitmaps
     if (p.width) {
-        for (std::size_t i = 0; i < p.bgra.size(); i += 4) {                      // over white: a DIB has no alpha
-            unsigned a = 255u - p.bgra[i + 3];
-            for (int k = 0; k < 3; ++k) p.bgra[i + std::size_t(k)] = std::uint8_t(std::min(255u, p.bgra[i + std::size_t(k)] + a));
-            p.bgra[i + 3] = 255;
-        }
+        overWhite(p.bgra);
         BITMAPINFO b = dib(p.width, p.height);
         b.bmiHeader.biHeight = p.height;                                          // bottom up, as every program expects
         std::size_t row = std::size_t(p.width) * 4;
@@ -260,6 +270,7 @@ Err print(const PrintJob& job) {
             if (StartPage(dc) <= 0) { e = Err::disabled; break; }
             double scale = std::min(x * fit, 600 / 72.0);                         // 600 dpi is enough
             if ((e = job.raster(page, scale, b, w, h)) != Err::ok) break;
+            overWhite(b);
             BITMAPINFO bi = dib(w, h);
             int dw = int(w / scale * x * fit + 0.5), dh = int(h / scale * y * fit + 0.5);
             // On Page Setup's paper the sheet starts outside the printable area; otherwise centred.

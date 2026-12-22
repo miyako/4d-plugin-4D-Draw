@@ -10,7 +10,7 @@ For each ($room; ds.Rooms.all())
 	$width:=DR Scale to base($area.ref; $room.width)
 	$height:=DR Scale to base($area.ref; $room.height)
 	$area.rectangle($left; $top; $width; $height).fill($room.color).stroke("#334E68"; 2.5).name("Room").refnum($room.ID)
-	$area.text($room.name; $left; $top+0.4; $width).font("Helvetica"; 12; "bold"; "#243B53").justify("center")
-	$area.text(String($room.width*$room.height; "##0.0")+" m²"; $left; $top+1; $width).font("Helvetica"; 10; "plain"; "#52606D").justify("center")
+	$area.text($room.name; $left; $top+0.4; $width).font("Arial"; 12; "bold"; "#243B53").justify("center")
+	$area.text(String($room.width*$room.height; "##0.0")+" m²"; $left; $top+1; $width).font("Arial"; 10; "plain"; "#52606D").justify("center")
 End for each 
 return String($area.named("Room").length)+" rooms at 1:75."

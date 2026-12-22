@@ -6,6 +6,7 @@
 #include "../core/Strings.h"
 #include "../core/Text.h"
 #include "../render/Renderer.h"
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdio>

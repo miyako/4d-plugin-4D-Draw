@@ -12,7 +12,7 @@ var $area : cs.Draw.Area
 $area:=cs.Draw.Area.new()
 $area.rectangle(0.5; 0.5; 3; 2).fill("#DCEBFA").stroke("#1F6FB4"; 2).name("Box")
 $area.oval(4; 0.5; 3; 2).fill("#FDE8D4").stroke("#C9621A"; 2)
-$area.text("Hello, 4D Draw"; 0.5; 5.4; 6.5).font("Helvetica"; 28; "bold").justify("center")
+$area.text("Hello, 4D Draw"; 0.5; 5.4; 6.5).font("Arial"; 28; "bold").justify("center")
 $area.save(File("/DATA/hello.svg"))
 $area.close()
 ```
@@ -23,7 +23,7 @@ $area.close()
 
 ```4d
 $area.named("Step").stroke("#7B3FA0"; 3)
-$area.all().where("type"; "text").font("Helvetica"; 12)
+$area.all().where("type"; "text").font("Arial"; 12)
 $area.all().align("left"; "")
 ```
 

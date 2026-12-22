@@ -301,7 +301,7 @@ $id:=DR Draw oval($area.ref; 4; 0.5; 7; 2.5; 0)
 DR SET FILL ATTRIBUTES($area.ref; $id; 3; 0x00FDE8D4)
 DR SET LINE ATTRIBUTES($area.ref; $id; -1; 0x00C9621A; 2)
 $id:=DR Draw text($area.ref; 0.5; 3; 7; 3; "Drawn with DR commands"; 0; 0)
-DR SET TEXT ATTRIBUTES($area.ref; $id; DR Font number("Helvetica"); 24; 1; 1; -1; -1)
+DR SET TEXT ATTRIBUTES($area.ref; $id; DR Font number("Arial"); 24; 1; 1; -1; -1)
 ```
 <!-- END lesson -->
 
@@ -315,7 +315,7 @@ $area.rectangle(0.5; 0.5; 3; 2).fill("#DCEBFA").stroke("#1F6FB4"; 2).name("Box")
 $area.oval(4; 0.5; 3; 2).fill("#FDE8D4").stroke("#C9621A"; 2)
 $area.rectangle(0.5; 3; 3; 2; 0.4).fill("#E2F3E4").stroke("#2E8540"; 2)
 $area.arc(5.5; 4; 1.5; 1; 30; 300).fill("#F3E3F7").stroke("#7B3FA0"; 2)
-$area.text("Hello, 4D Draw"; 0.5; 5.4; 6.5).font("Helvetica"; 28; ["bold"]; "#1F2933").justify("center")
+$area.text("Hello, 4D Draw"; 0.5; 5.4; 6.5).font("Arial"; 28; ["bold"]; "#1F2933").justify("center")
 ```
 <!-- END lesson -->
 
@@ -325,7 +325,7 @@ $area.text("Hello, 4D Draw"; 0.5; 5.4; 6.5).font("Helvetica"; 28; ["bold"]; "#1F
 | `DR Draw rectangle`: left, top, right, bottom | `.rectangle()`: left, top, **width, height** |
 | `DR SET FILL ATTRIBUTES` with pattern 3 | `.fill("#DCEBFA")` |
 | `DR SET LINE ATTRIBUTES` | `.stroke(colour; width; pattern)` |
-| `DR SET TEXT ATTRIBUTES` with a font number | `.font("Helvetica"; 12; "bold")` |
+| `DR SET TEXT ATTRIBUTES` with a font number | `.font("Arial"; 12; "bold")` |
 | `DR SELECT BY ATTRIBUTE`, then scope 0 | `.named()`, `.all().where()` |
 | `DR SET UPDATE MODE` off and on | `.batch(Formula(...))` |
 | `DR Error` after each command | `.errors` at the end |

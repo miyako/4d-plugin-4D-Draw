@@ -2,9 +2,9 @@
 #DECLARE($area : cs.Draw.Area) : Text
 var $id : Integer
 $area.clear()
-$area.text("Plain, bold, italic, underlined"; 0.5; 0.5; 6.5).font("Helvetica"; 20)
-$area.text("Outline and shadow"; 0.5; 1.1; 6.5).font("Helvetica"; 28; ["bold"; "outline"; "shadow"])
-$area.text("日本語 · Français · Ελληνικά · العربية 🎨"; 0.5; 1.8; 6.5).font("Helvetica"; 20)
+$area.text("Plain, bold, italic, underlined"; 0.5; 0.5; 6.5).font("Arial"; 20)
+$area.text("Outline and shadow"; 0.5; 1.1; 6.5).font("Arial"; 28; ["bold"; "outline"; "shadow"])
+$area.text("日本語 · Français · Ελληνικά · العربية 🎨"; 0.5; 1.8; 6.5).font("Arial"; 20)
 // Positions in the first text: 0 is before its first character
 $id:=$area.all().at(0).id
 DR SELECT($area.ref; $id; 1)

@@ -1,6 +1,7 @@
 // Command parameters and results, converted from the types in the command table.
 #include "SdkHost.h"
 #include "../core/Text.h"
+#include <algorithm>
 #include <cmath>
 
 namespace dr::plugin {

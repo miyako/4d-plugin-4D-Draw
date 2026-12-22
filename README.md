@@ -9,7 +9,7 @@ A drawing editor and a drawing language for [4D](https://www.4d.com). People dra
 ```4d
 $area:=cs.Draw.Area.new()
 $area.rectangle(1; 1; 3; 2).fill("#DCEBFA").stroke("#1F6FB4"; 2)
-$area.text("Hello"; 1; 1.8; 3).font("Helvetica"; 28; "bold").justify("center")
+$area.text("Hello"; 1; 1.8; 3).font("Arial"; 28; "bold").justify("center")
 $area.save(File("/DATA/hello.png"))
 $area.close()
 ```

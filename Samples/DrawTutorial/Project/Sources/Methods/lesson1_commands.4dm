@@ -12,5 +12,5 @@ $id:=DR Draw oval($area.ref; 4; 0.5; 7; 2.5; 0)
 DR SET FILL ATTRIBUTES($area.ref; $id; 3; 0x00FDE8D4)
 DR SET LINE ATTRIBUTES($area.ref; $id; -1; 0x00C9621A; 2)
 $id:=DR Draw text($area.ref; 0.5; 3; 7; 3; "Drawn with DR commands"; 0; 0)
-DR SET TEXT ATTRIBUTES($area.ref; $id; DR Font number("Helvetica"); 24; 1; 1; -1; -1)
+DR SET TEXT ATTRIBUTES($area.ref; $id; DR Font number("Arial"); 24; 1; 1; -1; -1)
 return "The last error code is "+String(DR Error($text))+"."
