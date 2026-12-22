@@ -1,0 +1,181 @@
+[
+ {
+  "title": "1. A first drawing",
+  "text": "An area holds a drawing. The DrawKit classes (cs.Draw) and the DR commands draw the same objects: use whichever reads better.",
+  "steps": [
+   {
+    "label": "With DrawKit",
+    "method": "lesson1_shapes"
+   },
+   {
+    "label": "With DR commands",
+    "method": "lesson1_commands"
+   },
+   {
+    "label": "Patterns",
+    "method": "lesson1_patterns"
+   }
+  ]
+ },
+ {
+  "title": "2. Units and scale",
+  "text": "A drawing has a base unit, for positions on paper, and a scale unit, for what they stand for. Rulers and measurements show the scale unit.",
+  "steps": [
+   {
+    "label": "One to fifty",
+    "method": "lesson2_scale"
+   },
+   {
+    "label": "Areas and lengths",
+    "method": "lesson2_measure"
+   }
+  ]
+ },
+ {
+  "title": "3. Text",
+  "text": "Text has a font, a size, styles and colours per character, in any script. A variable frame follows the text; a fixed frame clips it.",
+  "steps": [
+   {
+    "label": "Styles",
+    "method": "lesson3_styles"
+   },
+   {
+    "label": "Frames",
+    "method": "lesson3_frames"
+   }
+  ]
+ },
+ {
+  "title": "4. Lines and curves",
+  "text": "Lines carry arrows or bars. Polygons mix straight sides with Bézier curves.",
+  "steps": [
+   {
+    "label": "Lines and arrows",
+    "method": "lesson4_lines"
+   },
+   {
+    "label": "Polygons and curves",
+    "method": "lesson4_curves"
+   }
+  ]
+ },
+ {
+  "title": "5. Arrange objects",
+  "text": "Name objects, align them, group them, lock them and put them in the background.",
+  "steps": [
+   {
+    "label": "A flow chart",
+    "method": "lesson5_flow"
+   },
+   {
+    "label": "Change by name",
+    "method": "lesson5_named"
+   },
+   {
+    "label": "Align and group",
+    "method": "lesson5_group"
+   }
+  ]
+ },
+ {
+  "title": "6. Drawings from data",
+  "text": "Draw records, then use names and reference numbers to find the way back from an object to its record.",
+  "steps": [
+   {
+    "label": "A floor plan",
+    "method": "lesson6_plan"
+   },
+   {
+    "label": "From object to record",
+    "method": "lesson6_find"
+   },
+   {
+    "label": "With arrays",
+    "method": "lesson6_arrays"
+   }
+  ]
+ },
+ {
+  "title": "7. The editor",
+  "text": "The same area is an editor: menus, tools, rulers and panels. Decide what the user sees and may do.",
+  "steps": [
+   {
+    "label": "Everything on",
+    "method": "lesson7_editor"
+   },
+   {
+    "label": "A viewer",
+    "method": "lesson7_viewer"
+   },
+   {
+    "label": "In Japanese",
+    "method": "lesson7_japanese"
+   },
+   {
+    "label": "Open a panel",
+    "method": "lesson7_panel",
+    "interactive": true
+   }
+  ]
+ },
+ {
+  "title": "8. Fields in a drawing",
+  "text": "Text can hold references to fields and expressions. Show the names or the values, and print one page per record.",
+  "steps": [
+   {
+    "label": "A label",
+    "method": "lesson8_label"
+   },
+   {
+    "label": "Show values",
+    "method": "lesson8_values"
+   },
+   {
+    "label": "Next record",
+    "method": "lesson8_next"
+   },
+   {
+    "label": "Print merge to PDF",
+    "method": "lesson8_merge",
+    "prints": true
+   }
+  ]
+ },
+ {
+  "title": "9. Save and export",
+  "text": "Keep drawings in files or fields, and export pictures and PDF.",
+  "steps": [
+   {
+    "label": "Save and open",
+    "method": "lesson9_save"
+   },
+   {
+    "label": "Export",
+    "method": "lesson9_export"
+   },
+   {
+    "label": "In a field",
+    "method": "lesson9_field"
+   },
+   {
+    "label": "Print to PDF",
+    "method": "lesson9_print",
+    "prints": true
+   }
+  ]
+ },
+ {
+  "title": "10. Errors and speed",
+  "text": "Commands never stop your code. Check DR Error after a command, or the errors collection after a series of DrawKit calls.",
+  "steps": [
+   {
+    "label": "Two ways to check",
+    "method": "lesson10_errors"
+   },
+   {
+    "label": "Draw once",
+    "method": "lesson10_batch"
+   }
+  ]
+ }
+]

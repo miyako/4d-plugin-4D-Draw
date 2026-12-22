@@ -1,0 +1,77 @@
+#include "Files.h"
+#include <cstdio>
+#include <fstream>
+#include <iterator>
+#if defined(_WIN32)
+#include <fcntl.h>
+#include <io.h>
+#include <windows.h>
+#else
+#include <unistd.h>
+#endif
+
+namespace dr::cli {
+namespace fs = std::filesystem;
+
+fs::path pathOf(const std::string& s) { return fs::path(std::u8string(reinterpret_cast<const char8_t*>(s.data()), s.size())); }
+void binaryStreams() {
+#if defined(_WIN32)
+    _setmode(_fileno(stdin), _O_BINARY);
+    _setmode(_fileno(stdout), _O_BINARY);
+#endif
+}
+Result<Bytes> readFile(const std::string& path) {
+    Result<Bytes> r;
+    if (path == "-") {
+        char b[65536];
+        for (std::size_t n; (n = std::fread(b, 1, sizeof b, stdin)) > 0;) r.value.insert(r.value.end(), b, b + n);
+        return r;
+    }
+    std::error_code e;
+    fs::path p = pathOf(path);
+    if (!fs::exists(p, e)) { r.error = Err::notFound; return r; }
+    if (fs::is_directory(p, e)) { r.error = Err::permission; return r; }
+    std::ifstream f(p, std::ios::binary);
+    if (!f) { r.error = Err::permission; return r; }
+    r.value.assign(std::istreambuf_iterator<char>(f), {});
+    if (f.bad()) r.error = Err::io;
+    return r;
+}
+Err writeFile(const std::string& path, const Bytes& b) {
+    if (path == "-") return std::fwrite(b.data(), 1, b.size(), stdout) == b.size() && !std::fflush(stdout) ? Err::ok : Err::io;
+    fs::path p = pathOf(path), t = p;
+#if defined(_WIN32)
+    t += L"." + std::to_wstring(GetCurrentProcessId()) + L".tmp";
+#else
+    t += "." + std::to_string(getpid()) + ".tmp";
+#endif
+    std::error_code e;
+    std::FILE* f =
+#if defined(_WIN32)
+        _wfopen(t.c_str(), L"wb");
+#else
+        std::fopen(t.c_str(), "wb");
+#endif
+    if (!f) return fs::is_directory(p.has_parent_path() ? p.parent_path() : fs::path("."), e) ? Err::permission : Err::notFound;
+    bool ok = std::fwrite(b.data(), 1, b.size(), f) == b.size() && !std::fflush(f);
+#if defined(_WIN32)
+    ok = ok && !_commit(_fileno(f));
+#else
+    ok = ok && !fsync(fileno(f));
+#endif
+    ok = !std::fclose(f) && ok;
+    if (ok) fs::rename(t, p, e);
+    if (ok && !e) return Err::ok;
+    std::error_code ignored;
+    fs::remove(t, ignored);
+    return ok ? Err::permission : Err::io;
+}
+bool inside(const fs::path& root, const fs::path& file) {
+    std::error_code e;
+    fs::path r = fs::weakly_canonical(root, e), f = fs::weakly_canonical(file.is_absolute() ? file : root / file, e);
+    if (e) return false;
+    auto [a, b] = std::mismatch(r.begin(), r.end(), f.begin(), f.end());
+    (void)b;
+    return a == r.end() || (std::next(a) == r.end() && a->empty());
+}
+}  // namespace dr::cli

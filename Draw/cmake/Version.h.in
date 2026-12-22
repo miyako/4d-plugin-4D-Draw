@@ -1,0 +1,2 @@
+#pragma once
+namespace dr { inline constexpr const char* kVersion = "@DRAW_VERSION@"; }

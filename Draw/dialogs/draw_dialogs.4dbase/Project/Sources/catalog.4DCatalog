@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="draw_dialogs" uuid="B15FB6C6B32E4ED19690AF23E92596AE" collation_locale="en">
+	<schema name="DEFAULT_SCHEMA"/>
+</base>

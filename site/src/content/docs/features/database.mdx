@@ -1,0 +1,35 @@
+---
+title: Records and print merge
+description: "Draw from records, go from an object back to its record, put fields in text, and print a page for each record."
+---
+
+import Figure from '../../../components/Figure.astro';
+
+## From records to a drawing
+
+```4d
+For each ($room; ds.Rooms.all())
+	$area.rectangle($room.x; $room.y; $room.width; $room.height) \
+		.fill($room.color).name("Room").refnum($room.ID)
+End for each 
+```
+
+<Figure name="lesson6_plan" />
+
+## And back
+
+The reference number is the record's ID. Colour the plan by what the records say, or open the record that was clicked.
+
+<Figure name="lesson6_find" />
+
+## Fields in text
+
+A text can hold fields and expressions. Show their names while you design, and their values when you print. `DR PRINT MERGE` prints a page for each record of the selection.
+
+<Figure name="lesson8_label" />
+
+## A drawing in each record
+
+Name an area after a field, and the drawing loads and saves with the record, without code. A picture field also shows it in lists.
+
+[Working with records in the manual](../../docs/manual/04-database/)

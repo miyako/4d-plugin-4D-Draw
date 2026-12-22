@@ -409,6 +409,45 @@ class PipelineGenerationTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 generator.render({**self.config, "consumer_workflows": value}, root=self.fixture)
 
+    def test_bundle_resources_ship_unconverted(self):
+        config = {**self.config, "bundle_resources": ["Internal Components", "dialogs"]}
+        files = generator.render(config, root=self.fixture)
+        self.assertEqual(json.loads(files[".github/plugin-pipeline.json"])["bundle_resources"],
+                         ["Internal Components", "dialogs"])
+        attributes = files[".gitattributes"].decode().splitlines()
+        source = config["source_dir"]
+        self.assertIn(f"{source}/resources/Internal[[:space:]]Components/** -text", attributes)
+        self.assertIn(f"{source}/resources/dialogs/** -text", attributes)
+        self.assertFalse([line for line in generator.render(self.config, root=self.fixture)[
+            ".gitattributes"].decode().splitlines() if "/resources/" in line])
+
+    def test_invalid_bundle_resources_rejected(self):
+        for value in (None, "dialogs", ["a/b"], ["../up"], ["b", "a"], ["a", "a"],
+                      ["manifest.json"], ["trailing."], [".hidden"], [1]):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "bundle_resources|schema-1"):
+                generator.render({**self.config, "bundle_resources": value}, root=self.fixture)
+
+    def test_components_compile_and_ignore_outputs(self):
+        config = {**self.config, "components": ["Component/Kit"]}
+        files = generator.render(config, root=self.fixture)
+        workflow = files[".github/workflows/test.yml"].decode()
+        self.assertIn("python3 scripts/package.py compile-components --tool4d "
+                      ".local-tools/tool4d.app/Contents/MacOS/tool4d", workflow)
+        self.assertLess(workflow.index("compile-components"), workflow.index("Stage tested native input (macOS)"))
+        ignored = files[".gitignore"].decode().splitlines()
+        for line in ("/Component/Kit/Plugins/", "/Component/Kit/Libraries/", "/Component/Kit/Project/DerivedData/",
+                     "/Component/Kit/Resources/en.lproj/syntaxEN.json"):
+            self.assertIn(line, ignored)
+        plain = generator.render(self.config, root=self.fixture)
+        self.assertNotIn("compile-components", plain[".github/workflows/test.yml"].decode())
+        self.assertNotIn("Component/", plain[".gitignore"].decode())
+
+    def test_invalid_components_rejected(self):
+        for value in (None, "Component/Kit", ["../Kit"], ["b/Kit", "a/Kit"], ["a/Kit", "b/kit"],
+                      [".hidden/Kit"], ["x/1Kit"], ["a/Kit", "a/Kit"], [1]):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "components|schema-1"):
+                generator.render({**self.config, "components": value}, root=self.fixture)
+
     def test_symlinks_refused(self):
         self.output.mkdir()
         (self.output / "scripts").symlink_to(self.fixture / "scripts", target_is_directory=True)

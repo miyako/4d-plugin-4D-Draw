@@ -1,0 +1,170 @@
+[
+ {
+  "name": "lesson6_plan",
+  "group": "drawing",
+  "title": "Floor plan",
+  "caption": "One rectangle per record, at 1:75.",
+  "width": 913,
+  "height": 686
+ },
+ {
+  "name": "lesson5_flow",
+  "group": "drawing",
+  "title": "Flow chart",
+  "caption": "Rounded rectangles, text, and lines with arrows.",
+  "width": 650,
+  "height": 680
+ },
+ {
+  "name": "lesson4_curves",
+  "group": "drawing",
+  "title": "Curves",
+  "caption": "Polygons with straight sides and Bézier curves.",
+  "width": 914,
+  "height": 379
+ },
+ {
+  "name": "lesson1_shapes",
+  "group": "drawing",
+  "title": "Shapes",
+  "caption": "Rectangle, oval, rounded rectangle, arc and text.",
+  "width": 940,
+  "height": 764
+ },
+ {
+  "name": "lesson1_patterns",
+  "group": "drawing",
+  "title": "Patterns",
+  "caption": "The 36 patterns for fills and lines.",
+  "width": 966,
+  "height": 916
+ },
+ {
+  "name": "lesson6_find",
+  "group": "drawing",
+  "title": "Colours from records",
+  "caption": "Rooms with free seats are green.",
+  "width": 913,
+  "height": 686
+ },
+ {
+  "name": "lesson2_measure",
+  "group": "drawing",
+  "title": "Measurements",
+  "caption": "Area and perimeter, computed from the shape.",
+  "width": 458,
+  "height": 401
+ },
+ {
+  "name": "lesson4_lines",
+  "group": "drawing",
+  "title": "Lines",
+  "caption": "Widths, arrows, a dimension line and a pattern.",
+  "width": 952,
+  "height": 304
+ },
+ {
+  "name": "lesson3_styles",
+  "group": "drawing",
+  "title": "Text",
+  "caption": "Styles by character, in any script.",
+  "width": 936,
+  "height": 250
+ },
+ {
+  "name": "lesson8_label",
+  "group": "drawing",
+  "title": "Label",
+  "caption": "References to fields, one page per record in print.",
+  "width": 687,
+  "height": 403
+ },
+ {
+  "name": "lesson10_batch",
+  "group": "drawing",
+  "title": "1,200 objects",
+  "caption": "Made in one batch, drawn once.",
+  "width": 977,
+  "height": 733
+ },
+ {
+  "name": "lesson5_group",
+  "group": "drawing",
+  "title": "Alignment",
+  "caption": "Three shapes aligned at the bottom and grouped.",
+  "width": 707,
+  "height": 231
+ },
+ {
+  "name": "lesson2_scale",
+  "group": "drawing",
+  "title": "Scale",
+  "caption": "A desk of 1.60 m, at 1:50.",
+  "width": 687,
+  "height": 460
+ },
+ {
+  "name": "lesson3_frames",
+  "group": "drawing",
+  "title": "Text frames",
+  "caption": "Left, centred, right and rotated.",
+  "width": 951,
+  "height": 491
+ },
+ {
+  "name": "lesson5_named",
+  "group": "drawing",
+  "title": "Named objects",
+  "caption": "All steps restyled at once by their name.",
+  "width": 651,
+  "height": 683
+ },
+ {
+  "name": "lesson6_arrays",
+  "group": "drawing",
+  "title": "Attribute arrays",
+  "caption": "Wide rooms coloured with one call.",
+  "width": 913,
+  "height": 686
+ },
+ {
+  "name": "lesson10_errors",
+  "group": "drawing",
+  "title": "Errors",
+  "caption": "The invalid colour is reported and the code goes on.",
+  "width": 294,
+  "height": 150
+ },
+ {
+  "name": "editor",
+  "group": "screen",
+  "title": "Editor",
+  "caption": "Menus, tools, rulers and coordinates around a drawing.",
+  "width": 1800,
+  "height": 1240
+ },
+ {
+  "name": "editor-dark",
+  "group": "screen",
+  "title": "Dark appearance",
+  "caption": "The page keeps its colours.",
+  "width": 1800,
+  "height": 1240
+ },
+ {
+  "name": "editor-ja",
+  "group": "screen",
+  "title": "Japanese",
+  "caption": "One of five interface languages.",
+  "width": 1800,
+  "height": 1240
+ },
+ {
+  "name": "panel",
+  "group": "screen",
+  "title": "Attributes",
+  "caption": "A panel inside the area.",
+  "width": 1800,
+  "height": 1240
+ }
+]

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="DrawTutorial" uuid="672DAC293D605CC1A6CC00DC35E4AF83" collation_locale="en">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Rooms" uuid="9F9628E3A5775906BDDA848393C4CED5" id="1">
+		<field name="ID" uuid="C68EECA48BFF58A5973CDECB17CC7EC7" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="D937B0550994514F9F33A3C761A5130F" type="10" limiting_length="80" id="2"/>
+		<field name="x" uuid="26BC4DB152AA52F197B410B7DD783C6B" type="6" id="3"/>
+		<field name="y" uuid="0B1D2DAE3E265464BB0A09973C2E13FD" type="6" id="4"/>
+		<field name="width" uuid="654539D6CD8159DA879FB8B2A7AB23E9" type="6" id="5"/>
+		<field name="height" uuid="BC8EA78877F954C0B3583DA1B1BAB9FD" type="6" id="6"/>
+		<field name="seats" uuid="64CD3AFA4D145867A1EDBA7CEB80F9A6" type="4" id="7"/>
+		<field name="taken" uuid="E51A1A93B8D25421BABA489017F8F7E8" type="4" id="8"/>
+		<field name="color" uuid="90D8CD955051538783129974EE3D8F3E" type="10" limiting_length="80" id="9"/>
+		<field name="plan_" uuid="3E5BCAC33B38528081B3EBB71E2BD3C8" type="12" id="10"/>
+		<field name="notes" uuid="52858577C46D5DEA80DE18A055AD1263" type="21" id="11"/>
+		<primary_key field_name="ID" field_uuid="C68EECA48BFF58A5973CDECB17CC7EC7"/>
+	</table>
+	<index kind="regular" unique_keys="true" uuid="0703BED8A547551C8E0630126228FB6E" type="1">
+		<field_ref uuid="C68EECA48BFF58A5973CDECB17CC7EC7" name="ID">
+			<table_ref uuid="9F9628E3A5775906BDDA848393C4CED5" name="Rooms"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>

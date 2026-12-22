@@ -1,0 +1,176 @@
+# Windows handover
+
+For the agent, or person, who takes over on **Windows**. The plugin is complete and tested on
+macOS. The Windows code is written, but it has **never been compiled**: there was no Windows
+computer in the first session. Your job is to build it, run the checks below, fix what fails and
+record the results.
+
+Read first: [AGENTS.md](../AGENTS.md) and [SKILL.md](../SKILL.md) for the repository's rules, then
+[DESIGN/docs/SPEC.md](../DESIGN/docs/SPEC.md) ("Editor", "Pitfalls", "Acceptance tests") as needed.
+
+## Ground rules
+
+- Do not run the **Build** release workflow, create releases or tags, or touch credentials or the
+  signing policy. Each needs the owner's explicit approval.
+- Never edit `.github/workflows/{bump-version,test,release}.yml` by hand. They are generated:
+  `python scripts/generate_plugin_pipeline.py --config .github/plugin-pipeline.json --output . --check`.
+- Work on a branch. Commit or push only when the owner asks.
+- `DESIGN/` is the original design. Do not change it. The working copies are `contracts/` and `Draw/`.
+- After changing shared code (`Draw/src/core`, `render`, `ui`, `PluginArea.cpp`, `SdkHost.cpp`),
+  say in the pull request that macOS must be tested again. You cannot run its form tests.
+- The 4DX may import system DLLs only. Load anything else at run time, as `HostWin.cpp` does with
+  `winspool.drv`.
+
+## 1. Build
+
+You need Visual Studio 2022 with **C++ Clang tools for Windows** (ClangCL), CMake 3.21 or later,
+Git, Python 3.12 or later and 4D 21 LTS (tested here with 21.3).
+
+```powershell
+git clone --branch draw-1.0.0 https://github.com/miyako/4d-plugin-4D-Draw.git
+cd 4d-plugin-4D-Draw
+git submodule update --init --recursive
+./tools/build-windows.ps1
+```
+
+or
+
+```powershell
+cmake -S Draw -B Draw/build -A x64
+cmake --build Draw/build --config Release --parallel
+```
+
+The result is `Draw/Draw-test/Plugins/Draw.bundle/Contents/Windows64/Draw.4DX`. Configuration
+downloads the pinned Skia archive and checks its SHA-256. Set `SKIA_ARCHIVE_DIR` to build offline.
+
+Look here first if the build fails:
+
+| Suspect | Where | Why |
+|:--|:--|:--|
+| Compiler errors | `Draw/src/plugin/HostWin.cpp`, `Draw/src/render/Icu_win.cpp`, `Draw/src/cli/Files.cpp`, `wmain` in `cli/main.cpp` | The only code never seen by a compiler |
+| ICU data | `Draw/cmake/icu.rc.in`, `DRAW_ICU_DATA` in `cmake/Skia.cmake` | `icudtl.dat` is embedded as the resource `ICUDTL` and given to ICU before the first text call. Without it text has no line breaks, or the first text call fails |
+| Linker map | `linkmap.rsp`, `cmake/CollectMap.cmake` | The Visual Studio generator drops a literal `/MAP` with ClangCL |
+| Long string literals | `StringsData.inc` | Split at 8 KiB for MSVC's limit |
+| C runtime | `CMAKE_MSVC_RUNTIME_LIBRARY` | Must be `/MT` in every configuration, like the Skia archive |
+
+## 2. Automated checks
+
+```powershell
+ctest --test-dir Draw/build -C Release --output-on-failure
+python tools/run_4d_tests.py --engine "C:\Program Files\4D\<version>\tool4d\tool4d.exe"
+python tools/run_gui_tests.py --engine "C:\Program Files\4D\<version>\4D\4D.exe" --keep gui-results
+```
+
+| Command | Expected |
+|:--|:--|
+| `ctest` | `draw_tests`, `conformance_core` (72 requests), `sources`, `dialogs`, `test_methods`, `cli`, `contract`, `link_closure` |
+| `run_4d_tests.py` | One `ok` line per test, then `PASS` |
+| `run_4d_tests.py test_compile`, then `run_4d_tests.py --compiled` | `PASS` both times. The second runs eight preemptive processes |
+| `run_4d_tests.py test_component_compile` | `PASS`: DrawKit compiles |
+| `run_gui_tests.py` | `ok` for `gui_form`, `gui_ime`, `gui_template`, `gui_record`, `gui_full`, `gui_window`, `gui_print` |
+
+Run one 4D at a time. Two of them on the same project fight over its `DerivedData`.
+
+`run_gui_tests.py` needs 4D in front: `POST CLICK` and `POST KEY` go to the front application. If
+`selected` is `[0, 0]` and there are few events, the clicks never arrived. Run the test again
+before looking for a bug. A test that does not end is usually showing a dialog.
+
+Environment variables for unattended runs:
+
+| Variable | Effect |
+|:--|:--|
+| `DR_TRACE=1` | Area events, drawing and field errors on stderr. 4D is a windowed program, so stderr may go nowhere when you start it yourself. `run_gui_tests.py` redirects it to `<test>.trace.txt` |
+| `DR_IME_TEST=1` | Types `a`, `b`, then composes にほん and commits 日本. On Windows it drives the subclassed window procedure in `HostWin.cpp` (`Script`, `testTick`) |
+| `DR_FILE` | Answers for the open and save dialogs, separated by <code>&#124;</code>. Empty means Cancel |
+| `DR_PAGE_SETUP=1` | Accepts 4D's page setup without its dialog |
+
+## 3. What to check in particular
+
+### Drawing (tests H1, H2, H11)
+
+`present()` in `HostWin.cpp` draws the pixels into 4D's device context. Run `gui_form` at **100%,
+150% and 200%** scaling and look at the screenshots and at the screen. The area must be in place,
+the right way up, clipped and sharp. `backingScale()` reads the device context's transform and
+falls back to `LOGPIXELSX / 96`. Then drag the window to a display of another scale, and repeat in
+a project that uses Fluent UI. Dark appearance comes from `AppsUseLightTheme`.
+
+### Japanese input (T4, T5)
+
+`gui_ime` must give `Heab日本llo`. Then by hand with the Microsoft IME, in the text tool: type
+`nihon`, convert, commit. The composition shows underlined at the caret, with the candidate window
+beside it. Escape cancels it. The composition never enters the document, and one undo removes the
+committed text. Close the form while composing: no crash, and the host window works normally (the
+window procedure is restored).
+
+### Printing (H9)
+
+- 4D refuses the PDF destination (3) on Windows. The tests use the **Microsoft Print to PDF**
+  printer with the file destination (2); see `pdf_destination_set`.
+- A plug-in area on a printed form needs `SET PRINT OPTION(Legacy printing layer option; 1)`.
+  4D's default printing layer never asks the area to draw. `gui_print` sets it.
+- `print()` renders at 300 dpi or more, on the printer 4D has chosen. macOS prints vectors. In
+  `gui_print.pdf` the rectangle, oval and text must be at the right place and size.
+- By hand, on a real printer: `DR PRINT(area; 1; 1)`; cancel the dialog (error 55); Page Setup;
+  a print merge.
+
+### The rest by hand
+
+- Edit menu and Tab order (H5); every menu by keyboard, in all five languages (H12).
+- Copy to another program and paste from one: PNG and SVG, and 4D Draw's own objects.
+- A template saved on 4D Server and opened by a client (H10). This is **not tested on macOS either**.
+- A clean Windows computer without Visual Studio (B3): text must lay out, which proves the ICU data
+  is found.
+- Speed targets: `draw_tests speed` prints them.
+
+## 4. Facts learned on macOS
+
+- `Open external window` no longer exists in 4D 21. It is `_O_Open external window` and answers
+  error 33. This settles the design's question D1: `cs.Draw.Window` in DrawKit replaces it.
+- An area in a form starts with event 602 (`eAE_InitAdvancedProperties`), not 16. Read its
+  properties directly from `fMessage`: `PA_GetPluginProperties` marks the event as handled, and 4D
+  then sends the area no mouse events.
+- 4D does not always send the mouse up. `PluginArea.cpp` asks the system whether the button is
+  still down.
+- Printing a form makes a second instance of the area, with `fPrintingMode` set. The form needs
+  marker positions, or its detail band is 0 pt high.
+- `PA_ExecuteObjectMethod` in the SDK leaves a byte of two variables unset, and 4D crashes at
+  random. `callObject()` in `SdkHost.cpp` makes the same call with cleared variables.
+- tool4d reports 0 × 0 for every SVG picture, even a one-line file. 4D itself measures them.
+- Writing a field needs a data file (error 4004 with `--dataless`), so `run_4d_tests.py` makes one.
+- Under 300 × 150 pt the area shows a button that opens the full window. That is by design.
+- A new area starts from the default area (-1), including anything drawn there.
+
+## 5. Where things are
+
+| Part | Files |
+|:--|:--|
+| Windows: drawing, printing, clipboard, input method | `Draw/src/plugin/HostWin.cpp` (macOS: `HostMac.mm`; interface: `Adapter.h`) |
+| Area events, autosave, templates, full window | `Draw/src/plugin/PluginArea.cpp` |
+| Arguments of the 148 commands | `Draw/src/plugin/Marshal.cpp`, generated table `Draw/src/core/Tables.inc` |
+| 4D calls | `Draw/src/plugin/SdkHost.cpp` |
+| Commands and drawing model, without 4D | `Draw/src/core` |
+| PNG, PDF, SVG, text layout | `Draw/src/render` |
+| Editor | `Draw/src/ui` |
+| 4D tests | `Draw/Draw-test/Project/Sources/Methods/{test_*,gui_*}` |
+
+The same requests run outside 4D: `drawctl exec --check --input Draw/tests/conformance/conformance-core.jsonl`.
+A `drawctl` that works while the plugin does not points at `Draw/src/plugin`.
+
+## 6. Done means
+
+- [ ] The build has no errors, and `link_closure` lists only declared components.
+- [ ] `dumpbin /dependents` shows system DLLs only: no `VCRUNTIME`, `MSVCP` or `api-ms-win-crt`.
+- [ ] All automated checks of section 2 pass, interpreted and compiled.
+- [ ] `gui_form` looks right at 100%, 150% and 200%.
+- [ ] Japanese input checked by hand.
+- [ ] Printing checked with Microsoft Print to PDF and with a real printer.
+- [ ] Hand checks H2, H5, H10 and H12 done, or listed as open with the reason.
+- [ ] The Windows lines of `docs/STATUS.md` updated with the Windows version, scaling and printer.
+
+Report anything you could not do. A build that succeeds is not a test that passed.
+
+## Added after this was written
+
+- `Samples/DrawTutorial`: run `tutorial_check` in tool4d and `tutorial_form_check` in 4D. Its README has the commands.
+- `test_manual` and `test_migration` run as part of `test_all`.
+- When the Windows build passes, change the words "in preparation" in `site/`, `docs/brochure/strings/` and the READMEs, and rebuild the brochures.

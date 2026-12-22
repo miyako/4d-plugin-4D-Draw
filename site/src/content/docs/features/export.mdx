@@ -1,0 +1,33 @@
+---
+title: Files and printing
+description: "Save drawings as JSON, PNG, SVG, PDF or JPEG. PNG and SVG can be edited again. Print shapes and text as vectors."
+---
+
+import Figure from '../../../components/Figure.astro';
+
+| Format | Good for | Can be edited again |
+|---|---|---|
+| `.4dw` | Keeping drawings. It is JSON text | Yes |
+| PNG | Web, mail, documents | Yes |
+| SVG | Web, other drawing programs | Yes |
+| PDF | Print, sending | No |
+| JPEG | Photos | No |
+
+A PNG or SVG carries the drawing inside. Send someone the picture, and 4D Draw can still open and change it.
+
+```4d
+$area.save(File("/DATA/flow.png"); {scale: 3; background: "#FFFFFF"})
+$area.save(File("/DATA/flow.pdf"))
+$blob:=$area.toBlob("svg")
+```
+
+<Figure name="lesson5_flow" />
+
+## Print
+
+- Large drawings print over several pages.
+- The background or the foreground can print alone, for example on paper with a printed form.
+- Several drawings can go in one print job.
+- On macOS, shapes and text print as vectors.
+
+[Files and printing in the manual](../../docs/manual/05-files-and-printing/)

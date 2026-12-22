@@ -1,0 +1,113 @@
+---
+title: 4D Draw — a drawing next to every record
+description: "Plans, labels and diagrams in your 4D database. Draw by hand in a form or by code, print as vectors, keep drawings with your records."
+template: splash
+editUrl: false
+prev: false
+next: false
+hero:
+  title: 4D Draw
+---
+
+import Gallery from '../../components/Gallery.astro';
+import Downloads from '../../components/Downloads.astro';
+import Icon from '../../components/Icon.astro';
+import { href } from '../../components/url';
+
+<section class="ct-bleed" aria-labelledby="what">
+<div class="ct-inner">
+<span class="ct-eyebrow">What it does</span>
+<h2 id="what" class="ct-section-title">Draw, print and find things on a plan</h2>
+<p class="ct-lead">Put an area on a form and people can draw. Run a few lines of code and your records become a plan, a label or a diagram. Click an object and your code knows which record it is.</p>
+
+<div class="ct-grid">
+  <a class="ct-card" href={href('features/editor/')}>
+    <span class="ct-icon"><Icon name="cursor" /></span>
+    <h3>An editor in your form</h3>
+    <p>Shapes, lines, curves, text and pictures, with rulers, groups and undo.</p>
+  </a>
+  <a class="ct-card" href={href('features/code/')}>
+    <span class="ct-icon"><Icon name="code" /></span>
+    <h3>Drawing by code</h3>
+    <p>Classes for new code, and all 142 commands of the 2004 plug-in for the code you have.</p>
+  </a>
+  <a class="ct-card" href={href('features/database/')}>
+    <span class="ct-icon"><Icon name="database" /></span>
+    <h3>Tied to your records</h3>
+    <p>Fields in text, drawings in fields, and one printed page per record.</p>
+  </a>
+  <a class="ct-card" href={href('features/export/')}>
+    <span class="ct-icon"><Icon name="export" /></span>
+    <h3>Files and printing</h3>
+    <p>PNG and SVG that can be edited again, PDF, JPEG, and sharp print.</p>
+  </a>
+</div>
+</div>
+</section>
+
+<section class="ct-bleed ct-alt" aria-labelledby="gallery">
+<div class="ct-inner">
+<span class="ct-eyebrow">Gallery</span>
+<h2 id="gallery" class="ct-section-title">Made with a few lines of code each</h2>
+<Gallery limit={6} />
+<div class="ct-actions"><a class="ct-btn ct-btn-secondary" href={href('features/gallery/')}>See all drawings <Icon name="arrow" /></a></div>
+</div>
+</section>
+
+<section class="ct-bleed" aria-labelledby="code">
+<div class="ct-inner">
+<span class="ct-eyebrow">Two ways to write it</span>
+<h2 id="code" class="ct-section-title">Classes, or the commands you know</h2>
+<p class="ct-lead">Both draw the same objects in the same area, so you can move old code one method at a time.</p>
+
+<div class="ct-compare">
+<div>
+<p class="ct-label">DrawKit classes</p>
+
+```4d
+$area:=cs.Draw.Area.new()
+$area.rectangle(1; 1; 3; 2).fill("#DCEBFA").stroke("#1F6FB4"; 2)
+$area.save(File("/DATA/box.pdf"))
+$area.close()
+```
+
+</div>
+<div>
+<p class="ct-label">DR commands</p>
+
+```4d
+$area:=DR New offscreen area
+$id:=DR Draw rectangle($area; 1; 1; 4; 3; 0; 0)
+DR SET FILL ATTRIBUTES($area; $id; 3; 0x00DCEBFA)
+DR SET LINE ATTRIBUTES($area; $id; 3; 0x001F6FB4; 2)
+DR SAVE DOCUMENT($area; "box.pdf"; "PDF"; 0)
+DR DELETE OFFSCREEN AREA($area)
+```
+
+</div>
+</div>
+</div>
+</section>
+
+<section class="ct-bleed ct-alt" aria-labelledby="old">
+<div class="ct-inner ct-split">
+<div>
+<span class="ct-eyebrow">From 4D 2004</span>
+<h2 id="old" class="ct-section-title">Do you have 4D Draw code?</h2>
+<p class="ct-lead">It runs again, in 4D 21. Old drawing files need one step first: the migration guide has the methods for it.</p>
+<div class="ct-actions"><a class="ct-btn ct-btn-secondary" href={href('docs/migration/')}><Icon name="compass" /> Read the migration guide</a></div>
+</div>
+<div>
+<img class="ct-shot" src={href('gallery/editor-dark.png')} width="900" height="620" loading="lazy" decoding="async" alt="The editor in dark appearance with a floor plan." />
+</div>
+</div>
+</section>
+
+<section class="ct-bleed" aria-labelledby="start">
+<div class="ct-inner">
+<span class="ct-eyebrow">Get started</span>
+<h2 id="start" class="ct-section-title">Copy one folder</h2>
+<p class="ct-lead">Put <code>Draw.bundle</code> in your project's <code>Plugins</code> folder and restart 4D. The tutorial shows the rest.</p>
+<Downloads />
+</div>
+</section>

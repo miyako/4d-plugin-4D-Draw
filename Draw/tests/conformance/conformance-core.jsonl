@@ -1,0 +1,72 @@
+{"id":1,"cmd":"DR New offscreen area","args":[],"expect":{"error":0,"result":1,"tolerance":1e-06}}
+{"id":2,"cmd":"DR SET RULER","args":[1,1,1,1,1,8],"expect":{"error":0,"tolerance":1e-06}}
+{"id":3,"cmd":"DR Draw rectangle","args":[1,1,1,2,3,0,0],"expect":{"error":0,"result":1,"tolerance":1e-06}}
+{"id":4,"cmd":"DR GET BOUNDARY","args":[1,1,null,null,null,null],"expect":{"error":0,"out":{"left":1,"top":1,"right":2,"bottom":3},"tolerance":1e-06}}
+{"id":5,"cmd":"DR Calculate area","args":[1,1],"expect":{"error":0,"result":2,"tolerance":1e-06}}
+{"id":6,"cmd":"DR Calculate perimeter","args":[1,1],"expect":{"error":0,"result":6,"tolerance":1e-06}}
+{"id":7,"cmd":"DR MOVE","args":[1,1,0.5,-0.25,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":8,"cmd":"DR GET BOUNDARY","args":[1,1,null,null,null,null],"expect":{"error":0,"out":{"left":1.5,"top":0.75,"right":2.5,"bottom":2.75},"tolerance":1e-06}}
+{"id":9,"cmd":"DR SIZE","args":[1,1,2,2,1,1,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":10,"cmd":"DR GET BOUNDARY","args":[1,1,null,null,null,null],"expect":{"error":0,"out":{"left":1,"top":0.25,"right":3,"bottom":3.25},"tolerance":1e-06}}
+{"id":11,"cmd":"DR SCALE","args":[1,1,1,1,0.5,2],"expect":{"error":0,"tolerance":1e-06}}
+{"id":12,"cmd":"DR GET BOUNDARY","args":[1,1,null,null,null,null],"expect":{"error":0,"out":{"left":1,"top":0.25,"right":2,"bottom":6.25},"tolerance":1e-06}}
+{"id":13,"cmd":"DR Draw rectangle","args":[1,4,4,1,1,1,0],"expect":{"error":0,"result":2,"tolerance":1e-06}}
+{"id":14,"cmd":"DR ROTATE","args":[1,2,45,0],"expect":{"error":0,"tolerance":1e-06}}
+{"id":15,"cmd":"DR GET BOUNDARY","args":[1,2,null,null,null,null],"expect":{"error":0,"out":{"left":3.7928932188134525,"top":3.7928932188134525,"right":5.207106781186548,"bottom":5.207106781186548},"tolerance":1e-06}}
+{"id":16,"cmd":"DR ROTATE","args":[1,2,-90,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":17,"cmd":"DR Get rotation","args":[1,2],"expect":{"error":0,"result":315,"tolerance":1e-06}}
+{"id":18,"cmd":"DR ROTATE","args":[1,2,360,0],"expect":{"error":15,"tolerance":1e-06}}
+{"id":19,"cmd":"DR Get rotation","args":[1,-1],"expect":{"error":29,"result":-32000,"tolerance":1e-06}}
+{"id":20,"cmd":"DR Draw oval","args":[1,-0.5,-0.5,0.5,0.5,0],"expect":{"error":0,"result":3,"tolerance":1e-06}}
+{"id":21,"cmd":"DR Calculate area","args":[1,3],"expect":{"error":0,"result":0.7853981633974483,"tolerance":1e-06}}
+{"id":22,"cmd":"DR Calculate perimeter","args":[1,3],"expect":{"error":0,"result":3.141592653589793,"tolerance":1e-06}}
+{"id":23,"cmd":"DR Draw arc","args":[1,0,90,2,2,2,2],"expect":{"error":0,"result":4,"tolerance":1e-06}}
+{"id":24,"cmd":"DR Calculate area","args":[1,4],"expect":{"error":0,"result":3.141592653589793,"tolerance":1e-06}}
+{"id":25,"cmd":"DR GET ARC SPECS","args":[1,4,null,null,null,null,null,null],"expect":{"error":0,"out":{"start":0,"length":90,"radiusH":2,"radiusV":2,"centerH":2,"centerV":2},"tolerance":1e-06}}
+{"id":26,"cmd":"DR START POLYGON","args":[1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":27,"cmd":"DR POLYGON LINE","args":[1,1.5,1,0],"expect":{"error":0,"tolerance":1e-06}}
+{"id":28,"cmd":"DR POLYGON LINE","args":[1,0.5,0.5,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":29,"cmd":"DR POLYGON LINE","args":[1,-0.5,0.5,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":30,"cmd":"DR POLYGON LINE","args":[1,-0.5,-0.5,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":31,"cmd":"DR POLYGON LINE","args":[1,0.5,-0.5,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":32,"cmd":"DR End polygon","args":[1],"expect":{"error":0,"result":5,"tolerance":1e-06}}
+{"id":33,"cmd":"DR Calculate area","args":[1,5],"expect":{"error":0,"result":0.5,"tolerance":1e-06}}
+{"id":34,"cmd":"DR Calculate perimeter","args":[1,5],"expect":{"error":0,"result":2.8284271247461903,"tolerance":1e-06}}
+{"id":35,"cmd":"DR End polygon","args":[1],"expect":{"error":82,"result":0,"tolerance":1e-06}}
+{"id":36,"cmd":"DR Count","args":[1,-1],"expect":{"error":0,"result":5,"tolerance":1e-06}}
+{"id":37,"cmd":"DR Get object type","args":[1,5],"expect":{"error":0,"result":6,"tolerance":1e-06}}
+{"id":38,"cmd":"DR GET ARC SPECS","args":[1,1,null,null,null,null,null,null],"expect":{"error":47,"out":{"start":-32000},"tolerance":1e-06}}
+{"id":39,"cmd":"DR DELETE","args":[1,99],"expect":{"error":2,"tolerance":1e-06}}
+{"id":40,"cmd":"DR Calculate area","args":[1,99],"expect":{"error":2,"result":-3,"tolerance":1e-06}}
+{"id":41,"cmd":"DR RGB to color","args":[56683,2242,1698],"expect":{"error":0,"result":14485510,"tolerance":1e-06}}
+{"id":42,"cmd":"DR COLOR TO RGB","args":[14485510,null,null,null],"expect":{"error":0,"out":{"red":56797,"green":2056,"blue":1542},"tolerance":1e-06}}
+{"id":43,"cmd":"DR Index to color","args":[8],"expect":{"error":0,"result":175082,"tolerance":1e-06}}
+{"id":44,"cmd":"DR Color to index","args":[0],"expect":{"error":0,"result":16,"tolerance":1e-06}}
+{"id":45,"cmd":"DR Index to color","args":[257],"expect":{"error":12,"result":0,"tolerance":1e-06}}
+{"id":46,"cmd":"DR SELECT","args":[1,-1,0],"expect":{"error":0,"tolerance":1e-06}}
+{"id":47,"cmd":"DR SELECT","args":[1,1,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":48,"cmd":"DR SELECT","args":[1,2,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":49,"cmd":"DR GROUP","args":[1,0],"expect":{"error":0,"tolerance":1e-06}}
+{"id":50,"cmd":"DR Count","args":[1,-1],"expect":{"error":0,"result":4,"tolerance":1e-06}}
+{"id":51,"cmd":"DR Get ID","args":[1,0,1],"expect":{"error":0,"result":6,"tolerance":1e-06}}
+{"id":52,"cmd":"DR Count","args":[1,6],"expect":{"error":0,"result":2,"tolerance":1e-06}}
+{"id":53,"cmd":"DR Get ID","args":[1,6,1],"expect":{"error":0,"result":1,"tolerance":1e-06}}
+{"id":54,"cmd":"DR LOCK","args":[1,3,8192,1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":55,"cmd":"DR Get attribute lock","args":[1,3,13],"expect":{"error":0,"result":1,"tolerance":1e-06}}
+{"id":56,"cmd":"DR SET FILL ATTRIBUTES","args":[1,3,3,14485510],"expect":{"error":0,"tolerance":1e-06}}
+{"id":57,"cmd":"DR GET FILL ATTRIBUTES","args":[1,3,null,null],"expect":{"error":0,"out":{"pattern":3,"color":0},"tolerance":1e-06}}
+{"id":58,"cmd":"DR SET FILL ATTRIBUTES","args":[1,3,-1,14485510],"expect":{"error":38,"tolerance":1e-06}}
+{"id":59,"cmd":"DR Draw text","args":[1,0.5,0.5,3.5,1,"A😀日本"],"expect":{"error":0,"result":7,"tolerance":1e-06}}
+{"id":60,"cmd":"DR SET HIGHLIGHT","args":[1,7,1,2],"expect":{"error":0,"tolerance":1e-06}}
+{"id":61,"cmd":"DR GET HIGHLIGHT","args":[1,null,null],"expect":{"error":0,"out":{"first":1,"last":3},"tolerance":1e-06}}
+{"id":62,"cmd":"DR Get text","args":[1,-3],"expect":{"error":0,"result":"😀","tolerance":1e-06}}
+{"id":63,"cmd":"DR SET RULER","args":[1,1,2,1,1,8],"expect":{"error":0,"tolerance":1e-06}}
+{"id":64,"cmd":"DR Base to scale","args":[1,3],"expect":{"error":0,"result":3,"tolerance":1e-06}}
+{"id":65,"cmd":"DR SET RULER","args":[1,1,2,0.5,1,8],"expect":{"error":0,"tolerance":1e-06}}
+{"id":66,"cmd":"DR Base to scale","args":[1,3],"expect":{"error":0,"result":6,"tolerance":1e-06}}
+{"id":67,"cmd":"DR Scale to base","args":[1,6],"expect":{"error":0,"result":3,"tolerance":1e-06}}
+{"id":68,"cmd":"DR GET FILL ATTRIBUTES","args":[1,-2,null,null],"expect":{"error":0,"out":{"pattern":2,"color":0},"tolerance":1e-06}}
+{"id":69,"cmd":"DR GET LINE ATTRIBUTES","args":[1,-2,null,null,null],"expect":{"error":0,"out":{"pattern":3,"color":0,"width":0.25},"tolerance":1e-06}}
+{"id":70,"cmd":"DR SAVE DOCUMENT","args":[1,"legacy.PCT","PCT",0],"expect":{"error":52,"tolerance":1e-06}}
+{"id":71,"cmd":"DR DELETE OFFSCREEN AREA","args":[1],"expect":{"error":0,"tolerance":1e-06}}
+{"id":72,"cmd":"DR Count","args":[1,-1],"expect":{"error":1,"result":0,"tolerance":1e-06}}

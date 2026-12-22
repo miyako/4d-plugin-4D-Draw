@@ -1,0 +1,53 @@
+{
+	"Lessons": {
+		"methods": [
+			"lesson1_shapes",
+			"lesson1_commands",
+			"lesson1_patterns",
+			"lesson2_scale",
+			"lesson2_measure",
+			"lesson3_styles",
+			"lesson3_frames",
+			"lesson4_lines",
+			"lesson4_curves",
+			"lesson5_flow",
+			"lesson5_named",
+			"lesson5_group",
+			"lesson6_plan",
+			"lesson6_find",
+			"lesson6_arrays",
+			"lesson7_editor",
+			"lesson7_viewer",
+			"lesson7_japanese",
+			"lesson7_panel",
+			"lesson8_label",
+			"lesson8_values",
+			"lesson8_next",
+			"lesson8_merge",
+			"lesson9_save",
+			"lesson9_export",
+			"lesson9_field",
+			"lesson9_print",
+			"lesson10_errors",
+			"lesson10_batch"
+		]
+	},
+	"Tutorial": {
+		"methods": [
+			"Compiler_variables",
+			"tutorial_check",
+			"tutorial_code",
+			"tutorial_form_check",
+			"tutorial_form_probe",
+			"tutorial_lessons",
+			"tutorial_mosaic",
+			"tutorial_open",
+			"tutorial_output",
+			"tutorial_pdf",
+			"tutorial_pdf_end",
+			"tutorial_run",
+			"tutorial_seed",
+			"tutorial_show"
+		]
+	}
+}

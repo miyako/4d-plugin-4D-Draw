@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!-- Generated from contracts/*.json by drawctl contract emit. Do not edit. -->
+<xliff version="1.0" xmlns:d4="http://www.4d.com/d4-ns">
+<header>
+    <note>4D Draw</note>
+</header>
+<group resname="themes">
+    <trans-unit id="dr_attributes" resname="dr_attributes" translate="no">
+        <source>4D Draw Attributes</source>
+    </trans-unit>
+    <trans-unit id="dr_locks" resname="dr_locks" translate="no">
+        <source>4D Draw Lock Masks</source>
+    </trans-unit>
+    <trans-unit id="dr_objects" resname="dr_objects" translate="no">
+        <source>4D Draw Object Types</source>
+    </trans-unit>
+    <trans-unit id="dr_units" resname="dr_units" translate="no">
+        <source>4D Draw Units</source>
+    </trans-unit>
+    <trans-unit id="dr_events" resname="dr_events" translate="no">
+        <source>4D Draw Events</source>
+    </trans-unit>
+    <trans-unit id="dr_scopes" resname="dr_scopes" translate="no">
+        <source>4D Draw Scopes</source>
+    </trans-unit>
+    <trans-unit id="dr_tools" resname="dr_tools" translate="no">
+        <source>4D Draw Tools</source>
+    </trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="dr_attributes">
+    <trans-unit d4:value="0" id="dr_attributes_1"><source>DR Attribute id</source></trans-unit>
+    <trans-unit d4:value="1" id="dr_attributes_2"><source>DR Attribute object type</source></trans-unit>
+    <trans-unit d4:value="2" id="dr_attributes_3"><source>DR Attribute refnum</source></trans-unit>
+    <trans-unit d4:value="3" id="dr_attributes_4"><source>DR Attribute name</source></trans-unit>
+    <trans-unit d4:value="4" id="dr_attributes_5"><source>DR Attribute lock code</source></trans-unit>
+    <trans-unit d4:value="5" id="dr_attributes_6"><source>DR Attribute width</source></trans-unit>
+    <trans-unit d4:value="6" id="dr_attributes_7"><source>DR Attribute height</source></trans-unit>
+    <trans-unit d4:value="7" id="dr_attributes_8"><source>DR Attribute left</source></trans-unit>
+    <trans-unit d4:value="8" id="dr_attributes_9"><source>DR Attribute right</source></trans-unit>
+    <trans-unit d4:value="9" id="dr_attributes_10"><source>DR Attribute top</source></trans-unit>
+    <trans-unit d4:value="10" id="dr_attributes_11"><source>DR Attribute bottom</source></trans-unit>
+    <trans-unit d4:value="11" id="dr_attributes_12"><source>DR Attribute rotation</source></trans-unit>
+    <trans-unit d4:value="12" id="dr_attributes_13"><source>DR Attribute fill pattern</source></trans-unit>
+    <trans-unit d4:value="13" id="dr_attributes_14"><source>DR Attribute fill color</source></trans-unit>
+    <trans-unit d4:value="14" id="dr_attributes_15"><source>DR Attribute line pattern</source></trans-unit>
+    <trans-unit d4:value="15" id="dr_attributes_16"><source>DR Attribute line color</source></trans-unit>
+    <trans-unit d4:value="16" id="dr_attributes_17"><source>DR Attribute line width</source></trans-unit>
+    <trans-unit d4:value="17" id="dr_attributes_18"><source>DR Attribute endmark kind</source></trans-unit>
+    <trans-unit d4:value="18" id="dr_attributes_19"><source>DR Attribute endmark end</source></trans-unit>
+    <trans-unit d4:value="19" id="dr_attributes_20"><source>DR Attribute text font</source></trans-unit>
+    <trans-unit d4:value="20" id="dr_attributes_21"><source>DR Attribute text size</source></trans-unit>
+    <trans-unit d4:value="21" id="dr_attributes_22"><source>DR Attribute text style</source></trans-unit>
+    <trans-unit d4:value="22" id="dr_attributes_23"><source>DR Attribute text justification</source></trans-unit>
+    <trans-unit d4:value="23" id="dr_attributes_24"><source>DR Attribute text characters</source></trans-unit>
+    <trans-unit d4:value="24" id="dr_attributes_25"><source>DR Attribute corner rounding</source></trans-unit>
+    <trans-unit d4:value="25" id="dr_attributes_26"><source>DR Attribute area</source></trans-unit>
+    <trans-unit d4:value="26" id="dr_attributes_27"><source>DR Attribute perimeter</source></trans-unit>
+    <trans-unit d4:value="27" id="dr_attributes_28"><source>DR Attribute visible</source></trans-unit>
+    <trans-unit d4:value="28" id="dr_attributes_29"><source>DR Attribute background</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="dr_locks">
+    <trans-unit d4:value="1" id="dr_locks_1"><source>DR Lock deletion</source></trans-unit>
+    <trans-unit d4:value="2" id="dr_locks_2"><source>DR Lock ungroup</source></trans-unit>
+    <trans-unit d4:value="8" id="dr_locks_3"><source>DR Lock name</source></trans-unit>
+    <trans-unit d4:value="32" id="dr_locks_4"><source>DR Lock size</source></trans-unit>
+    <trans-unit d4:value="128" id="dr_locks_5"><source>DR Lock location</source></trans-unit>
+    <trans-unit d4:value="2048" id="dr_locks_6"><source>DR Lock rotation</source></trans-unit>
+    <trans-unit d4:value="4096" id="dr_locks_7"><source>DR Lock fill pattern</source></trans-unit>
+    <trans-unit d4:value="8192" id="dr_locks_8"><source>DR Lock fill color</source></trans-unit>
+    <trans-unit d4:value="16384" id="dr_locks_9"><source>DR Lock line pattern</source></trans-unit>
+    <trans-unit d4:value="32768" id="dr_locks_10"><source>DR Lock line color</source></trans-unit>
+    <trans-unit d4:value="65536" id="dr_locks_11"><source>DR Lock line width</source></trans-unit>
+    <trans-unit d4:value="131072" id="dr_locks_12"><source>DR Lock endmarks</source></trans-unit>
+    <trans-unit d4:value="524288" id="dr_locks_13"><source>DR Lock text font</source></trans-unit>
+    <trans-unit d4:value="1048576" id="dr_locks_14"><source>DR Lock text size</source></trans-unit>
+    <trans-unit d4:value="2097152" id="dr_locks_15"><source>DR Lock text style</source></trans-unit>
+    <trans-unit d4:value="4194304" id="dr_locks_16"><source>DR Lock text justification</source></trans-unit>
+    <trans-unit d4:value="8388608" id="dr_locks_17"><source>DR Lock text editing</source></trans-unit>
+    <trans-unit d4:value="16777216" id="dr_locks_18"><source>DR Lock corner rounding</source></trans-unit>
+    <trans-unit d4:value="33554432" id="dr_locks_19"><source>DR Lock shape</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="dr_objects">
+    <trans-unit d4:value="1" id="dr_objects_1"><source>DR Text object</source></trans-unit>
+    <trans-unit d4:value="3" id="dr_objects_2"><source>DR Picture object</source></trans-unit>
+    <trans-unit d4:value="4" id="dr_objects_3"><source>DR Bitmap object</source></trans-unit>
+    <trans-unit d4:value="5" id="dr_objects_4"><source>DR Rectangle object</source></trans-unit>
+    <trans-unit d4:value="6" id="dr_objects_5"><source>DR Polygon object</source></trans-unit>
+    <trans-unit d4:value="7" id="dr_objects_6"><source>DR Oval object</source></trans-unit>
+    <trans-unit d4:value="8" id="dr_objects_7"><source>DR Arc object</source></trans-unit>
+    <trans-unit d4:value="9" id="dr_objects_8"><source>DR Line object</source></trans-unit>
+    <trans-unit d4:value="10" id="dr_objects_9"><source>DR Group object</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="dr_units">
+    <trans-unit d4:value="1" id="dr_units_1"><source>DR Unit inch</source></trans-unit>
+    <trans-unit d4:value="2" id="dr_units_2"><source>DR Unit foot</source></trans-unit>
+    <trans-unit d4:value="3" id="dr_units_3"><source>DR Unit yard</source></trans-unit>
+    <trans-unit d4:value="4" id="dr_units_4"><source>DR Unit mile</source></trans-unit>
+    <trans-unit d4:value="5" id="dr_units_5"><source>DR Unit millimeter</source></trans-unit>
+    <trans-unit d4:value="6" id="dr_units_6"><source>DR Unit centimeter</source></trans-unit>
+    <trans-unit d4:value="7" id="dr_units_7"><source>DR Unit decimeter</source></trans-unit>
+    <trans-unit d4:value="8" id="dr_units_8"><source>DR Unit meter</source></trans-unit>
+    <trans-unit d4:value="9" id="dr_units_9"><source>DR Unit decameter</source></trans-unit>
+    <trans-unit d4:value="10" id="dr_units_10"><source>DR Unit kilometer</source></trans-unit>
+    <trans-unit d4:value="11" id="dr_units_11"><source>DR Unit point</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="dr_events">
+    <trans-unit d4:value="1" id="dr_events_1"><source>DR Event area created</source></trans-unit>
+    <trans-unit d4:value="2" id="dr_events_2"><source>DR Event area deleted</source></trans-unit>
+    <trans-unit d4:value="4" id="dr_events_3"><source>DR Event area activated</source></trans-unit>
+    <trans-unit d4:value="8" id="dr_events_4"><source>DR Event area deactivated</source></trans-unit>
+    <trans-unit d4:value="16" id="dr_events_5"><source>DR Event object created</source></trans-unit>
+    <trans-unit d4:value="32" id="dr_events_6"><source>DR Event object deleted</source></trans-unit>
+    <trans-unit d4:value="64" id="dr_events_7"><source>DR Event command click</source></trans-unit>
+    <trans-unit d4:value="128" id="dr_events_8"><source>DR Event object moved</source></trans-unit>
+    <trans-unit d4:value="256" id="dr_events_9"><source>DR Event object resized</source></trans-unit>
+    <trans-unit d4:value="512" id="dr_events_10"><source>DR Event object rotated</source></trans-unit>
+    <trans-unit d4:value="1024" id="dr_events_11"><source>DR Event selection changed</source></trans-unit>
+    <trans-unit d4:value="2048" id="dr_events_12"><source>DR Event double click</source></trans-unit>
+    <trans-unit d4:value="4096" id="dr_events_13"><source>DR Event object reshaped</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="dr_scopes">
+    <trans-unit d4:value="0" id="dr_scopes_1"><source>DR Scope selected</source></trans-unit>
+    <trans-unit d4:value="-1" id="dr_scopes_2"><source>DR Scope all</source></trans-unit>
+    <trans-unit d4:value="-2" id="dr_scopes_3"><source>DR Scope defaults</source></trans-unit>
+    <trans-unit d4:value="-3" id="dr_scopes_4"><source>DR Scope highlighted text</source></trans-unit>
+    <trans-unit d4:value="-4" id="dr_scopes_5"><source>DR Scope foreground</source></trans-unit>
+    <trans-unit d4:value="-5" id="dr_scopes_6"><source>DR Scope background</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="dr_tools">
+    <trans-unit d4:value="1" id="dr_tools_1"><source>DR Tool pointer</source></trans-unit>
+    <trans-unit d4:value="2" id="dr_tools_2"><source>DR Tool text</source></trans-unit>
+    <trans-unit d4:value="3" id="dr_tools_3"><source>DR Tool line</source></trans-unit>
+    <trans-unit d4:value="4" id="dr_tools_4"><source>DR Tool rectangle</source></trans-unit>
+    <trans-unit d4:value="5" id="dr_tools_5"><source>DR Tool round rectangle</source></trans-unit>
+    <trans-unit d4:value="6" id="dr_tools_6"><source>DR Tool oval/circle</source></trans-unit>
+    <trans-unit d4:value="7" id="dr_tools_7"><source>DR Tool arc</source></trans-unit>
+    <trans-unit d4:value="8" id="dr_tools_8"><source>DR Tool polygon</source></trans-unit>
+    <trans-unit d4:value="9" id="dr_tools_9"><source>DR Tool freehand</source></trans-unit>
+</group>
+</xliff>

@@ -1,0 +1,186 @@
+{
+  "format": "com.4d.draw",
+  "version": 1,
+  "generator": "4D Draw 1.0.0",
+  "nextId": 6,
+  "settings": {
+    "width": 540,
+    "height": 720,
+    "page": {
+      "paperWidth": 612,
+      "paperHeight": 792,
+      "left": 36,
+      "top": 36,
+      "right": 36,
+      "bottom": 36,
+      "landscape": false
+    },
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "ruler": {
+      "baseUnit": 1,
+      "scaleUnit": 1,
+      "baseValue": 1,
+      "scaleValue": 1,
+      "divisions": 8,
+      "linesThroughObjects": false,
+      "fractions": false,
+      "grid": 0.125,
+      "snap": false
+    },
+    "display": 4080,
+    "coordinatePanel": 255,
+    "drawFromCenter": false,
+    "showValues": false,
+    "preferences": {
+      "printLeftToRight": true,
+      "openAsObjects": false,
+      "lockAlerts": true,
+      "autoScroll": true,
+      "variableFrame": true,
+      "confirm": true,
+      "saveMethod": 0
+    },
+    "defaults": {
+      "name": "",
+      "refnum": 0,
+      "fill": {
+        "pattern": 2,
+        "color": "#000000"
+      },
+      "line": {
+        "pattern": 3,
+        "color": "#000000",
+        "width": 0.25
+      },
+      "cornerRadius": 18,
+      "endmarks": {
+        "kind": "arrow",
+        "at": "none"
+      },
+      "textStyle": {
+        "font": "Helvetica",
+        "size": 12,
+        "color": "#000000"
+      },
+      "justification": "left",
+      "fixedFrame": false,
+      "expandUp": false
+    }
+  },
+  "objects": [
+    {
+      "id": 1,
+      "type": "rectangle",
+      "name": "Room",
+      "frame": {
+        "x": 72,
+        "y": 72,
+        "width": 144,
+        "height": 72
+      },
+      "fill": {
+        "pattern": 3,
+        "color": "#02ABEA"
+      },
+      "line": {
+        "pattern": 3,
+        "color": "#000000",
+        "width": 1
+      },
+      "cornerRadius": 0,
+      "locks": 8192
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "frame": {
+        "x": 72,
+        "y": 160,
+        "width": 216,
+        "height": 15
+      },
+      "text": {
+        "content": "Printed ￼",
+        "style": {
+          "font": "Helvetica",
+          "size": 12,
+          "color": "#000000"
+        },
+        "justification": "left",
+        "fixedFrame": false,
+        "expandUp": false,
+        "references": [
+          {
+            "at": 8,
+            "kind": "expression",
+            "expression": "Current date",
+            "format": "Long"
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "group",
+      "frame": {
+        "x": 300,
+        "y": 72,
+        "width": 72,
+        "height": 72
+      },
+      "children": [
+        {
+          "id": 3,
+          "type": "line",
+          "frame": {
+            "x": 300,
+            "y": 72,
+            "width": 72,
+            "height": 72
+          },
+          "line": {
+            "pattern": 3,
+            "color": "#DD0806",
+            "width": 2
+          },
+          "endpoints": {
+            "x1": 300,
+            "y1": 72,
+            "x2": 372,
+            "y2": 144
+          },
+          "endmarks": {
+            "kind": "arrow",
+            "at": "end"
+          }
+        },
+        {
+          "id": 4,
+          "type": "picture",
+          "frame": {
+            "x": 310,
+            "y": 110,
+            "width": 20,
+            "height": 20
+          },
+          "picture": {
+            "resource": "r1",
+            "display": "scaled"
+          }
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "r1": {
+      "mime": "image/png",
+      "width": 1,
+      "height": 1,
+      "sha256": "6b7fa434f92a8b80aab02d9bf1a12e49ffcae424e4013a1c4f68b67e3d2bbcd0",
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+    }
+  }
+}

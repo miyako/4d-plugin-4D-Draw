@@ -1,0 +1,928 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/4d-draw/document-1.json",
+  "title": "4D Draw document, format version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "nextId",
+    "settings",
+    "objects"
+  ],
+  "properties": {
+    "format": {
+      "const": "com.4d.draw"
+    },
+    "version": {
+      "const": 1
+    },
+    "generator": {
+      "type": "string"
+    },
+    "nextId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "settings": {
+      "$ref": "#/$defs/settings"
+    },
+    "objects": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/resource"
+      }
+    }
+  },
+  "$defs": {
+    "int32": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "rgb": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{6}$"
+    },
+    "fill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "color"
+      ],
+      "properties": {
+        "pattern": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 36
+        },
+        "color": {
+          "$ref": "#/$defs/rgb"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "color",
+        "width"
+      ],
+      "properties": {
+        "pattern": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 36
+        },
+        "color": {
+          "$ref": "#/$defs/rgb"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "endmarks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "at"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "arrow",
+            "bar"
+          ]
+        },
+        "at": {
+          "enum": [
+            "none",
+            "start",
+            "end",
+            "both"
+          ]
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "font",
+        "size",
+        "color"
+      ],
+      "properties": {
+        "font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 32767
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "outline": {
+          "type": "boolean"
+        },
+        "shadow": {
+          "type": "boolean"
+        },
+        "color": {
+          "$ref": "#/$defs/rgb"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "length",
+        "style"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "style": {
+          "$ref": "#/$defs/textStyle"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "kind"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "field",
+            "expression"
+          ]
+        },
+        "table": {
+          "$ref": "#/$defs/int32"
+        },
+        "field": {
+          "$ref": "#/$defs/int32"
+        },
+        "tableName": {
+          "type": "string"
+        },
+        "fieldName": {
+          "type": "string"
+        },
+        "expression": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "field"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "table",
+              "field"
+            ]
+          },
+          "else": {
+            "required": [
+              "expression"
+            ]
+          }
+        }
+      ]
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content",
+        "style",
+        "justification",
+        "fixedFrame",
+        "expandUp"
+      ],
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "style": {
+          "$ref": "#/$defs/textStyle"
+        },
+        "justification": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "fixedFrame": {
+          "type": "boolean"
+        },
+        "expandUp": {
+          "type": "boolean"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "frame"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "type": {
+          "enum": [
+            "text",
+            "picture",
+            "bitmap",
+            "rectangle",
+            "polygon",
+            "oval",
+            "arc",
+            "line",
+            "group"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "refnum": {
+          "$ref": "#/$defs/int32"
+        },
+        "frame": {
+          "$ref": "#/$defs/frame"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "flipH": {
+          "type": "boolean"
+        },
+        "flipV": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "background": {
+          "type": "boolean"
+        },
+        "handles": {
+          "type": "boolean"
+        },
+        "locks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 67108863
+        },
+        "fill": {
+          "$ref": "#/$defs/fill"
+        },
+        "line": {
+          "$ref": "#/$defs/line"
+        },
+        "cornerRadius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "arc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "length"
+          ],
+          "properties": {
+            "start": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 360
+            },
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 360
+            }
+          }
+        },
+        "endpoints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x1",
+            "y1",
+            "x2",
+            "y2"
+          ],
+          "properties": {
+            "x1": {
+              "type": "number"
+            },
+            "y1": {
+              "type": "number"
+            },
+            "x2": {
+              "type": "number"
+            },
+            "y2": {
+              "type": "number"
+            }
+          }
+        },
+        "endmarks": {
+          "$ref": "#/$defs/endmarks"
+        },
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "control": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "smooth": {
+          "type": "boolean"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "picture": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "display"
+          ],
+          "properties": {
+            "resource": {
+              "type": "string"
+            },
+            "display": {
+              "enum": [
+                "scaled",
+                "truncatedCentered",
+                "truncated"
+              ]
+            },
+            "reference": {
+              "$ref": "#/$defs/reference"
+            }
+          }
+        },
+        "children": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/object"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "text"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "picture",
+                  "bitmap"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "picture"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "rectangle"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fill",
+              "line",
+              "cornerRadius"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "oval"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fill",
+              "line"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "arc"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fill",
+              "line",
+              "arc"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "polygon"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fill",
+              "line",
+              "vertices",
+              "closed",
+              "smooth"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "line"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "line",
+              "endpoints",
+              "endmarks"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "group"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "children"
+            ]
+          }
+        }
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "page",
+        "origin",
+        "ruler",
+        "display",
+        "coordinatePanel",
+        "drawFromCenter",
+        "showValues",
+        "preferences",
+        "defaults"
+      ],
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 7776
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 7776
+        },
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paperWidth",
+            "paperHeight",
+            "left",
+            "top",
+            "right",
+            "bottom",
+            "landscape"
+          ],
+          "properties": {
+            "paperWidth": {
+              "type": "number"
+            },
+            "paperHeight": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "top": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "landscape": {
+              "type": "boolean"
+            }
+          }
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        },
+        "ruler": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "baseUnit",
+            "scaleUnit",
+            "baseValue",
+            "scaleValue",
+            "divisions",
+            "linesThroughObjects",
+            "fractions",
+            "grid",
+            "snap"
+          ],
+          "properties": {
+            "baseUnit": {
+              "enum": [
+                1,
+                6,
+                11
+              ]
+            },
+            "scaleUnit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 11
+            },
+            "baseValue": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "scaleValue": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "divisions": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "linesThroughObjects": {
+              "type": "boolean"
+            },
+            "fractions": {
+              "type": "boolean"
+            },
+            "grid": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "snap": {
+              "type": "boolean"
+            }
+          }
+        },
+        "display": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "coordinatePanel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "drawFromCenter": {
+          "type": "boolean"
+        },
+        "showValues": {
+          "type": "boolean"
+        },
+        "preferences": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "printLeftToRight",
+            "openAsObjects",
+            "lockAlerts",
+            "autoScroll",
+            "variableFrame",
+            "confirm",
+            "saveMethod"
+          ],
+          "properties": {
+            "printLeftToRight": {
+              "type": "boolean"
+            },
+            "openAsObjects": {
+              "type": "boolean"
+            },
+            "lockAlerts": {
+              "type": "boolean"
+            },
+            "autoScroll": {
+              "type": "boolean"
+            },
+            "variableFrame": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean"
+            },
+            "saveMethod": {
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "refnum",
+            "fill",
+            "line",
+            "cornerRadius",
+            "endmarks",
+            "textStyle",
+            "justification",
+            "fixedFrame",
+            "expandUp"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "refnum": {
+              "$ref": "#/$defs/int32"
+            },
+            "fill": {
+              "$ref": "#/$defs/fill"
+            },
+            "line": {
+              "$ref": "#/$defs/line"
+            },
+            "cornerRadius": {
+              "type": "number",
+              "minimum": 0
+            },
+            "endmarks": {
+              "$ref": "#/$defs/endmarks"
+            },
+            "textStyle": {
+              "$ref": "#/$defs/textStyle"
+            },
+            "justification": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
+            "fixedFrame": {
+              "type": "boolean"
+            },
+            "expandUp": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mime",
+        "width",
+        "height",
+        "sha256",
+        "data"
+      ],
+      "properties": {
+        "mime": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/svg+xml",
+            "image/webp",
+            "image/gif"
+          ]
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "data": {
+          "type": "string",
+          "contentEncoding": "base64"
+        }
+      }
+    }
+  }
+}

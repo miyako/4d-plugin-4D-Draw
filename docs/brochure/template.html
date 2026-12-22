@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<title>4D Draw {{version}}</title>
+<link rel="stylesheet" href="brochure.css">
+</head>
+<body>
+<!-- build.py fills each placeholder from strings/<lang>.json and prints each edition to a PDF. -->
+
+<section class="page cover">
+  <img src="images/art/cover.png" alt="">
+  <div class="top">
+    <div class="kicker">{{kicker}}</div>
+    <h1>4D Draw<span>.</span></h1>
+    <div class="tag">{{tag}}</div>
+  </div>
+  <div class="bottom">
+    <div class="pills"><span class="pill">{{pill_mac}}</span><span class="pill">{{pill_win}}</span><span class="pill">{{pill_mit}}</span></div>
+    <div class="version"><b>{{version}}</b>4D 21 LTS</div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="inner">
+    <div class="banner" style="height: 74mm">
+      <img src="images/art/plan.png" alt="">
+      <div class="over"><div class="eyebrow">{{ov_eyebrow}}</div><h2>{{ov_title}}</h2></div>
+    </div>
+    <p class="lead" style="margin-top: 6mm">{{ov_lead}}</p>
+    <div class="stats">
+      <div class="stat"><b>148</b><span>{{stat_commands}}</span></div>
+      <div class="stat"><b>9</b><span>{{stat_objects}}</span></div>
+      <div class="stat"><b>36</b><span>{{stat_patterns}}</span></div>
+      <div class="stat"><b>5</b><span>{{stat_languages}}</span></div>
+    </div>
+    <div class="cards">
+      <div class="card"><h4><i></i>{{c1_h}}</h4><p>{{c1}}</p></div>
+      <div class="card"><h4><i style="background: var(--teal)"></i>{{c2_h}}</h4><p>{{c2}}</p></div>
+      <div class="card"><h4><i style="background: var(--amber)"></i>{{c3_h}}</h4><p>{{c3}}</p></div>
+      <div class="card"><h4><i style="background: var(--coral)"></i>{{c4_h}}</h4><p>{{c4}}</p></div>
+      <div class="card"><h4><i style="background: var(--navy)"></i>{{c5_h}}</h4><p>{{c5}}</p></div>
+      <div class="card"><h4><i style="background: var(--blue)"></i>{{c6_h}}</h4><p>{{c6}}</p></div>
+    </div>
+  </div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <div class="inner">
+    <div class="eyebrow">{{gal_eyebrow}}</div>
+    <h2>{{gal_title}}</h2>
+    <p class="lead" style="margin-top: 4mm">{{gal_lead}}</p>
+    <div class="grid3">
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson1_shapes.png" alt=""></div><figcaption>{{g1}}</figcaption></figure>
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson5_flow.png" alt=""></div><figcaption>{{g2}}</figcaption></figure>
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson6_plan.png" alt=""></div><figcaption>{{g3}}</figcaption></figure>
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson1_patterns.png" alt=""></div><figcaption>{{g4}}</figcaption></figure>
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson4_curves.png" alt=""></div><figcaption>{{g5}}</figcaption></figure>
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson4_lines.png" alt=""></div><figcaption>{{g6}}</figcaption></figure>
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson3_styles.png" alt=""></div><figcaption>{{g7}}</figcaption></figure>
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson2_measure.png" alt=""></div><figcaption>{{g8}}</figcaption></figure>
+      <figure><div class="shot"><img src="../../site/public/gallery/lesson10_batch.png" alt=""></div><figcaption>{{g9}}</figcaption></figure>
+    </div>
+  </div>
+  <div class="folio"><span><b>4D Draw</b> · {{gal_folio}}</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <div class="inner">
+    <div class="eyebrow">{{ed_eyebrow}}</div>
+    <h2>{{ed_title}}</h2>
+    <div class="editor-main">
+      <figure><div class="shot shadow"><img src="images/product/{{lang}}/editor.png" alt=""></div><figcaption>{{ed_cap}}</figcaption></figure>
+      <div><p>{{ed_intro}}</p><ul class="ticks">{{ed_list}}</ul></div>
+    </div>
+    <div class="panels">
+      <figure><div class="shot shadow"><img src="images/product/{{lang}}/panel.png" alt=""></div><figcaption>{{ed_panel}}</figcaption></figure>
+      <figure><div class="shot shadow"><img src="images/product/{{lang}}/dark.png" alt=""></div><figcaption>{{ed_dark}}</figcaption></figure>
+    </div>
+    <div class="panels">
+      <figure><div class="shot shadow"><img src="images/product/{{lang}}/align.png" alt=""></div></figure>
+      <div class="box" style="background: var(--navy); color: #DDE5F2; font-size: 10.5pt; padding: 7mm"><h4 style="color: #fff; font-size: 13pt; margin-bottom: 3mm">{{ed_control_h}}</h4>{{ed_control}}</div>
+    </div>
+      </div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <div class="inner">
+    <div class="banner strong" style="height: 52mm">
+      <img src="images/art/curves.png" alt="">
+      <div class="over"><div class="eyebrow">{{data_eyebrow}}</div><h2>{{data_title}}</h2></div>
+    </div>
+    <div class="two" style="margin-top: 6mm">
+      <div>
+        <h3>{{db_h}}</h3><p>{{db}}</p>
+        <figure><div class="shot shadow" style="padding: 3mm"><img src="../../site/public/gallery/lesson6_find.png" alt=""></div><figcaption>{{db_cap}}</figcaption></figure>
+        <h3 style="margin-top: 5mm">{{pm_h}}</h3><p>{{pm}}</p>
+        <figure><div class="shot shadow" style="padding: 3mm"><img src="../../site/public/gallery/lesson8_label.png" alt=""></div><figcaption>{{pm_cap}}</figcaption></figure>
+      </div>
+      <div>
+        <h3>{{exp_h}}</h3>
+        <div class="formats">
+          <div class="format"><b>PNG</b><span>{{editable}}</span></div>
+          <div class="format"><b>SVG</b><span>{{editable}}</span></div>
+          <div class="format"><b>PDF</b><span>{{vector}}</span></div>
+          <div class="format"><b>JPEG</b><span>{{photo}}</span></div>
+        </div>
+        <p>{{exp}}</p>
+        <h3 style="margin-top: 4mm">{{srv_h}}</h3><p>{{srv}}</p>
+<pre class="code"><span class="k">For each</span> ($room; <span class="k">ds</span>.Rooms.all())
+  $area.rectangle($room.x; $room.y; \
+    $room.width; $room.height) \
+    .fill($room.color) \
+    .stroke(<span class="s">"#334E68"</span>; 2.5) \
+    .name(<span class="s">"Room"</span>) \
+    .refnum($room.ID)
+<span class="k">End for each</span>
+$area.save(<span class="k">File</span>(<span class="s">"/DATA/plan.pdf"</span>))</pre>
+        <h3 style="margin-top: 5mm">{{safe_h}}</h3><p>{{safe}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <div class="inner">
+    <div class="banner strong" style="height: 52mm">
+      <img src="images/art/mosaic.png" alt="">
+      <div class="over"><div class="eyebrow">{{compat_eyebrow}}</div><h2>{{compat_title}}</h2></div>
+    </div>
+    <div class="split" style="margin-top: 5mm">
+      <div><h3>{{same_h}}</h3><ul class="ticks">{{same_list}}</ul></div>
+      <div class="box"><h4>{{changed_h}}</h4><p>{{changed}}</p></div>
+    </div>
+    <div class="banner" style="height: 58mm; margin-top: 12mm">
+      <img src="images/art/flow.png" alt="" style="object-position: 100% 50%">
+      <div class="over"><div class="eyebrow">{{kit_eyebrow}}</div><h2>{{kit_title}}</h2></div>
+    </div>
+    <div class="split" style="margin-top: 5mm">
+      <div>
+        <p>{{kit}}</p>
+<pre class="code"><span class="k">var</span> $area : <span class="k">cs.Draw.Area</span>
+$area:=<span class="k">cs.Draw.Area.new</span>()
+$area.rectangle(1; 1; 3; 2) \
+  .fill(<span class="s">"#DCEBFA"</span>).stroke(<span class="s">"#1F6FB4"</span>; 2)
+$area.text(<span class="s">"Hello"</span>; 1; 1.8; 3) \
+  .font(<span class="s">"Helvetica"</span>; 28; <span class="s">"bold"</span>) \
+  .justify(<span class="s">"center"</span>)
+$area.save(<span class="k">File</span>(<span class="s">"/DATA/hello.png"</span>))
+$area.close()</pre>
+      </div>
+      <table class="classes">
+        <tr><td>cs.Draw.Area</td><td>{{cls_area}}</td></tr>
+        <tr><td>cs.Draw.Shape</td><td>{{cls_shape}}</td></tr>
+        <tr><td>cs.Draw.Selection</td><td>{{cls_selection}}</td></tr>
+        <tr><td>cs.Draw.Style</td><td>{{cls_style}}</td></tr>
+        <tr><td>cs.Draw.Window</td><td>{{cls_window}}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>6</span></div>
+</section>
+
+<section class="page back">
+  <img class="bg" src="images/art/back.png" alt="">
+  <div class="inner">
+    <div class="banner" style="height: 60mm; border: 0.3mm solid rgba(255,255,255,0.2)"><img src="images/art/flow.png" alt=""></div>
+    <div class="eyebrow" style="margin-top: 9mm">{{plat_eyebrow}}</div>
+    <h2>{{plat_title}}</h2>
+    <div class="split" style="margin-top: 6mm">
+      <div><ul class="ticks">{{plat_list}}</ul></div>
+      <div class="box"><h4>{{req_h}}</h4><p style="margin: 0">{{req}}</p></div>
+    </div>
+    <div class="split" style="margin-top: 12mm">
+      <div><h3>{{learn_h}}</h3><p>{{learn}}</p></div>
+      <div><h3>{{src_h}}</h3><p class="url"><a href="https://github.com/miyako/4d-plugin-4D-Draw">github.com/miyako/4d-plugin-4D-Draw</a></p></div>
+    </div>
+    <p class="fine">{{fine}}</p>
+  </div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}} · {{date}}</span><span>7</span></div>
+</section>
+</body>
+</html>

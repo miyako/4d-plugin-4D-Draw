@@ -1,0 +1,5735 @@
+{
+  "schema": 1,
+  "area": "_4D Draw",
+  "source": "4D Draw 2004 Language Reference",
+  "commands": [
+    {
+      "selector": 2,
+      "name": "DR ADD TO BACKGROUND",
+      "theme": "Area Control",
+      "legacySyntax": "DR ADD TO BACKGROUND (area; scope)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "57",
+        "74"
+      ],
+      "contract": "Sets background on scope, deselects it. Already-background objects are unchanged.",
+      "syntax": "DR ADD TO BACKGROUND(&L;&L)"
+    },
+    {
+      "selector": 3,
+      "name": "DR DO COMMAND",
+      "theme": "Area Control",
+      "legacySyntax": "DR DO COMMAND (area; command)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "command",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "6",
+        "69"
+      ],
+      "contract": "Runs a menu code (Legacy codes tab) or tool code 1-9. Dialog commands open a panel and return at once. Never calls the DR ON MENU method.",
+      "syntax": "DR DO COMMAND(&L;&L)"
+    },
+    {
+      "selector": 4,
+      "name": "DR Error",
+      "theme": "Area Control",
+      "legacySyntax": "DR Error {(message)} → Integer",
+      "params": [
+        {
+          "name": "message",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "out"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [],
+      "contract": "Returns the code of the last DR command in this 4D process and its message. Does not reset it. 0 when that command succeeded.",
+      "syntax": "DR Error(&T):L"
+    },
+    {
+      "selector": 5,
+      "name": "DR EVENT FILTER",
+      "theme": "Area Control",
+      "legacySyntax": "DR EVENT FILTER (area; mask)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mask",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "mask is a bit sum; -1 all, 0 none. Default mask is 8. area -1 sets the default for new areas.",
+      "syntax": "DR EVENT FILTER(&L;&L)"
+    },
+    {
+      "selector": 6,
+      "name": "DR EXPERT COMMAND",
+      "theme": "Area Control",
+      "legacySyntax": "DR EXPERT COMMAND (area; command; status)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "command",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "status",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "6",
+        "58"
+      ],
+      "contract": "status 0 enables, 1 disables. Takes effect while expert mode is on. DR DO COMMAND still runs a disabled item.",
+      "syntax": "DR EXPERT COMMAND(&L;&L;&L)"
+    },
+    {
+      "selector": 7,
+      "name": "DR EXPERT MODE",
+      "theme": "Area Control",
+      "legacySyntax": "DR EXPERT MODE (area; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "0/1 expert mode; 666/667 start/flush one print job per process. 667 with nothing queued is a no-op.",
+      "syntax": "DR EXPERT MODE(&L;&L)"
+    },
+    {
+      "selector": 8,
+      "name": "DR GET AREA BOUNDARY",
+      "theme": "Area Control",
+      "legacySyntax": "DR GET AREA BOUNDARY (area; left; top; right; bottom)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "left",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "top",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "right",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "bottom",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "Visible document rectangle, base units from the origin. Offscreen area: the document rectangle.",
+      "syntax": "DR GET AREA BOUNDARY(&L;&8;&8;&8;&8)"
+    },
+    {
+      "selector": 9,
+      "name": "DR Get update mode",
+      "theme": "Area Control",
+      "legacySyntax": "DR Get update mode (area) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "0 off, 1 on.",
+      "syntax": "DR Get update mode(&L):L"
+    },
+    {
+      "selector": 10,
+      "name": "DR GET MOUSE",
+      "theme": "Area Control",
+      "legacySyntax": "DR GET MOUSE (area; horizontal; vertical)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "horizontal",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "vertical",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "Pointer position now, base units from the origin, button state ignored. Sets OK. Offscreen area: OK=0, outputs unchanged.",
+      "syntax": "DR GET MOUSE(&L;&8;&8)"
+    },
+    {
+      "selector": 11,
+      "name": "DR Get zoom",
+      "theme": "Area Control",
+      "legacySyntax": "DR Get zoom (area) → Number",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Number",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "Percent, 100 = actual size.",
+      "syntax": "DR Get zoom(&L):8"
+    },
+    {
+      "selector": 12,
+      "name": "DR LAST CLICK",
+      "theme": "Area Control",
+      "legacySyntax": "DR LAST CLICK (area; horizontal; vertical)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "horizontal",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "vertical",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "34"
+      ],
+      "contract": "Position of the last mouse-down, not mouse-up. Error 34 when nothing was clicked.",
+      "syntax": "DR LAST CLICK(&L;&8;&8)"
+    },
+    {
+      "selector": 13,
+      "name": "DR Last event",
+      "theme": "Area Control",
+      "legacySyntax": "DR Last event (area) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "One event code; 0 when none has occurred.",
+      "syntax": "DR Last event(&L):L"
+    },
+    {
+      "selector": 14,
+      "name": "DR MENU STATUS",
+      "theme": "Area Control",
+      "legacySyntax": "DR MENU STATUS (area; command; checked; active; name)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "command",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "checked",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "active",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "name",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "6"
+      ],
+      "contract": "checked, active 0/1; name in the area's interface language. 7006: checked=1 while values are shown.",
+      "syntax": "DR MENU STATUS(&L;&L;&L;&L;&T)"
+    },
+    {
+      "selector": 15,
+      "name": "DR ON ERROR",
+      "theme": "Area Control",
+      "legacySyntax": "DR ON ERROR (method)",
+      "params": [
+        {
+          "name": "method",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [],
+      "contract": "Installs a per-process method: $1 area (0 if none), $2 code, $3 text. \"\" removes it. Not called re-entrantly.",
+      "syntax": "DR ON ERROR(&T)"
+    },
+    {
+      "selector": 16,
+      "name": "DR ON EVENT",
+      "theme": "Area Control",
+      "legacySyntax": "DR ON EVENT (method)",
+      "params": [
+        {
+          "name": "method",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "exact",
+      "errors": [],
+      "contract": "Global method: $1 area, $2 event, $3 table (-1 external window), $4 autosave field (0 none). Runs before the object method.",
+      "syntax": "DR ON EVENT(&T)"
+    },
+    {
+      "selector": 17,
+      "name": "DR ON MENU",
+      "theme": "Area Control",
+      "legacySyntax": "DR ON MENU (area; method)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "method",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "The method replaces the default action; it calls DR DO COMMAND to perform it. $3 is the modifier sum. area -1 = all areas.",
+      "syntax": "DR ON MENU(&L;&T)"
+    },
+    {
+      "selector": 18,
+      "name": "DR REDRAW",
+      "theme": "Area Control",
+      "legacySyntax": "DR REDRAW (area)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "Forces one redraw even when update mode is 0.",
+      "syntax": "DR REDRAW(&L)"
+    },
+    {
+      "selector": 19,
+      "name": "DR RELEASE BACKGROUND",
+      "theme": "Area Control",
+      "legacySyntax": "DR RELEASE BACKGROUND (area)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "75"
+      ],
+      "contract": "Clears background on every object; z-order and position are unchanged.",
+      "syntax": "DR RELEASE BACKGROUND(&L)"
+    },
+    {
+      "selector": 20,
+      "name": "DR REMOVE FROM BACKGROUND",
+      "theme": "Area Control",
+      "legacySyntax": "DR REMOVE FROM BACKGROUND (area; objectID)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "objectID",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2"
+      ],
+      "contract": "Clears background on one object; error 2 when it does not exist. An object not in the background is unchanged.",
+      "syntax": "DR REMOVE FROM BACKGROUND(&L;&L)"
+    },
+    {
+      "selector": 21,
+      "name": "DR SCROLL DOCUMENT",
+      "theme": "Area Control",
+      "legacySyntax": "DR SCROLL DOCUMENT (area; horizontal; vertical; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "horizontal",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "vertical",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "mode 0: puts the point at the view's top left. mode 1: offsets the view. Clamped to the scrollable range.",
+      "syntax": "DR SCROLL DOCUMENT(&L;&8;&8;&L)"
+    },
+    {
+      "selector": 22,
+      "name": "DR SET ENTERABLE",
+      "theme": "Area Control",
+      "legacySyntax": "DR SET ENTERABLE (area; mode{; buttonMode})",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "buttonMode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "mode 0: scroll and copy only. Language commands still work. buttonMode 0 allows the button display under 300 x 150 pt.",
+      "syntax": "DR SET ENTERABLE(&L;&L;&L)"
+    },
+    {
+      "selector": 23,
+      "name": "DR SET UPDATE MODE",
+      "theme": "Area Control",
+      "legacySyntax": "DR SET UPDATE MODE (area; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "0 suspends drawing of the area; 1 resumes and redraws once.",
+      "syntax": "DR SET UPDATE MODE(&L;&L)"
+    },
+    {
+      "selector": 24,
+      "name": "DR ZOOM",
+      "theme": "Area Control",
+      "legacySyntax": "DR ZOOM (area; zoom; horizontal; vertical; placement)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "zoom",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "horizontal",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "vertical",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "placement",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "58",
+        "80"
+      ],
+      "contract": "Range 5-6400 percent. placement 0 centres the point, 1 puts it at top left.",
+      "syntax": "DR ZOOM(&L;&8;&8;&8;&L)"
+    },
+    {
+      "selector": 25,
+      "name": "DR COORDINATES",
+      "theme": "Area Options",
+      "legacySyntax": "DR COORDINATES (area; panelItems; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "panelItems",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "10",
+        "58"
+      ],
+      "contract": "panelItems is a bit sum of 1-128; mode 0 hide, 1 show, 2 toggle.",
+      "syntax": "DR COORDINATES(&L;&L;&L)"
+    },
+    {
+      "selector": 26,
+      "name": "DR DISPLAY OPTIONS",
+      "theme": "Area Options",
+      "legacySyntax": "DR DISPLAY OPTIONS (area; options; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "options",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "10",
+        "58"
+      ],
+      "contract": "options is a bit sum of 1-2048 or -1; option n of DR SET DISPLAY is bit 2^(n-1).",
+      "syntax": "DR DISPLAY OPTIONS(&L;&L;&L)"
+    },
+    {
+      "selector": 27,
+      "name": "DR Get display",
+      "theme": "Area Options",
+      "legacySyntax": "DR Get display (area; optionNum) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "optionNum",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "10"
+      ],
+      "contract": "optionNum 1-12. Returns 0/1.",
+      "syntax": "DR Get display(&L;&L):L"
+    },
+    {
+      "selector": 28,
+      "name": "DR GET DOCUMENT SIZE",
+      "theme": "Area Options",
+      "legacySyntax": "DR GET DOCUMENT SIZE (area; width; height)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "width",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "height",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "Base units.",
+      "syntax": "DR GET DOCUMENT SIZE(&L;&8;&8)"
+    },
+    {
+      "selector": 29,
+      "name": "DR Get draw mode",
+      "theme": "Area Options",
+      "legacySyntax": "DR Get draw mode (area) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "0 edge, 1 centre.",
+      "syntax": "DR Get draw mode(&L):L"
+    },
+    {
+      "selector": 30,
+      "name": "DR GET GLOBAL PREFERENCES",
+      "theme": "Area Options",
+      "legacySyntax": "DR GET GLOBAL PREFERENCES (write; read{; selection{; grid{; horLock{; vertLock}}}})",
+      "params": [
+        {
+          "name": "write",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "read",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "selection",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out",
+          "optional": true
+        },
+        {
+          "name": "grid",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out",
+          "optional": true
+        },
+        {
+          "name": "horLock",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "out",
+          "optional": true
+        },
+        {
+          "name": "vertLock",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "out",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [],
+      "contract": "Returns the session values, never the -1/0 'no change' codes.",
+      "syntax": "DR GET GLOBAL PREFERENCES(&L;&L;&L;&L;&T;&T)"
+    },
+    {
+      "selector": 31,
+      "name": "DR GET PREFERENCES",
+      "theme": "Area Options",
+      "legacySyntax": "DR GET PREFERENCES (area; order; pict; lockAlerts; autoScroll; variable; confirm; saveMethod)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "order",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "pict",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "lockAlerts",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "autoScroll",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "variable",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "confirm",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "saveMethod",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "The manual marks pict as input; it is an output. 1 pict default 0, others as documented.",
+      "syntax": "DR GET PREFERENCES(&L;&L;&L;&L;&L;&L;&L;&L)"
+    },
+    {
+      "selector": 32,
+      "name": "DR SET DISPLAY",
+      "theme": "Area Options",
+      "legacySyntax": "DR SET DISPLAY (area; optionNum; display)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "optionNum",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "display",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "10",
+        "58"
+      ],
+      "contract": "optionNum 1-12; display 0 hide, 1 show, 2 toggle.",
+      "syntax": "DR SET DISPLAY(&L;&L;&L)"
+    },
+    {
+      "selector": 33,
+      "name": "DR SET DOCUMENT SIZE",
+      "theme": "Area Options",
+      "legacySyntax": "DR SET DOCUMENT SIZE (area; width; Height)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "width",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "Height",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "63"
+      ],
+      "contract": "0 < size <= 7776 pt (108 in) each way. Objects outside keep their position.",
+      "syntax": "DR SET DOCUMENT SIZE(&L;&8;&8)"
+    },
+    {
+      "selector": 34,
+      "name": "DR SET DRAW MODE",
+      "theme": "Area Options",
+      "legacySyntax": "DR SET DRAW MODE (area; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "0 edge (default), 1 centre.",
+      "syntax": "DR SET DRAW MODE(&L;&L)"
+    },
+    {
+      "selector": 35,
+      "name": "DR SET GLOBAL PREFERENCES",
+      "theme": "Area Options",
+      "legacySyntax": "DR SET GLOBAL PREFERENCES (write; read{; selection{; grid{; horLock{; vertLock}}}})",
+      "params": [
+        {
+          "name": "write",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "read",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "selection",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        },
+        {
+          "name": "grid",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        },
+        {
+          "name": "horLock",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in",
+          "optional": true
+        },
+        {
+          "name": "vertLock",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "58"
+      ],
+      "contract": "write/read -1 no change; others 0 or \"\" no change. Lock keys: one character each.",
+      "syntax": "DR SET GLOBAL PREFERENCES(&L;&L;&L;&L;&T;&T)"
+    },
+    {
+      "selector": 36,
+      "name": "DR SET PREFERENCES",
+      "theme": "Area Options",
+      "legacySyntax": "DR SET PREFERENCES (area; order; picts; lockAlerts; autoScroll; variable; confirm{; saveMethod})",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "order",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "picts",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "lockAlerts",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "autoScroll",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "variable",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "confirm",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "saveMethod",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "Accepts -1 for order too (the manual's own example does). Omitted saveMethod = 0.",
+      "syntax": "DR SET PREFERENCES(&L;&L;&L;&L;&L;&L;&L;&L)"
+    },
+    {
+      "selector": 37,
+      "name": "DR AREA TO AREA",
+      "theme": "Areas",
+      "legacySyntax": "DR AREA TO AREA (source; destination; scope)",
+      "params": [
+        {
+          "name": "source",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "destination",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "32",
+        "36"
+      ],
+      "contract": "1 settings (replaced), 2 objects (appended with new IDs), 3 both.",
+      "syntax": "DR AREA TO AREA(&L;&L;&L)"
+    },
+    {
+      "selector": 38,
+      "name": "DR AREA TO FIELD",
+      "theme": "Areas",
+      "legacySyntax": "DR AREA TO FIELD (area; scope; table; field{; saveMethod})",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "table",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "field",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "saveMethod",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "2",
+        "24",
+        "31",
+        "37",
+        "40",
+        "57"
+      ],
+      "contract": "Assigns the field; the caller saves the record. Picture, BLOB, Text or Object field; see Persistence.",
+      "syntax": "DR AREA TO FIELD(&L;&L;&L;&L;&L)"
+    },
+    {
+      "selector": 39,
+      "name": "DR Area to picture",
+      "theme": "Areas",
+      "legacySyntax": "DR Area to picture (area; scope) → Picture",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Picture",
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "2",
+        "30",
+        "37",
+        "57"
+      ],
+      "contract": "PNG at 2x with the document embedded. -2 whole page with settings; other scopes crop to the objects' ink bounds.",
+      "syntax": "DR Area to picture(&L;&L):P"
+    },
+    {
+      "selector": 40,
+      "name": "DR DELETE OFFSCREEN AREA",
+      "theme": "Areas",
+      "legacySyntax": "DR DELETE OFFSCREEN AREA (area)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "Error 1 for an area shown on a form or window.",
+      "syntax": "DR DELETE OFFSCREEN AREA(&L)"
+    },
+    {
+      "selector": 41,
+      "name": "DR FIELD TO AREA",
+      "theme": "Areas",
+      "legacySyntax": "DR FIELD TO AREA (area; table; field)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "table",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "field",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "24",
+        "31",
+        "39",
+        "52",
+        "53",
+        "54"
+      ],
+      "contract": "Replaces the area. A picture without a document becomes one picture object at (0,0).",
+      "syntax": "DR FIELD TO AREA(&L;&L;&L)"
+    },
+    {
+      "selector": 42,
+      "name": "DR NEW DRAWING",
+      "theme": "Areas",
+      "legacySyntax": "DR NEW DRAWING (area)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "No confirmation. Resets objects, settings and undo history. The area ID is kept.",
+      "syntax": "DR NEW DRAWING(&L)"
+    },
+    {
+      "selector": 43,
+      "name": "DR New offscreen area",
+      "theme": "Areas",
+      "legacySyntax": "DR New offscreen area → Longint",
+      "params": [],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "8"
+      ],
+      "contract": "Starts from the default area (-1).",
+      "syntax": "DR New offscreen area:L"
+    },
+    {
+      "selector": 44,
+      "name": "DR OPEN DOCUMENT",
+      "theme": "Areas",
+      "legacySyntax": "DR OPEN DOCUMENT (area; document; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "document",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "69",
+        "<0"
+      ],
+      "contract": "Native .4dw (JSON), PNG or SVG. mode is honoured for every type. \"\" shows the open dialog.",
+      "syntax": "DR OPEN DOCUMENT(&L;&T;&L)"
+    },
+    {
+      "selector": 45,
+      "name": "DR PICTURE TO AREA",
+      "theme": "Areas",
+      "legacySyntax": "DR PICTURE TO AREA (area; picture)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "picture",
+          "legacyType": "Picture",
+          "token": "&P",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "39",
+        "52"
+      ],
+      "contract": "As DR FIELD TO AREA for a picture expression.",
+      "syntax": "DR PICTURE TO AREA(&L;&P)"
+    },
+    {
+      "selector": 46,
+      "name": "DR SAVE DOCUMENT",
+      "theme": "Areas",
+      "legacySyntax": "DR SAVE DOCUMENT (area; document; type; scope)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "document",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "type",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "37",
+        "52",
+        "55",
+        "69",
+        "<0"
+      ],
+      "contract": "Types: \"\"/4DW/4DRW native; PNG, SVG, PDF, JPEG. PCT/PICT/PNT/PNTG: error 52. scope is 0 all, 1 selected.",
+      "syntax": "DR SAVE DOCUMENT(&L;&T;&T;&L)"
+    },
+    {
+      "selector": 47,
+      "name": "DR ACTIVATE BIND",
+      "theme": "Binding",
+      "legacySyntax": "DR ACTIVATE BIND (area; bindID; direction)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "bindID",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "direction",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "exact",
+      "errors": [
+        "1",
+        "42",
+        "58"
+      ],
+      "contract": "direction applies once at activation; the bind then works both ways. A second bind on the area: error 43.",
+      "syntax": "DR ACTIVATE BIND(&L;&L;&L)"
+    },
+    {
+      "selector": 48,
+      "name": "DR ADD TO BIND",
+      "theme": "Binding",
+      "legacySyntax": "DR ADD TO BIND (bindID; attribute; table; field)",
+      "params": [
+        {
+          "name": "bindID",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "attribute",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "table",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "field",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "22",
+        "24",
+        "31",
+        "42",
+        "44"
+      ],
+      "contract": "One field per attribute and one attribute per field. An active bind changes only after reactivation.",
+      "syntax": "DR ADD TO BIND(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 49,
+      "name": "DR DEACTIVATE BIND",
+      "theme": "Binding",
+      "legacySyntax": "DR DEACTIVATE BIND (area)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "No-op when none is active.",
+      "syntax": "DR DEACTIVATE BIND(&L)"
+    },
+    {
+      "selector": 50,
+      "name": "DR DELETE BIND",
+      "theme": "Binding",
+      "legacySyntax": "DR DELETE BIND (bindID)",
+      "params": [
+        {
+          "name": "bindID",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "42",
+        "43"
+      ],
+      "contract": "Error 43 while the bind is active in any area.",
+      "syntax": "DR DELETE BIND(&L)"
+    },
+    {
+      "selector": 51,
+      "name": "DR New bind",
+      "theme": "Binding",
+      "legacySyntax": "DR New bind → Longint",
+      "params": [],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "8"
+      ],
+      "contract": "Bind IDs are per process and never reused.",
+      "syntax": "DR New bind:L"
+    },
+    {
+      "selector": 52,
+      "name": "DR REMOVE FROM BIND",
+      "theme": "Binding",
+      "legacySyntax": "DR REMOVE FROM BIND (bindID; attribute)",
+      "params": [
+        {
+          "name": "bindID",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "attribute",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "22",
+        "42"
+      ],
+      "contract": "Error 22 when the attribute is not in the bind.",
+      "syntax": "DR REMOVE FROM BIND(&L;&L)"
+    },
+    {
+      "selector": 53,
+      "name": "DR GET ARC SPECS",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET ARC SPECS (area; scope; start; length; radiusH; radiusV; centerH; centerV)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "start",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "length",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "radiusH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "radiusV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "centerH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "centerV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "47",
+        "57"
+      ],
+      "contract": "First arc for -1/0. -32000 in every output on error.",
+      "syntax": "DR GET ARC SPECS(&L;&L;&L;&L;&8;&8;&8;&8)"
+    },
+    {
+      "selector": 54,
+      "name": "DR Get attribute lock",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get attribute lock (area; scope; attributeNum) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "attributeNum",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "22",
+        "29",
+        "57"
+      ],
+      "contract": "attributeNum from the lock table; mixed: -32000, error 29.",
+      "syntax": "DR Get attribute lock(&L;&L;&L):L"
+    },
+    {
+      "selector": 55,
+      "name": "DR GET BOUNDARY",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET BOUNDARY (area; scope; left; top; right; bottom)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "left",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "top",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "right",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "bottom",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "46",
+        "57"
+      ],
+      "contract": "Union of geometric bounds (after rotation, without line width). -32000 on error.",
+      "syntax": "DR GET BOUNDARY(&L;&L;&8;&8;&8;&8)"
+    },
+    {
+      "selector": 56,
+      "name": "DR Get corner rounding",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get corner rounding (area; scope) → Number",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Number",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "28",
+        "29",
+        "57"
+      ],
+      "contract": "Base units. Mixed: -32000, error 29.",
+      "syntax": "DR Get corner rounding(&L;&L):8"
+    },
+    {
+      "selector": 57,
+      "name": "DR GET ENDMARKS",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET ENDMARKS (area; scope; type; point)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "type",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "point",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "28",
+        "29",
+        "57"
+      ],
+      "contract": "Lines in scope only. Each mixed output is -32000.",
+      "syntax": "DR GET ENDMARKS(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 58,
+      "name": "DR GET FILL ATTRIBUTES",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET FILL ATTRIBUTES (area; scope; pattern; color)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "pattern",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "color",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "28",
+        "29",
+        "57"
+      ],
+      "contract": "Each mixed output is -32000.",
+      "syntax": "DR GET FILL ATTRIBUTES(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 59,
+      "name": "DR Get handle state",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get handle state (area; scope) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "29",
+        "57"
+      ],
+      "contract": "0 hidden, 1 shown. Mixed: -32000.",
+      "syntax": "DR Get handle state(&L;&L):L"
+    },
+    {
+      "selector": 60,
+      "name": "DR GET HIGHLIGHT",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET HIGHLIGHT (area; first; last)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "first",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "last",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "56"
+      ],
+      "contract": "UTF-16 positions. -32000 when no text is being edited.",
+      "syntax": "DR GET HIGHLIGHT(&L;&L;&L)"
+    },
+    {
+      "selector": 61,
+      "name": "DR Get ID",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get ID (area; scope; index) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "index",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "5",
+        "57"
+      ],
+      "contract": "index is an input. 1 = farthest back. scope>0 must be a group.",
+      "syntax": "DR Get ID(&L;&L;&L):L"
+    },
+    {
+      "selector": 62,
+      "name": "DR GET LINE ATTRIBUTES",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET LINE ATTRIBUTES (area; scope; pattern; color; width)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "pattern",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "color",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "width",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "28",
+        "29",
+        "57"
+      ],
+      "contract": "width in points. Each mixed output is -32000.",
+      "syntax": "DR GET LINE ATTRIBUTES(&L;&L;&L;&L;&8)"
+    },
+    {
+      "selector": 63,
+      "name": "DR GET LINE SPECS",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET LINE SPECS (area; scope; startH; startV; endH; endV)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "startH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "startV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "endH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "endV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "47",
+        "57"
+      ],
+      "contract": "First line for -1/0.",
+      "syntax": "DR GET LINE SPECS(&L;&L;&8;&8;&8;&8)"
+    },
+    {
+      "selector": 64,
+      "name": "DR Get name",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get name (area; scope) → String",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "String",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "29",
+        "57"
+      ],
+      "contract": "Mixed: \"*****\", error 29. Missing ID: \"\".",
+      "syntax": "DR Get name(&L;&L):T"
+    },
+    {
+      "selector": 65,
+      "name": "DR Get object type",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get object type (area; scope) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "29",
+        "57"
+      ],
+      "contract": "Mixed: -32000.",
+      "syntax": "DR Get object type(&L;&L):L"
+    },
+    {
+      "selector": 66,
+      "name": "DR GET POLYGON VERTEX",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET POLYGON VERTEX (area; scope; number; vertexH; vertexV)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "number",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "vertexH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "vertexV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "47",
+        "49",
+        "57"
+      ],
+      "contract": "number starts at 1 and counts Bezier control points.",
+      "syntax": "DR GET POLYGON VERTEX(&L;&L;&L;&8;&8)"
+    },
+    {
+      "selector": 67,
+      "name": "DR Get refnum",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get refnum (area; scope) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "29",
+        "57"
+      ],
+      "contract": "Also accepts -2 (default).",
+      "syntax": "DR Get refnum(&L;&L):L"
+    },
+    {
+      "selector": 68,
+      "name": "DR Get rotation",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get rotation (area; scope) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "29",
+        "57"
+      ],
+      "contract": "0-359, counter-clockwise; stored fractions are rounded.",
+      "syntax": "DR Get rotation(&L;&L):L"
+    },
+    {
+      "selector": 69,
+      "name": "DR Get text",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get text (area; scope) → Text",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Text",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "47",
+        "56",
+        "57"
+      ],
+      "contract": "Text as displayed (values or <<references>>). Missing ID: \"*****\".",
+      "syntax": "DR Get text(&L;&L):T"
+    },
+    {
+      "selector": 70,
+      "name": "DR GET TEXT ATTRIBUTES",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR GET TEXT ATTRIBUTES (area; scope; font; size; style; justification; frame; expansion)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "font",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "size",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "style",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "justification",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "frame",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "expansion",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "28",
+        "29",
+        "56",
+        "57"
+      ],
+      "contract": "-3 at a caret: the character to its left. Mixed: -32000.",
+      "syntax": "DR GET TEXT ATTRIBUTES(&L;&L;&L;&L;&L;&L;&L;&L)"
+    },
+    {
+      "selector": 71,
+      "name": "DR Get text width",
+      "theme": "Get Attributes",
+      "legacySyntax": "DR Get text width (area; scope) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "28",
+        "56",
+        "57"
+      ],
+      "contract": "Widest laid-out line in scale units, rounded up.",
+      "syntax": "DR Get text width(&L;&L):L"
+    },
+    {
+      "selector": 72,
+      "name": "DR ARRAY TO ATTRIBUTE",
+      "theme": "Import and Export",
+      "legacySyntax": "DR ARRAY TO ATTRIBUTE (area; scope; attribute; array)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "attribute",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "array",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "16",
+        "17",
+        "18",
+        "22",
+        "28",
+        "38",
+        "57"
+      ],
+      "contract": "Element i goes to object i, back to front. Extra elements are ignored. One undo step.",
+      "syntax": "DR ARRAY TO ATTRIBUTE(&L;&L;&L;&Y)"
+    },
+    {
+      "selector": 73,
+      "name": "DR Array to polygon",
+      "theme": "Import and Export",
+      "legacySyntax": "DR Array to polygon (area; arrayH; arrayV) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "arrayH",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "in"
+        },
+        {
+          "name": "arrayV",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "17",
+        "18",
+        "50",
+        "62"
+      ],
+      "contract": "Uses the shorter length. Last = first closes it.",
+      "syntax": "DR Array to polygon(&L;&Y;&Y):L"
+    },
+    {
+      "selector": 74,
+      "name": "DR ATTRIBUTE TO ARRAY",
+      "theme": "Import and Export",
+      "legacySyntax": "DR ATTRIBUTE TO ARRAY (area; scope; attribute; array)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "attribute",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "array",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "17",
+        "22",
+        "57"
+      ],
+      "contract": "Resizes the array. Not applicable: -32000 or \"*****\" (the manual's '32000' is a misprint).",
+      "syntax": "DR ATTRIBUTE TO ARRAY(&L;&L;&L;&Y)"
+    },
+    {
+      "selector": 75,
+      "name": "DR POLYGON TO ARRAY",
+      "theme": "Import and Export",
+      "legacySyntax": "DR POLYGON TO ARRAY (area; scope; arrayH; arrayV{; bezier})",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "arrayH",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "out"
+        },
+        {
+          "name": "arrayV",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "out"
+        },
+        {
+          "name": "bezier",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "out",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "17",
+        "47",
+        "57"
+      ],
+      "contract": "Resizes to the vertex count. bezier: 1 control point, 0 vertex.",
+      "syntax": "DR POLYGON TO ARRAY(&L;&L;&Y;&Y;&Y)"
+    },
+    {
+      "selector": 76,
+      "name": "DR Draw arc",
+      "theme": "Object Creation",
+      "legacySyntax": "DR Draw arc (area; start; length; radiusH; radiusV; centerH; centerV) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "start",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "length",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "radiusH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "radiusV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "centerH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "centerV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "15",
+        "62",
+        "64"
+      ],
+      "contract": "Filled wedge. start 0-359, length 1-359, counter-clockwise.",
+      "syntax": "DR Draw arc(&L;&L;&L;&8;&8;&8;&8):L"
+    },
+    {
+      "selector": 77,
+      "name": "DR Draw line",
+      "theme": "Object Creation",
+      "legacySyntax": "DR Draw line (area; startH; startV; endH; endV; mode) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "startH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "startV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58",
+        "62"
+      ],
+      "contract": "Default line attributes and endmarks. Zero length is allowed.",
+      "syntax": "DR Draw line(&L;&8;&8;&8;&8;&L):L"
+    },
+    {
+      "selector": 78,
+      "name": "DR Draw oval",
+      "theme": "Object Creation",
+      "legacySyntax": "DR Draw oval (area; startH; startV; endH; endV; mode) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "startH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "startV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58",
+        "62",
+        "64"
+      ],
+      "contract": "Corners are normalised.",
+      "syntax": "DR Draw oval(&L;&8;&8;&8;&8;&L):L"
+    },
+    {
+      "selector": 79,
+      "name": "DR Draw rectangle",
+      "theme": "Object Creation",
+      "legacySyntax": "DR Draw rectangle (area; startH; startV; endH; endV; mode; round) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "startH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "startV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "round",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "21",
+        "58",
+        "62",
+        "64"
+      ],
+      "contract": "round is the corner radius in base units, clamped to half the short side when drawn.",
+      "syntax": "DR Draw rectangle(&L;&8;&8;&8;&8;&L;&8):L"
+    },
+    {
+      "selector": 80,
+      "name": "DR Draw text",
+      "theme": "Object Creation",
+      "legacySyntax": "DR Draw text (area; startH; startV; endH; endV; text{; frame{; expansion}}) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "startH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "startV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "text",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "frame",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        },
+        {
+          "name": "expansion",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "35",
+        "58",
+        "62"
+      ],
+      "contract": "Default text attributes. Variable frame: height follows the text.",
+      "syntax": "DR Draw text(&L;&8;&8;&8;&8;&T;&L;&L):L"
+    },
+    {
+      "selector": 81,
+      "name": "DR End polygon",
+      "theme": "Object Creation",
+      "legacySyntax": "DR End polygon (area) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "50",
+        "82"
+      ],
+      "contract": "82 without DR START POLYGON; 50 under 3 vertices, and the pending polygon is discarded.",
+      "syntax": "DR End polygon(&L):L"
+    },
+    {
+      "selector": 82,
+      "name": "DR Objects to bitmap",
+      "theme": "Object Creation",
+      "legacySyntax": "DR Objects to bitmap (area; scope; option) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "option",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "57",
+        "58",
+        "76"
+      ],
+      "contract": "Returns a picture object (type 3) at the area's bitmapDpi (default 300). 0 black and white, 1 transparent, 2 white.",
+      "syntax": "DR Objects to bitmap(&L;&L;&L):L"
+    },
+    {
+      "selector": 83,
+      "name": "DR PLACE PICTURE",
+      "theme": "Object Creation",
+      "legacySyntax": "DR PLACE PICTURE (area; picture; location)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "picture",
+          "legacyType": "Picture",
+          "token": "&P",
+          "dir": "in"
+        },
+        {
+          "name": "location",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "34",
+        "39",
+        "58"
+      ],
+      "contract": "0 last click (centre of view if none), 1 centre of view, 2 origin. The original bytes are kept.",
+      "syntax": "DR PLACE PICTURE(&L;&P;&L)"
+    },
+    {
+      "selector": 84,
+      "name": "DR POLYGON CURVE",
+      "theme": "Object Creation",
+      "legacySyntax": "DR POLYGON CURVE (area; x1; y1; x2; y2; targetX; targetY; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "x1",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "y1",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "x2",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "y2",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "targetX",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "targetY",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "58",
+        "62",
+        "82"
+      ],
+      "contract": "Appends a cubic Bezier: two control points and an end vertex. Relative mode: from the previous vertex.",
+      "syntax": "DR POLYGON CURVE(&L;&8;&8;&8;&8;&8;&8;&L)"
+    },
+    {
+      "selector": 85,
+      "name": "DR POLYGON LINE",
+      "theme": "Object Creation",
+      "legacySyntax": "DR POLYGON LINE (area; vertexH; vertexV; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "vertexH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "vertexV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58",
+        "62",
+        "82"
+      ],
+      "contract": "The first vertex is always absolute.",
+      "syntax": "DR POLYGON LINE(&L;&8;&8;&L)"
+    },
+    {
+      "selector": 86,
+      "name": "DR START POLYGON",
+      "theme": "Object Creation",
+      "legacySyntax": "DR START POLYGON (area)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "Restarts any pending polygon.",
+      "syntax": "DR START POLYGON(&L)"
+    },
+    {
+      "selector": 87,
+      "name": "DR ADD TO BITMAP",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR ADD TO BITMAP (area; scope; objectID)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "objectID",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "47",
+        "57",
+        "76"
+      ],
+      "contract": "Merges scope into picture object objectID, whose bounds grow to fit. The ID is kept.",
+      "syntax": "DR ADD TO BITMAP(&L;&L;&L)"
+    },
+    {
+      "selector": 88,
+      "name": "DR ALIGN",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR ALIGN (area; scope; horizontal; vertical)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "horizontal",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "vertical",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "9",
+        "37",
+        "57"
+      ],
+      "contract": "Reference is the extreme edge, or the centre of the union. -1 and 0 only.",
+      "syntax": "DR ALIGN(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 89,
+      "name": "DR Count",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR Count (area; scope) → Integer",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "57"
+      ],
+      "contract": "Top-level objects; a group counts as one.",
+      "syntax": "DR Count(&L;&L):L"
+    },
+    {
+      "selector": 90,
+      "name": "DR DELETE",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR DELETE (area; scope)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "38",
+        "57"
+      ],
+      "contract": "Deletion-locked objects are skipped; 38 when all are.",
+      "syntax": "DR DELETE(&L;&L)"
+    },
+    {
+      "selector": 91,
+      "name": "DR GROUP",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR GROUP (area; scope)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "38",
+        "57",
+        "59"
+      ],
+      "contract": "-1 and 0 only. Selects the new group. Under 2 objects: nothing changes, error 59.",
+      "syntax": "DR GROUP(&L;&L)"
+    },
+    {
+      "selector": 92,
+      "name": "DR HIDE",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR HIDE (area; scope; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "57",
+        "58",
+        "77",
+        "78"
+      ],
+      "contract": "1 hides, 0 shows. Hidden objects stay selected, as documented.",
+      "syntax": "DR HIDE(&L;&L;&L)"
+    },
+    {
+      "selector": 93,
+      "name": "DR LOCK",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR LOCK (area; scope; code; action)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "code",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "action",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "22",
+        "37",
+        "57",
+        "58"
+      ],
+      "contract": "code is a sum of 2^attributeNum, or -1. action 0 unlock, 1 lock, 2 toggle.",
+      "syntax": "DR LOCK(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 94,
+      "name": "DR MOVE",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR MOVE (area; scope; moveH; moveV; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "moveH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "moveV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "38",
+        "57",
+        "58",
+        "68"
+      ],
+      "contract": "mode 0 moves the top left of the scope's union bounds to the point; mode 1 offsets.",
+      "syntax": "DR MOVE(&L;&L;&8;&8;&L)"
+    },
+    {
+      "selector": 95,
+      "name": "DR ROTATE",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR ROTATE (area; scope; amount; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "amount",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "15",
+        "37",
+        "38",
+        "57",
+        "58"
+      ],
+      "contract": "Each object about its own centre. amount -359 to 359. Counter-clockwise.",
+      "syntax": "DR ROTATE(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 96,
+      "name": "DR SCALE",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR SCALE (area; scope; anchorH; anchorV; amountH; amountV)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "anchorH",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "anchorV",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "amountH",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "amountV",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "9",
+        "37",
+        "38",
+        "57",
+        "70"
+      ],
+      "contract": "Per object. anchor 0 leaves that dimension alone. Multipliers > 0, up to 8 per call.",
+      "syntax": "DR SCALE(&L;&L;&L;&L;&8;&8)"
+    },
+    {
+      "selector": 97,
+      "name": "DR SIZE",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR SIZE (area; scope; anchorH; anchorV; width; height; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "anchorH",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "anchorV",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "width",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "height",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "9",
+        "37",
+        "38",
+        "57",
+        "58",
+        "64"
+      ],
+      "contract": "Per object. mode is an integer code. Result must stay > 0.",
+      "syntax": "DR SIZE(&L;&L;&L;&L;&8;&8;&8)"
+    },
+    {
+      "selector": 98,
+      "name": "DR UNGROUP",
+      "theme": "Object Manipulation",
+      "legacySyntax": "DR UNGROUP (area; scope; level)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "level",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "11",
+        "37",
+        "57",
+        "73"
+      ],
+      "contract": "level 1, 2... or -1. Ungrouped children are selected.",
+      "syntax": "DR UNGROUP(&L;&L;&L)"
+    },
+    {
+      "selector": 99,
+      "name": "DR SELECT",
+      "theme": "Object Selection",
+      "legacySyntax": "DR SELECT (area; scope; action)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "action",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "4",
+        "37",
+        "57"
+      ],
+      "contract": "action 1 selects (the manual's prose says 'deselects', a misprint).",
+      "syntax": "DR SELECT(&L;&L;&L)"
+    },
+    {
+      "selector": 100,
+      "name": "DR SELECT BY ATTRIBUTE",
+      "theme": "Object Selection",
+      "legacySyntax": "DR SELECT BY ATTRIBUTE (area; conjunction; code; value)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "conjunction",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "code",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "value",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "7",
+        "22",
+        "58"
+      ],
+      "contract": "Numbers use '.' and match within 1e-6. Names match exactly, case-insensitive.",
+      "syntax": "DR SELECT BY ATTRIBUTE(&L;&L;&L;&T)"
+    },
+    {
+      "selector": 101,
+      "name": "DR SELECT BY REGION",
+      "theme": "Object Selection",
+      "legacySyntax": "DR SELECT BY REGION (area; method; action; left; top; right; bottom)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "method",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "action",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "left",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "top",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "right",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "bottom",
+          "legacyType": "Number",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "4",
+        "58",
+        "62"
+      ],
+      "contract": "0 enclosed, 1 intersected. Visible foreground objects only.",
+      "syntax": "DR SELECT BY REGION(&L;&L;&L;&8;&8;&8;&8)"
+    },
+    {
+      "selector": 102,
+      "name": "DR PRINT",
+      "theme": "Printing",
+      "legacySyntax": "DR PRINT (area; message{; printDialog})",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "message",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "printDialog",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "46",
+        "55"
+      ],
+      "contract": "message 1 makes the job cancellable (55). Uses 4D's current printer and destination.",
+      "syntax": "DR PRINT(&L;&L;&L)"
+    },
+    {
+      "selector": 103,
+      "name": "DR PRINT BACKGROUND",
+      "theme": "Printing",
+      "legacySyntax": "DR PRINT BACKGROUND (area; message; printDialog)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "message",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "printDialog",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "55",
+        "75"
+      ],
+      "contract": "Background objects only.",
+      "syntax": "DR PRINT BACKGROUND(&L;&L;&L)"
+    },
+    {
+      "selector": 104,
+      "name": "DR PRINT FOREGROUND",
+      "theme": "Printing",
+      "legacySyntax": "DR PRINT FOREGROUND (area; message; printDialog)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "message",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "printDialog",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "55",
+        "74"
+      ],
+      "contract": "Foreground objects only.",
+      "syntax": "DR PRINT FOREGROUND(&L;&L;&L)"
+    },
+    {
+      "selector": 105,
+      "name": "DR PRINT MERGE",
+      "theme": "Printing",
+      "legacySyntax": "DR PRINT MERGE (area; tableNum; message; printDialog)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "tableNum",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "message",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "printDialog",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "24",
+        "55",
+        "79"
+      ],
+      "contract": "One document copy per record of the current selection. Table 0 opens the panel. The current record is restored.",
+      "syntax": "DR PRINT MERGE(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 106,
+      "name": "DR INSERT EXPRESSION",
+      "theme": "References",
+      "legacySyntax": "DR INSERT EXPRESSION (area; scope; first; last; expression{; format})",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "first",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "last",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "expression",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "format",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "2",
+        "47",
+        "57",
+        "60",
+        "71"
+      ],
+      "contract": "UTF-16 positions. Evaluated only under the expression policy.",
+      "syntax": "DR INSERT EXPRESSION(&L;&L;&L;&L;&T;&T)"
+    },
+    {
+      "selector": 107,
+      "name": "DR INSERT FIELD",
+      "theme": "References",
+      "legacySyntax": "DR INSERT FIELD (area; scope; first; last; table; field{; format})",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "first",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "last",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "table",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "field",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "format",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "24",
+        "31",
+        "47",
+        "57",
+        "60",
+        "71"
+      ],
+      "contract": "UTF-16 positions. Picture and BLOB fields: error 31.",
+      "syntax": "DR INSERT FIELD(&L;&L;&L;&L;&L;&L;&T)"
+    },
+    {
+      "selector": 108,
+      "name": "DR Place field",
+      "theme": "References",
+      "legacySyntax": "DR Place field (area; tableNum; fieldNum; format; location) → Longint",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "tableNum",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "fieldNum",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "format",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "location",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": false,
+      "status": "exact",
+      "errors": [
+        "1",
+        "24",
+        "31",
+        "34",
+        "58"
+      ],
+      "contract": "Picture field: picture object with a live reference; any other: text object.",
+      "syntax": "DR Place field(&L;&L;&L;&T;&L):L"
+    },
+    {
+      "selector": 109,
+      "name": "DR SET FORMAT",
+      "theme": "References",
+      "legacySyntax": "DR SET FORMAT (area; scope; format)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "format",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "56",
+        "57"
+      ],
+      "contract": "Name, number or custom numeric format. No reference in scope: no-op.",
+      "syntax": "DR SET FORMAT(&L;&L;&T)"
+    },
+    {
+      "selector": 110,
+      "name": "DR ARRAY BASE TO SCALE",
+      "theme": "Rulers",
+      "legacySyntax": "DR ARRAY BASE TO SCALE (area; baseArray; scaleArray)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "baseArray",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "in"
+        },
+        {
+          "name": "scaleArray",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "17"
+      ],
+      "contract": "In-place use (same array twice) is supported.",
+      "syntax": "DR ARRAY BASE TO SCALE(&L;&Y;&Y)"
+    },
+    {
+      "selector": 111,
+      "name": "DR ARRAY SCALE TO BASE",
+      "theme": "Rulers",
+      "legacySyntax": "DR ARRAY SCALE TO BASE (area; scaleArray; baseArray)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scaleArray",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "in"
+        },
+        {
+          "name": "baseArray",
+          "legacyType": "Array",
+          "token": "&Y",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "17"
+      ],
+      "contract": "In-place use is supported.",
+      "syntax": "DR ARRAY SCALE TO BASE(&L;&Y;&Y)"
+    },
+    {
+      "selector": 112,
+      "name": "DR Base to scale",
+      "theme": "Rulers",
+      "legacySyntax": "DR Base to scale (area; value) → Real",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "value",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": "Real",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "value x scaleV / baseV.",
+      "syntax": "DR Base to scale(&L;&8):8"
+    },
+    {
+      "selector": 113,
+      "name": "DR GET ORIGIN",
+      "theme": "Rulers",
+      "legacySyntax": "DR GET ORIGIN (area; horizontal; vertical)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "horizontal",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "vertical",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "From the top left of the printable surface.",
+      "syntax": "DR GET ORIGIN(&L;&8;&8)"
+    },
+    {
+      "selector": 114,
+      "name": "DR GET RULER",
+      "theme": "Rulers",
+      "legacySyntax": "DR GET RULER (area; baseU; scaleU; baseV; scaleV; divisions)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "baseU",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "scaleU",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "baseV",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "scaleV",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "out"
+        },
+        {
+          "name": "divisions",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "baseU is always 1, 6 or 11.",
+      "syntax": "DR GET RULER(&L;&L;&L;&8;&8;&L)"
+    },
+    {
+      "selector": 115,
+      "name": "DR GET RULER OPTIONS",
+      "theme": "Rulers",
+      "legacySyntax": "DR GET RULER OPTIONS (area; rulerLines; notation; grid)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "rulerLines",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "notation",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "grid",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "grid in scale units.",
+      "syntax": "DR GET RULER OPTIONS(&L;&L;&L;&8)"
+    },
+    {
+      "selector": 116,
+      "name": "DR Scale to base",
+      "theme": "Rulers",
+      "legacySyntax": "DR Scale to base (area; value) → Real",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "value",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": "Real",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1"
+      ],
+      "contract": "value x baseV / scaleV.",
+      "syntax": "DR Scale to base(&L;&8):8"
+    },
+    {
+      "selector": 117,
+      "name": "DR SET ORIGIN",
+      "theme": "Rulers",
+      "legacySyntax": "DR SET ORIGIN (area; horizontal; vertical; mode)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "horizontal",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "vertical",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58",
+        "62"
+      ],
+      "contract": "Origin changes no stored coordinate.",
+      "syntax": "DR SET ORIGIN(&L;&8;&8;&L)"
+    },
+    {
+      "selector": 118,
+      "name": "DR SET RULER",
+      "theme": "Rulers",
+      "legacySyntax": "DR SET RULER (area; baseU; scaleU; baseV; scaleV; divisions)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "baseU",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scaleU",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "baseV",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "scaleV",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "divisions",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "baseU 1, 6 or 11; scaleU 1-11; baseV, scaleV > 0; divisions 1-64.",
+      "syntax": "DR SET RULER(&L;&L;&L;&8;&8;&L)"
+    },
+    {
+      "selector": 119,
+      "name": "DR SET RULER OPTIONS",
+      "theme": "Rulers",
+      "legacySyntax": "DR SET RULER OPTIONS (area; rulerLines; notation; grid)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "rulerLines",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "notation",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "grid",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "-1 leaves a value alone; grid otherwise > 0.",
+      "syntax": "DR SET RULER OPTIONS(&L;&L;&L;&8)"
+    },
+    {
+      "selector": 120,
+      "name": "DR SET ARC SPECS",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET ARC SPECS (area; scope; start; lenght)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "start",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "lenght",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "15",
+        "38",
+        "47",
+        "57"
+      ],
+      "contract": "First arc for -1/0.",
+      "syntax": "DR SET ARC SPECS(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 121,
+      "name": "DR SET ATTRIBUTE LOCK",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET ATTRIBUTE LOCK (area; scope; attributeNum; lockState)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "attributeNum",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "lockState",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "22",
+        "37",
+        "57",
+        "58"
+      ],
+      "contract": "Single-attribute form of DR LOCK.",
+      "syntax": "DR SET ATTRIBUTE LOCK(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 122,
+      "name": "DR SET CORNER ROUNDING",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET CORNER ROUNDING (area; scope; amount)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "amount",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "21",
+        "28",
+        "37",
+        "38",
+        "57"
+      ],
+      "contract": "Rectangles in scope; error 28 when there are none.",
+      "syntax": "DR SET CORNER ROUNDING(&L;&L;&8)"
+    },
+    {
+      "selector": 123,
+      "name": "DR SET ENDMARKS",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET ENDMARKS (area; scope; type; point)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "type",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "point",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "25",
+        "26",
+        "28",
+        "37",
+        "38",
+        "57"
+      ],
+      "contract": "Lines in scope.",
+      "syntax": "DR SET ENDMARKS(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 124,
+      "name": "DR SET FILL ATTRIBUTES",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET FILL ATTRIBUTES (area; scope; pattern; color)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "pattern",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "color",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "19",
+        "28",
+        "37",
+        "38",
+        "57",
+        "67"
+      ],
+      "contract": "-1 leaves a value alone. On text, color is the text colour.",
+      "syntax": "DR SET FILL ATTRIBUTES(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 125,
+      "name": "DR SET HANDLE STATE",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET HANDLE STATE (area; scope; action)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "action",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "57",
+        "58"
+      ],
+      "contract": "Saved with the document.",
+      "syntax": "DR SET HANDLE STATE(&L;&L;&L)"
+    },
+    {
+      "selector": 126,
+      "name": "DR SET HIGHLIGHT",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET HIGHLIGHT (area; scope; first; last)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "first",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "last",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "2",
+        "47",
+        "57",
+        "60",
+        "61"
+      ],
+      "contract": "UTF-16 positions, widened to whole clusters and references. Works at any zoom; 48 is never raised.",
+      "syntax": "DR SET HIGHLIGHT(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 127,
+      "name": "DR SET LINE ATTRIBUTES",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET LINE ATTRIBUTES (area{; area2; ...; areaN}; scope; pattern; color; width)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "pattern",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "color",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "width",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "19",
+        "20",
+        "28",
+        "37",
+        "38",
+        "57",
+        "67"
+      ],
+      "contract": "Single area. The manual's {; area2; ...} form contradicts its own table and is not offered.",
+      "syntax": "DR SET LINE ATTRIBUTES(&L;&L;&L;&L;&8)"
+    },
+    {
+      "selector": 128,
+      "name": "DR SET LINE SPECS",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET LINE SPECS (area; scope; startH; startV; endH; endV)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "startH",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "startV",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endH",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "endV",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "38",
+        "47",
+        "57",
+        "62"
+      ],
+      "contract": "First line for -1/0.",
+      "syntax": "DR SET LINE SPECS(&L;&L;&8;&8;&8;&8)"
+    },
+    {
+      "selector": 129,
+      "name": "DR SET NAME",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET NAME (area; scope; name)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "name",
+          "legacyType": "String",
+          "token": "&T",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "38",
+        "57"
+      ],
+      "contract": "Up to 255 UTF-16 units (31 before).",
+      "syntax": "DR SET NAME(&L;&L;&T)"
+    },
+    {
+      "selector": 130,
+      "name": "DR SET POLYGON VERTEX",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET POLYGON VERTEX (area; scope; number; vertexH; vertexV)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "number",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "vertexH",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        },
+        {
+          "name": "vertexV",
+          "legacyType": "Real",
+          "token": "&8",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "38",
+        "47",
+        "49",
+        "57",
+        "62"
+      ],
+      "contract": "Moves one vertex; the frame is recomputed.",
+      "syntax": "DR SET POLYGON VERTEX(&L;&L;&L;&8;&8)"
+    },
+    {
+      "selector": 131,
+      "name": "DR SET REFNUM",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET REFNUM (area; scope; refNum)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "refNum",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "57"
+      ],
+      "contract": "Default 0.",
+      "syntax": "DR SET REFNUM(&L;&L;&L)"
+    },
+    {
+      "selector": 132,
+      "name": "DR SET TEXT",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET TEXT (area; scope; characters)",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "characters",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "38",
+        "47",
+        "56",
+        "57",
+        "71"
+      ],
+      "contract": "First text object for -1/0. Removes references it overwrites.",
+      "syntax": "DR SET TEXT(&L;&L;&T)"
+    },
+    {
+      "selector": 133,
+      "name": "DR SET TEXT ATTRIBUTES",
+      "theme": "Set Attributes",
+      "legacySyntax": "DR SET TEXT ATTRIBUTES (area; scope; font; size; style; just{; frame{; expansion}})",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "font",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "size",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "style",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "just",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "frame",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        },
+        {
+          "name": "expansion",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in",
+          "optional": true
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "3",
+        "16",
+        "27",
+        "28",
+        "37",
+        "38",
+        "56",
+        "57"
+      ],
+      "contract": "-1 leaves a value alone. Omitted frame/expansion = 0, as documented. -3 cannot set justification, frame or expansion.",
+      "syntax": "DR SET TEXT ATTRIBUTES(&L;&L;&L;&L;&L;&L;&L;&L)"
+    },
+    {
+      "selector": 134,
+      "name": "DR Calculate area",
+      "theme": "Utilities",
+      "legacySyntax": "DR Calculate area (area; scope) → Real",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Real",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "57"
+      ],
+      "contract": "Sum per object, square base units. Missing ID returns -3, as documented.",
+      "syntax": "DR Calculate area(&L;&L):8"
+    },
+    {
+      "selector": 135,
+      "name": "DR Calculate perimeter",
+      "theme": "Utilities",
+      "legacySyntax": "DR Calculate perimeter (area; scope) → Real",
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Real",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "57"
+      ],
+      "contract": "Sum per object, base units. Missing ID returns -32000.",
+      "syntax": "DR Calculate perimeter(&L;&L):8"
+    },
+    {
+      "selector": 136,
+      "name": "DR Clipboard to picture",
+      "theme": "Utilities",
+      "legacySyntax": "DR Clipboard to picture → Picture",
+      "params": [],
+      "returns": "Picture",
+      "threadSafe": false,
+      "status": "adapted",
+      "errors": [
+        "14"
+      ],
+      "contract": "PNG, TIFF, PDF (macOS) or DIB from the clipboard, returned as PNG or SVG.",
+      "syntax": "DR Clipboard to picture:P"
+    },
+    {
+      "selector": 137,
+      "name": "DR Color to index",
+      "theme": "Utilities",
+      "legacySyntax": "DR Color to index (color) → Integer",
+      "params": [
+        {
+          "name": "color",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "exact",
+      "errors": [
+        "67"
+      ],
+      "contract": "Nearest palette entry; ties take the lowest index.",
+      "syntax": "DR Color to index(&L):L"
+    },
+    {
+      "selector": 138,
+      "name": "DR COLOR TO RGB",
+      "theme": "Utilities",
+      "legacySyntax": "DR COLOR TO RGB (color; red; green; blue)",
+      "params": [
+        {
+          "name": "color",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "red",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "green",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "out"
+        },
+        {
+          "name": "blue",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "out"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "67"
+      ],
+      "contract": "Each 8-bit component x 257 on both platforms.",
+      "syntax": "DR COLOR TO RGB(&L;&L;&L;&L)"
+    },
+    {
+      "selector": 139,
+      "name": "DR Font name",
+      "theme": "Utilities",
+      "legacySyntax": "DR Font name (fontNumber) → String",
+      "params": [
+        {
+          "name": "fontNumber",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "String",
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [],
+      "contract": "\"\" for an unknown number. 1 is the application font.",
+      "syntax": "DR Font name(&L):T"
+    },
+    {
+      "selector": 140,
+      "name": "DR Font number",
+      "theme": "Utilities",
+      "legacySyntax": "DR Font number (fontName) → Integer",
+      "params": [
+        {
+          "name": "fontName",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        }
+      ],
+      "returns": "Integer",
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [],
+      "contract": "Per-session number for any installed family; -1 and error 3 when it is not installed.",
+      "syntax": "DR Font number(&T):L"
+    },
+    {
+      "selector": 141,
+      "name": "DR Index to color",
+      "theme": "Utilities",
+      "legacySyntax": "DR Index to color (index) → Longint",
+      "params": [
+        {
+          "name": "index",
+          "legacyType": "Integer",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "12"
+      ],
+      "contract": "1-256, 4D palette order: 1 white, 8 light blue, 16 black.",
+      "syntax": "DR Index to color(&L):L"
+    },
+    {
+      "selector": 142,
+      "name": "DR PICTURE TO CLIPBOARD",
+      "theme": "Utilities",
+      "legacySyntax": "DR PICTURE TO CLIPBOARD (picture)",
+      "params": [
+        {
+          "name": "picture",
+          "legacyType": "Picture",
+          "token": "&P",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": false,
+      "status": "adapted",
+      "errors": [
+        "39"
+      ],
+      "contract": "Writes PNG, and SVG when the source has it.",
+      "syntax": "DR PICTURE TO CLIPBOARD(&P)"
+    },
+    {
+      "selector": 143,
+      "name": "DR RGB to color",
+      "theme": "Utilities",
+      "legacySyntax": "DR RGB to color (red; green; blue) → Longint",
+      "params": [
+        {
+          "name": "red",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "green",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "blue",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Longint",
+      "threadSafe": true,
+      "status": "adapted",
+      "errors": [
+        "13"
+      ],
+      "contract": "Components 0-65535; the high byte is used.",
+      "syntax": "DR RGB to color(&L;&L;&L):L"
+    },
+    {
+      "selector": 144,
+      "name": "DR SET AREA OPTIONS",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "options",
+          "legacyType": "Object",
+          "token": "&J",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "1",
+        "58"
+      ],
+      "contract": "Merges documented keys into the area options. Unknown key: 58, nothing changed.",
+      "syntax": "DR SET AREA OPTIONS(&L;&J)"
+    },
+    {
+      "selector": 145,
+      "name": "DR Get area options",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Object",
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "1"
+      ],
+      "contract": "All option keys with current values.",
+      "syntax": "DR Get area options(&L):J"
+    },
+    {
+      "selector": 146,
+      "name": "DR Export to blob",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "format",
+          "legacyType": "Text",
+          "token": "&T",
+          "dir": "in"
+        },
+        {
+          "name": "options",
+          "legacyType": "Object",
+          "token": "&J",
+          "dir": "in"
+        }
+      ],
+      "returns": "BLOB",
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "46",
+        "52",
+        "57",
+        "58"
+      ],
+      "contract": "format png, svg, pdf, jpeg or 4dw. Options: see Rendering and export.",
+      "syntax": "DR Export to blob(&L;&L;&T;&J):O"
+    },
+    {
+      "selector": 147,
+      "name": "DR Get document",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Object",
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "1"
+      ],
+      "contract": "The native document as an object (schema: document).",
+      "syntax": "DR Get document(&L):J"
+    },
+    {
+      "selector": 148,
+      "name": "DR SET DOCUMENT",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "document",
+          "legacyType": "Object",
+          "token": "&J",
+          "dir": "in"
+        },
+        {
+          "name": "mode",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "1",
+        "52",
+        "54",
+        "58"
+      ],
+      "contract": "mode 0 replaces, 1 appends objects with new IDs. Invalid document: 52, area unchanged.",
+      "syntax": "DR SET DOCUMENT(&L;&J;&L)"
+    },
+    {
+      "selector": 149,
+      "name": "DR Get object",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        }
+      ],
+      "returns": "Object",
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "1",
+        "2",
+        "37",
+        "57"
+      ],
+      "contract": "One object as in the document schema.",
+      "syntax": "DR Get object(&L;&L):J"
+    }
+  ]
+}

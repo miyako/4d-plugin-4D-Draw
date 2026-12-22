@@ -1,0 +1,50 @@
+---
+title: Drawing by code
+description: "DrawKit classes with chained calls, or the DR commands of 4D Draw 2004. In forms, on the server, in preemptive processes."
+---
+
+import Figure from '../../../components/Figure.astro';
+
+DrawKit is a component that comes with the plug-in. Its classes are in `cs.Draw`.
+
+```4d
+var $area : cs.Draw.Area
+$area:=cs.Draw.Area.new()
+$area.rectangle(0.5; 0.5; 3; 2).fill("#DCEBFA").stroke("#1F6FB4"; 2).name("Box")
+$area.oval(4; 0.5; 3; 2).fill("#FDE8D4").stroke("#C9621A"; 2)
+$area.text("Hello, 4D Draw"; 0.5; 5.4; 6.5).font("Helvetica"; 28; "bold").justify("center")
+$area.save(File("/DATA/hello.svg"))
+$area.close()
+```
+
+<Figure name="lesson1_shapes" />
+
+## Change many objects at once
+
+```4d
+$area.named("Step").stroke("#7B3FA0"; 3)
+$area.all().where("type"; "text").font("Helvetica"; 12)
+$area.all().align("left"; "")
+```
+
+<Figure name="lesson5_named" />
+
+## Errors that wait
+
+A mistake does not stop your code. DrawKit collects errors, and you look once at the end.
+
+```4d
+If (Not($area.ok))
+	ALERT($area.errors[0].message)
+End if 
+```
+
+## Without a form
+
+Offscreen areas need no window. They work in preemptive processes, so a server can make many drawings at once.
+
+## The commands of 2004
+
+All 142 are here, with the same names and codes. Commands and classes work on the same area.
+
+[The classes in the manual](../../docs/manual/06-drawkit/) · [All commands](../../docs/manual/reference/)

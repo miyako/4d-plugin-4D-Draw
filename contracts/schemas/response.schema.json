@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/4d-draw/response-1.json",
+  "title": "drawctl exec response (one line)",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ok",
+        "error"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": [
+                "null",
+                "number",
+                "string"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              }
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "out": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": [
+                  "null",
+                  "number",
+                  "string"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                }
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "us": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ok",
+        "fault"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "ok": {
+          "const": false
+        },
+        "fault": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message",
+            "line"
+          ],
+          "properties": {
+            "code": {
+              "enum": [
+                "parse",
+                "schema",
+                "unknown_command",
+                "argument_count",
+                "argument_type",
+                "blob_missing",
+                "internal"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

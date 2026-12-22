@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "commands": [
+    {
+      "menu": "File",
+      "name": "New...",
+      "code": 1001
+    },
+    {
+      "menu": "File",
+      "name": "Open...",
+      "code": 1002
+    },
+    {
+      "menu": "File",
+      "name": "Save",
+      "code": 1003
+    },
+    {
+      "menu": "File",
+      "name": "Save as...",
+      "code": 1004
+    },
+    {
+      "menu": "File",
+      "name": "Save as Template",
+      "code": 1006
+    },
+    {
+      "menu": "File",
+      "name": "Page Setup",
+      "code": 1008
+    },
+    {
+      "menu": "File",
+      "name": "Print",
+      "code": 1009
+    },
+    {
+      "menu": "File",
+      "name": "Go to Full Page",
+      "code": 1011
+    },
+    {
+      "menu": "File",
+      "name": "Print Merge",
+      "code": 1012
+    },
+    {
+      "menu": "File",
+      "name": "Import...",
+      "code": 1013
+    },
+    {
+      "menu": "File",
+      "name": "Export Selection as...",
+      "code": 1014
+    },
+    {
+      "menu": "Edit",
+      "name": "Undo",
+      "code": 2001
+    },
+    {
+      "menu": "Edit",
+      "name": "Cut",
+      "code": 2003
+    },
+    {
+      "menu": "Edit",
+      "name": "Copy",
+      "code": 2004
+    },
+    {
+      "menu": "Edit",
+      "name": "Paste",
+      "code": 2005
+    },
+    {
+      "menu": "Edit",
+      "name": "Clear",
+      "code": 2006
+    },
+    {
+      "menu": "Edit",
+      "name": "Duplicate",
+      "code": 2007
+    },
+    {
+      "menu": "Edit",
+      "name": "Select All",
+      "code": 2009
+    },
+    {
+      "menu": "Text",
+      "name": "Font menu",
+      "code": 3001
+    },
+    {
+      "menu": "Text",
+      "name": "Individual font names",
+      "code": 8001,
+      "last": 8999
+    },
+    {
+      "menu": "Text",
+      "name": "Size menu",
+      "code": 3002
+    },
+    {
+      "menu": "Text",
+      "name": "Individual font sizes",
+      "code": 9001,
+      "last": 9999
+    },
+    {
+      "menu": "Text",
+      "name": "Style menu",
+      "code": 3003
+    },
+    {
+      "menu": "Text",
+      "name": "Plain",
+      "code": 10001
+    },
+    {
+      "menu": "Text",
+      "name": "Bold",
+      "code": 10002
+    },
+    {
+      "menu": "Text",
+      "name": "Italic",
+      "code": 10003
+    },
+    {
+      "menu": "Text",
+      "name": "Underline",
+      "code": 10004
+    },
+    {
+      "menu": "Text",
+      "name": "Outline",
+      "code": 10005
+    },
+    {
+      "menu": "Text",
+      "name": "Shadow",
+      "code": 10006
+    },
+    {
+      "menu": "Text",
+      "name": "Justification menu",
+      "code": 3004
+    },
+    {
+      "menu": "Text",
+      "name": "Left",
+      "code": 11001
+    },
+    {
+      "menu": "Text",
+      "name": "Center",
+      "code": 11002
+    },
+    {
+      "menu": "Text",
+      "name": "Right",
+      "code": 11003
+    },
+    {
+      "menu": "Text",
+      "name": "Specifications...",
+      "code": 3005
+    },
+    {
+      "menu": "Object",
+      "name": "Fill Pattern menu",
+      "code": 4001
+    },
+    {
+      "menu": "Object",
+      "name": "Individual fill patterns",
+      "code": 12001,
+      "last": 12036
+    },
+    {
+      "menu": "Object",
+      "name": "Fill Color menu",
+      "code": 4002
+    },
+    {
+      "menu": "Object",
+      "name": "Individual fill colors",
+      "code": 13001,
+      "last": 13256
+    },
+    {
+      "menu": "Object",
+      "name": "Line Pattern menu",
+      "code": 4004
+    },
+    {
+      "menu": "Object",
+      "name": "Individual line patterns",
+      "code": 14001,
+      "last": 14036
+    },
+    {
+      "menu": "Object",
+      "name": "Line Color menu",
+      "code": 4005
+    },
+    {
+      "menu": "Object",
+      "name": "Individual line colors",
+      "code": 15001,
+      "last": 15256
+    },
+    {
+      "menu": "Object",
+      "name": "Line Width menu",
+      "code": 4007
+    },
+    {
+      "menu": "Object",
+      "name": "Hairline",
+      "code": 16001
+    },
+    {
+      "menu": "Object",
+      "name": "1 pt.",
+      "code": 16002
+    },
+    {
+      "menu": "Object",
+      "name": "2 pts.",
+      "code": 16003
+    },
+    {
+      "menu": "Object",
+      "name": "4 pts.",
+      "code": 16004
+    },
+    {
+      "menu": "Object",
+      "name": "6 pts.",
+      "code": 16005
+    },
+    {
+      "menu": "Object",
+      "name": "Other",
+      "code": 16006
+    },
+    {
+      "menu": "Object",
+      "name": "Endmarks menu",
+      "code": 4008
+    },
+    {
+      "menu": "Object",
+      "name": "No Endmarks",
+      "code": 17001
+    },
+    {
+      "menu": "Object",
+      "name": "Start",
+      "code": 17002
+    },
+    {
+      "menu": "Object",
+      "name": "End",
+      "code": 17003
+    },
+    {
+      "menu": "Object",
+      "name": "Both Ends",
+      "code": 17004
+    },
+    {
+      "menu": "Object",
+      "name": "Arrow endmark",
+      "code": 17006
+    },
+    {
+      "menu": "Object",
+      "name": "Bar endmark",
+      "code": 17007
+    },
+    {
+      "menu": "Object",
+      "name": "Smooth",
+      "code": 4010
+    },
+    {
+      "menu": "Object",
+      "name": "Unsmooth",
+      "code": 4011
+    },
+    {
+      "menu": "Object",
+      "name": "Reshape",
+      "code": 4012
+    },
+    {
+      "menu": "Object",
+      "name": "Rotate",
+      "code": 4013
+    },
+    {
+      "menu": "Object",
+      "name": "Round corners...",
+      "code": 4015
+    },
+    {
+      "menu": "Object",
+      "name": "Lock",
+      "code": 4017
+    },
+    {
+      "menu": "Object",
+      "name": "Attributes",
+      "code": 4018
+    },
+    {
+      "menu": "Object",
+      "name": "Hide",
+      "code": 4020
+    },
+    {
+      "menu": "Object",
+      "name": "Show All",
+      "code": 4021
+    },
+    {
+      "menu": "Arrange",
+      "name": "Bring to Front",
+      "code": 5001
+    },
+    {
+      "menu": "Arrange",
+      "name": "Send to Back",
+      "code": 5002
+    },
+    {
+      "menu": "Arrange",
+      "name": "Move Forward",
+      "code": 5003
+    },
+    {
+      "menu": "Arrange",
+      "name": "Move Backward",
+      "code": 5004
+    },
+    {
+      "menu": "Arrange",
+      "name": "Align Objects",
+      "code": 5006
+    },
+    {
+      "menu": "Arrange",
+      "name": "Align to Grid",
+      "code": 5007
+    },
+    {
+      "menu": "Arrange",
+      "name": "Flip Horizontal",
+      "code": 5009
+    },
+    {
+      "menu": "Arrange",
+      "name": "Flip Vertical",
+      "code": 5010
+    },
+    {
+      "menu": "Arrange",
+      "name": "Group",
+      "code": 5011
+    },
+    {
+      "menu": "Arrange",
+      "name": "Ungroup",
+      "code": 5012
+    },
+    {
+      "menu": "Arrange",
+      "name": "Add to Background",
+      "code": 5014
+    },
+    {
+      "menu": "Layout",
+      "name": "Actual Size",
+      "code": 6001
+    },
+    {
+      "menu": "Layout",
+      "name": "Fit to Window",
+      "code": 6002
+    },
+    {
+      "menu": "Layout",
+      "name": "Reduce",
+      "code": 6003
+    },
+    {
+      "menu": "Layout",
+      "name": "Enlarge",
+      "code": 6004
+    },
+    {
+      "menu": "Layout",
+      "name": "Display menu",
+      "code": 6006
+    },
+    {
+      "menu": "Layout",
+      "name": "Rulers",
+      "code": 18001
+    },
+    {
+      "menu": "Layout",
+      "name": "Ruler Lines",
+      "code": 18002
+    },
+    {
+      "menu": "Layout",
+      "name": "Page Breaks",
+      "code": 18003
+    },
+    {
+      "menu": "Layout",
+      "name": "Coordinates",
+      "code": 18004
+    },
+    {
+      "menu": "Layout",
+      "name": "Menu Bar",
+      "code": 18005
+    },
+    {
+      "menu": "Layout",
+      "name": "Tool Palette",
+      "code": 18006
+    },
+    {
+      "menu": "Layout",
+      "name": "Scroll Bars",
+      "code": 18007
+    },
+    {
+      "menu": "Layout",
+      "name": "Snap to Grid",
+      "code": 6008
+    },
+    {
+      "menu": "Layout",
+      "name": "Drawing Size",
+      "code": 6010
+    },
+    {
+      "menu": "Layout",
+      "name": "Set Up Rulers",
+      "code": 6011
+    },
+    {
+      "menu": "Layout",
+      "name": "Set Preferences",
+      "code": 6012
+    },
+    {
+      "menu": "Layout",
+      "name": "Release Background",
+      "code": 6014
+    },
+    {
+      "menu": "Database",
+      "name": "Paste Field",
+      "code": 7001
+    },
+    {
+      "menu": "Database",
+      "name": "Format",
+      "code": 7002
+    },
+    {
+      "menu": "Database",
+      "name": "Reference",
+      "code": 7003
+    },
+    {
+      "menu": "Database",
+      "name": "Unreference",
+      "code": 7004
+    },
+    {
+      "menu": "Database",
+      "name": "Show Values/Show References",
+      "code": 7006
+    },
+    {
+      "menu": "Database",
+      "name": "Binding",
+      "code": 7014
+    },
+    {
+      "menu": "Tools",
+      "name": "Pointer",
+      "code": 1
+    },
+    {
+      "menu": "Tools",
+      "name": "Text",
+      "code": 2
+    },
+    {
+      "menu": "Tools",
+      "name": "Line",
+      "code": 3
+    },
+    {
+      "menu": "Tools",
+      "name": "Rectangle",
+      "code": 4
+    },
+    {
+      "menu": "Tools",
+      "name": "Round rectangle",
+      "code": 5
+    },
+    {
+      "menu": "Tools",
+      "name": "Oval/Circle",
+      "code": 6
+    },
+    {
+      "menu": "Tools",
+      "name": "Arc",
+      "code": 7
+    },
+    {
+      "menu": "Tools",
+      "name": "Polygon",
+      "code": 8
+    },
+    {
+      "menu": "Tools",
+      "name": "Freehand",
+      "code": 9
+    }
+  ]
+}

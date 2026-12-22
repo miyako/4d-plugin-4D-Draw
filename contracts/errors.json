@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "errors": [
+    {
+      "code": 1,
+      "message": "Invalid 4D Draw area reference.",
+      "raised": true
+    },
+    {
+      "code": 2,
+      "message": "Invalid object ID.",
+      "raised": true
+    },
+    {
+      "code": 3,
+      "message": "Invalid font.",
+      "raised": true
+    },
+    {
+      "code": 4,
+      "message": "Invalid select action.",
+      "raised": true
+    },
+    {
+      "code": 5,
+      "message": "Invalid object index.",
+      "raised": true
+    },
+    {
+      "code": 6,
+      "message": "Invalid command number.",
+      "raised": true
+    },
+    {
+      "code": 7,
+      "message": "Invalid value in DR SELECT BY ATTRIBUTE.",
+      "raised": true
+    },
+    {
+      "code": 8,
+      "message": "Insufficient memory.",
+      "raised": true
+    },
+    {
+      "code": 9,
+      "message": "Invalid alignment code.",
+      "raised": true
+    },
+    {
+      "code": 10,
+      "message": "Invalid display code.",
+      "raised": true
+    },
+    {
+      "code": 11,
+      "message": "Invalid ungroup level.",
+      "raised": true
+    },
+    {
+      "code": 12,
+      "message": "Invalid color index.",
+      "raised": true
+    },
+    {
+      "code": 13,
+      "message": "Invalid RGB value.",
+      "raised": true
+    },
+    {
+      "code": 14,
+      "message": "The Clipboard does not contain a picture.",
+      "raised": true
+    },
+    {
+      "code": 15,
+      "message": "Invalid degree amount.",
+      "raised": true
+    },
+    {
+      "code": 16,
+      "message": "Default cannot be set for this attribute.",
+      "raised": true
+    },
+    {
+      "code": 17,
+      "message": "Invalid array type.",
+      "raised": true
+    },
+    {
+      "code": 18,
+      "message": "Invalid array size.",
+      "raised": true
+    },
+    {
+      "code": 19,
+      "message": "Invalid pattern index.",
+      "raised": true
+    },
+    {
+      "code": 20,
+      "message": "Invalid line width.",
+      "raised": true
+    },
+    {
+      "code": 21,
+      "message": "Invalid corner rounding amount.",
+      "raised": true
+    },
+    {
+      "code": 22,
+      "message": "Invalid attribute code.",
+      "raised": true
+    },
+    {
+      "code": 23,
+      "message": "Hot link was not found.",
+      "raised": false
+    },
+    {
+      "code": 24,
+      "message": "Invalid table or field number.",
+      "raised": true
+    },
+    {
+      "code": 25,
+      "message": "Invalid endmark type.",
+      "raised": true
+    },
+    {
+      "code": 26,
+      "message": "Invalid endmark end.",
+      "raised": true
+    },
+    {
+      "code": 27,
+      "message": "Invalid text justification.",
+      "raised": true
+    },
+    {
+      "code": 28,
+      "message": "Object(s) specified do not have this attribute.",
+      "raised": true
+    },
+    {
+      "code": 29,
+      "message": "Multiple values.",
+      "raised": true
+    },
+    {
+      "code": 30,
+      "message": "Picture was not created.",
+      "raised": true
+    },
+    {
+      "code": 31,
+      "message": "Invalid field type.",
+      "raised": true
+    },
+    {
+      "code": 32,
+      "message": "Invalid Scope in DR AREA TO AREA.",
+      "raised": true
+    },
+    {
+      "code": 33,
+      "message": "Objects were not copied.",
+      "raised": false
+    },
+    {
+      "code": 34,
+      "message": "Last point clicked has not been set.",
+      "raised": true
+    },
+    {
+      "code": 35,
+      "message": "DR Draw text requires at least one character.",
+      "raised": true
+    },
+    {
+      "code": 36,
+      "message": "Source and destination areas must be different.",
+      "raised": true
+    },
+    {
+      "code": 37,
+      "message": "There are no selected objects.",
+      "raised": true
+    },
+    {
+      "code": 38,
+      "message": "All of these objects have this attribute locked.",
+      "raised": true
+    },
+    {
+      "code": 39,
+      "message": "Could not get picture.",
+      "raised": true
+    },
+    {
+      "code": 40,
+      "message": "Could not set picture.",
+      "raised": true
+    },
+    {
+      "code": 41,
+      "message": "Invalid object boundary.",
+      "raised": false
+    },
+    {
+      "code": 42,
+      "message": "Invalid Bind ID.",
+      "raised": true
+    },
+    {
+      "code": 43,
+      "message": "This bind is currently in use.",
+      "raised": true
+    },
+    {
+      "code": 44,
+      "message": "This attribute already exists in this bind.",
+      "raised": true
+    },
+    {
+      "code": 45,
+      "message": "A hot link with that name and type already exists.",
+      "raised": false
+    },
+    {
+      "code": 46,
+      "message": "There are no objects in this document.",
+      "raised": true
+    },
+    {
+      "code": 47,
+      "message": "This operation cannot be performed on this type of object.",
+      "raised": true
+    },
+    {
+      "code": 48,
+      "message": "Text can only be edited at actual size.",
+      "raised": false
+    },
+    {
+      "code": 49,
+      "message": "Invalid polygon vertex number.",
+      "raised": true
+    },
+    {
+      "code": 50,
+      "message": "Polygons must have at least 3 vertices.",
+      "raised": true
+    },
+    {
+      "code": 51,
+      "message": "Not enough memory to complete operation.",
+      "raised": true
+    },
+    {
+      "code": 52,
+      "message": "Invalid file type.",
+      "raised": true
+    },
+    {
+      "code": 53,
+      "message": "The version of this 4D Draw document is no longer supported.",
+      "raised": true
+    },
+    {
+      "code": 54,
+      "message": "This 4D Draw document was created with a later version.",
+      "raised": true
+    },
+    {
+      "code": 55,
+      "message": "User cancelled dialog.",
+      "raised": true
+    },
+    {
+      "code": 56,
+      "message": "Not in text editing mode.",
+      "raised": true
+    },
+    {
+      "code": 57,
+      "message": "Invalid scope.",
+      "raised": true
+    },
+    {
+      "code": 58,
+      "message": "One or more values are out of range.",
+      "raised": true
+    },
+    {
+      "code": 59,
+      "message": "Not enough objects to create a group.",
+      "raised": true
+    },
+    {
+      "code": 60,
+      "message": "Invalid character positions.",
+      "raised": true
+    },
+    {
+      "code": 61,
+      "message": "Cannot edit rotated or flipped text.",
+      "raised": true
+    },
+    {
+      "code": 62,
+      "message": "Invalid coordinate(s).",
+      "raised": true
+    },
+    {
+      "code": 63,
+      "message": "Invalid document size.",
+      "raised": true
+    },
+    {
+      "code": 64,
+      "message": "Invalid object size.",
+      "raised": true
+    },
+    {
+      "code": 65,
+      "message": "Invalid hot link type.",
+      "raised": false
+    },
+    {
+      "code": 66,
+      "message": "Adding to this hot link would generate recursion in the hot link chain.",
+      "raised": false
+    },
+    {
+      "code": 67,
+      "message": "Invalid color value.",
+      "raised": true
+    },
+    {
+      "code": 68,
+      "message": "This operation would cause objects to be moved outside the document.",
+      "raised": true
+    },
+    {
+      "code": 69,
+      "message": "This command is disabled.",
+      "raised": true
+    },
+    {
+      "code": 70,
+      "message": "Invalid scaling values.",
+      "raised": true
+    },
+    {
+      "code": 71,
+      "message": "This object has editing locked.",
+      "raised": true
+    },
+    {
+      "code": 72,
+      "message": "This operation would cause the maximum number of objects to be exceeded.",
+      "raised": true
+    },
+    {
+      "code": 73,
+      "message": "All groups are locked.",
+      "raised": true
+    },
+    {
+      "code": 74,
+      "message": "There are no foreground objects.",
+      "raised": true
+    },
+    {
+      "code": 75,
+      "message": "There are no background objects.",
+      "raised": true
+    },
+    {
+      "code": 76,
+      "message": "Bitmapped image is too large.",
+      "raised": true
+    },
+    {
+      "code": 77,
+      "message": "There are no visible objects.",
+      "raised": true
+    },
+    {
+      "code": 78,
+      "message": "There are no invisible objects.",
+      "raised": true
+    },
+    {
+      "code": 79,
+      "message": "There are no files.",
+      "raised": true
+    },
+    {
+      "code": 80,
+      "message": "Zoom percentage is out of range.",
+      "raised": true
+    },
+    {
+      "code": 81,
+      "message": "Pathname exceeds 255 characters.",
+      "raised": false
+    },
+    {
+      "code": 82,
+      "message": "This polygon needs a starting point.",
+      "raised": true
+    },
+    {
+      "code": 32767,
+      "message": "Miscellaneous error.",
+      "raised": true
+    },
+    {
+      "code": -36,
+      "message": "Input/output error.",
+      "raised": true
+    },
+    {
+      "code": -43,
+      "message": "File not found.",
+      "raised": true
+    },
+    {
+      "code": -49,
+      "message": "File is already open.",
+      "raised": true
+    },
+    {
+      "code": -54,
+      "message": "Permission denied.",
+      "raised": true
+    }
+  ]
+}

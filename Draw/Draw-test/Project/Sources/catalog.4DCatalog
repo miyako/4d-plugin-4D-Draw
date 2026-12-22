@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="Draw" uuid="EDC2E747A3785B6DAF2CD030035C295C" collation_locale="en">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Drawings" uuid="A6094E0578105095BBD1FB434DDB5287" id="1">
+		<field name="ID" uuid="6998D89FBCF856E1B76A17A2332D2700" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="20AEFA042F1B52B3A790A49DD1131EC1" type="10" limiting_length="80" id="2"/>
+		<field name="plan_" uuid="3C5525B251A850FD9899B48C70DEC848" type="12" id="3"/>
+		<field name="json" uuid="B048CA4D55F258F5B423AEA3D554F418" type="21" id="4"/>
+		<field name="data" uuid="AFF5291F92075C189DDA80193E8B84FE" type="18" id="5"/>
+		<field name="text" uuid="BB662EDF4DC15F49A07FC52B3079C5ED" type="10" id="6"/>
+		<field name="width" uuid="21A9F164B6EF59369E0789CCE99A3446" type="6" id="7"/>
+		<field name="height" uuid="0B7370FEFA1451FDADDE1357F08CDF14" type="6" id="8"/>
+		<field name="angle" uuid="6DADE6F8C92352698C6AD18E27B1CDCA" type="6" id="9"/>
+		<field name="fill" uuid="100C1D61A97B5173A5C14C52E7C534F9" type="4" id="10"/>
+		<field name="amount" uuid="782AF0A573585CCF8F0EDBF7D0A153EF" type="6" id="11"/>
+		<field name="due" uuid="792DF569ABBA53588EA7E3DE6184E453" type="8" id="12"/>
+		<field name="at" uuid="99BFA9FBC44657EDA279CB7351F0ED53" type="9" id="13"/>
+		<field name="done" uuid="63CF6B9E528754E6966D138DA202A64E" type="1" id="14"/>
+		<primary_key field_name="ID" field_uuid="6998D89FBCF856E1B76A17A2332D2700"/>
+	</table>
+	<index kind="regular" unique_keys="true" uuid="E606F9853DE549268AF04F0C514C1076" type="1">
+		<field_ref uuid="6998D89FBCF856E1B76A17A2332D2700" name="ID">
+			<table_ref uuid="A6094E0578105095BBD1FB434DDB5287" name="Drawings"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>
