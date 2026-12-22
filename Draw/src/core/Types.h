@@ -54,15 +54,47 @@ struct Rect {
     bool operator==(const Rect&) const = default;
 };
 
+// Effects (format version 2) are shared and immutable: objects without them pay one null pointer.
+template <class T> bool sameContent(const std::shared_ptr<const T>& a, const std::shared_ptr<const T>& b) { return a == b || (a && b && *a == *b); }
+struct Stop {
+    double at = 0;
+    std::optional<std::int32_t> color;
+    double shade = 0;                             // without a colour: -1 black to 1 white, mixed into the fill colour
+    bool operator==(const Stop&) const = default;
+};
+struct Gradient {
+    bool radial = false;
+    double angle = 270;                           // counter-clockwise; 270 runs from top to bottom
+    std::vector<Stop> stops;
+    bool operator==(const Gradient&) const = default;
+};
+struct LineStyle {
+    std::vector<double> dash;                     // points
+    bool roundCap = false, roundJoin = false;
+    bool operator==(const LineStyle&) const = default;
+};
+struct Shadow {
+    double dx = 0, dy = 3, blur = 10, opacity = 0.25;
+    std::int32_t color = 0x000000;
+    bool operator==(const Shadow&) const = default;
+};
+struct Adjust {                                   // of a picture
+    double brightness = 0, contrast = 0, saturation = 0, blur = 0;
+    std::optional<std::int32_t> tint;
+    bool operator==(const Adjust&) const = default;
+};
+
 struct Fill {
     std::int32_t pattern = 2, color = 0x000000;   // 1 none, 2 white, 3 solid, 4-36 patterns
     double opacity = 1;
-    bool operator==(const Fill&) const = default;
+    std::shared_ptr<const Gradient> gradient = {};     // drawn with pattern 3 only
+    bool operator==(const Fill& f) const { return pattern == f.pattern && color == f.color && opacity == f.opacity && sameContent(gradient, f.gradient); }
 };
 struct Line {
     std::int32_t pattern = 3, color = 0x000000;
     double width = 0.25, opacity = 1;             // points
-    bool operator==(const Line&) const = default;
+    std::shared_ptr<const LineStyle> style = {};
+    bool operator==(const Line& l) const { return pattern == l.pattern && color == l.color && width == l.width && opacity == l.opacity && sameContent(style, l.style); }
 };
 enum class EndmarkKind : std::int32_t { arrow = 1, bar = 2 };
 enum class EndmarkAt : std::int32_t { none = 0, start = 1, end = 2, both = 3 };

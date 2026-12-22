@@ -13,7 +13,10 @@
 #include "include/codec/SkPngDecoder.h"
 #include "include/codec/SkWebpDecoder.h"
 #include "include/core/SkBitmap.h"
+#include "include/core/SkBlurTypes.h"
+#include "include/core/SkColorFilter.h"
 #include "include/core/SkColorSpace.h"
+#include "include/core/SkMaskFilter.h"
 #include "include/core/SkPaint.h"
 #include "include/core/SkPathBuilder.h"
 #include "include/core/SkPathUtils.h"
@@ -22,6 +25,10 @@
 #include "include/core/SkSurface.h"
 #include "include/docs/SkPDFDocument.h"
 #include "include/docs/SkPDFJpegHelpers.h"
+#include "include/effects/SkColorMatrix.h"
+#include "include/effects/SkDashPathEffect.h"
+#include "include/effects/SkGradientShader.h"
+#include "include/effects/SkImageFilters.h"
 #include "include/encode/SkJpegEncoder.h"
 #include "include/encode/SkPngEncoder.h"
 #include "modules/skresources/include/SkResources.h"
@@ -169,6 +176,58 @@ Result<Resource> decodeResource(Bytes b) {
     return {std::move(r)};
 }
 
+// ---- picture adjustments --------------------------------------------------------------------------------
+
+Rect adjustedBox(const SceneItem& i) { double g = i.adjust->blur * 1.5; return {i.box.x - g, i.box.y - g, i.box.width + 2 * g, i.box.height + 2 * g}; }
+// A new PNG with the adjustments applied, for every output format. Cached.
+std::shared_ptr<const Bytes> adjusted(const SceneItem& i) {
+    struct Entry { std::shared_ptr<const Bytes> source; Adjust adjust; double width, height; std::shared_ptr<const Bytes> out; };
+    static auto* cache = new std::list<Entry>;
+    static std::mutex m;
+    std::lock_guard g(m);
+    for (auto it = cache->begin(); it != cache->end(); ++it)
+        if (it->source == i.image && it->adjust == *i.adjust && it->width == i.box.width && it->height == i.box.height) { cache->splice(cache->begin(), *cache, it); return cache->front().out; }
+    const Adjust& a = *i.adjust;
+    bool vector = i.mime == "image/svg+xml";
+    auto source = vector ? nullptr : image(i.image);
+    Rect box = adjustedBox(i);
+    double k = vector || !source ? 3 : std::max({1.0, source->width() / std::max(i.box.width, 1.0), source->height() / std::max(i.box.height, 1.0)});
+    k = std::min({k, 8.0, std::sqrt(16e6 / std::max(1.0, box.width * box.height))});
+    SkBitmap b;
+    std::shared_ptr<const Bytes> out;
+    if (b.tryAllocN32Pixels(std::max(1, int(std::lround(box.width * k))), std::max(1, int(std::lround(box.height * k))))) {
+        SkCanvas c(b);
+        c.clear(SK_ColorTRANSPARENT);
+        c.scale(SkScalar(b.width() / box.width), SkScalar(b.height() / box.height));
+        c.translate(SkScalar(-box.x), SkScalar(-box.y));
+        SkColorMatrix cm;
+        cm.setSaturation(SkScalar(1 + a.saturation));
+        double f = a.contrast >= 0 ? 1 + a.contrast * 2 : 1 + a.contrast, t = (1 - f) / 2 + a.brightness;
+        SkColorMatrix level(float(f), 0, 0, 0, float(t), 0, float(f), 0, 0, float(t), 0, 0, float(f), 0, float(t), 0, 0, 0, 1, 0);
+        cm.postConcat(level);
+        sk_sp<SkColorFilter> filter = SkColorFilters::Matrix(cm);
+        if (a.tint) {                                              // grey, then multiplied by the colour
+            SkColorMatrix grey, by;
+            grey.setSaturation(0);
+            by.setScale(float((*a.tint >> 16 & 255) / 255.0), float((*a.tint >> 8 & 255) / 255.0), float((*a.tint & 255) / 255.0));
+            grey.postConcat(by);
+            filter = SkColorFilters::Matrix(grey)->makeComposed(filter);
+        }
+        SkPaint p;
+        p.setColorFilter(filter);
+        if (a.blur > 0) p.setImageFilter(SkImageFilters::Blur(SkScalar(a.blur / 2), SkScalar(a.blur / 2), nullptr));
+        c.saveLayer(nullptr, &p);
+        SkRect r = SkRect::MakeXYWH(SkScalar(i.box.x), SkScalar(i.box.y), SkScalar(i.box.width), SkScalar(i.box.height));
+        if (vector) drawSvg(c, i.image, i.box); else if (source) c.drawImageRect(source, r, SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear));
+        c.restore();
+        SkDynamicMemoryWStream s;
+        if (SkPngEncoder::Encode(&s, b.pixmap(), {})) { auto d = s.detachAsData(); out = std::make_shared<const Bytes>(d->bytes(), d->bytes() + d->size()); }
+    }
+    cache->push_front({i.image, a, i.box.width, i.box.height, out});
+    if (cache->size() > 32) cache->pop_back();
+    return out;
+}
+
 // ---- paths and patterns --------------------------------------------------------------------------------
 
 SkMatrix skMatrix(const Matrix& m) { return SkMatrix::MakeAll(SkScalar(m.a), SkScalar(m.c), SkScalar(m.tx), SkScalar(m.b), SkScalar(m.d), SkScalar(m.ty), 0, 0, 1); }
@@ -228,10 +287,58 @@ struct Painter {
     SkCanvas& c;
     const PaintOptions& o;
 
-    // Fills shape (in item space, the canvas already transformed) with a pattern and colour.
-    void fill(const SkPath& shape, int pattern, std::int32_t rgb, double opacity, const Matrix& m) {
+    sk_sp<SkShader> gradient(const Fill& f, SkRect b) {
+        const Gradient& g = *f.gradient;
+        std::vector<SkColor> colors;
+        std::vector<SkScalar> at;
+        for (const Stop& s : g.stops) { colors.push_back(color(stopColor(f, s), 1, o.adaptive)); at.push_back(SkScalar(s.at)); }
+        if (g.radial) return SkGradientShader::MakeRadial(b.center(), std::max(0.01f, std::hypot(b.width(), b.height()) / 2), colors.data(), at.data(), int(at.size()), SkTileMode::kClamp);
+        GradientLine l = gradientLine(g, {b.x(), b.y(), b.width(), b.height()});
+        SkPoint p[2] = {{SkScalar(l.from.x), SkScalar(l.from.y)}, {SkScalar(l.to.x), SkScalar(l.to.y)}};
+        return SkGradientShader::MakeLinear(p, colors.data(), at.data(), int(at.size()), SkTileMode::kClamp);
+    }
+    void style(SkPaint& s, const Line& l) {
+        s.setStrokeWidth(SkScalar(o.screen ? std::max(l.width, 1 / o.scale) : l.width));
+        s.setStrokeJoin(l.style && l.style->roundJoin ? SkPaint::kRound_Join : SkPaint::kMiter_Join);
+        s.setStrokeMiter(4);
+        if (!l.style) return;
+        if (l.style->roundCap) s.setStrokeCap(SkPaint::kRound_Cap);
+        std::vector<SkScalar> d(l.style->dash.begin(), l.style->dash.end());
+        if (d.size() % 2) d.insert(d.end(), l.style->dash.begin(), l.style->dash.end());
+        if (!d.empty()) s.setPathEffect(SkDashPathEffect::Make({d.data(), d.size()}, 0));
+    }
+    // Only the shadow is blurred. An image filter on the object would turn all of it into a bitmap in PDF.
+    void shadow(const SceneItem& i) {
+        const Shadow& s = *i.shadow;
+        double sigma = s.blur / 2;
         SkPaint p;
         p.setAntiAlias(true);
+        p.setColor(color(s.color, s.opacity, false));
+        c.save();
+        if (i.outside) c.clipPath(skPath(i.path).makeTransform(skMatrix(i.matrix)), SkClipOp::kDifference, true);
+        c.translate(SkScalar(s.dx), SkScalar(s.dy));                  // on the page, however the object is turned
+        c.concat(skMatrix(i.matrix));
+        if (i.kind == SceneItem::Kind::text) {
+            SkPaint layer;
+            auto tint = SkColorFilters::Blend(p.getColor(), SkBlendMode::kSrcIn);
+            auto flat = SkImageFilters::ColorFilter(tint, nullptr);
+            layer.setImageFilter(sigma > 0 ? SkImageFilters::Blur(SkScalar(sigma), SkScalar(sigma), flat) : flat);
+            c.saveLayer(nullptr, &layer);
+            paintText(c, *i.text, i.box, false);
+            c.restore();
+        } else {
+            if (sigma > 0) p.setMaskFilter(SkMaskFilter::MakeBlur(kNormal_SkBlurStyle, SkScalar(sigma)));
+            if (!i.fill && i.line) { p.setStyle(SkPaint::kStroke_Style); style(p, *i.line); }
+            c.drawPath(skPath(i.path), p);
+        }
+        c.restore();
+    }
+
+    // Fills shape (in item space, the canvas already transformed) with a pattern and colour.
+    void fill(const SkPath& shape, int pattern, std::int32_t rgb, double opacity, const Matrix& m, const Fill* effects = nullptr) {
+        SkPaint p;
+        p.setAntiAlias(true);
+        if (pattern == 3 && effects && effects->gradient) { p.setShader(gradient(*effects, shape.computeTightBounds())); p.setAlphaf(float(std::clamp(opacity, 0.0, 1.0))); c.drawPath(shape, p); return; }
         if (pattern == 1) return;
         SkColor paper = color(0xFFFFFF, opacity, o.adaptive), ink = color(rgb, opacity, o.adaptive);
         if (pattern == 2) { p.setColor(paper); c.drawPath(shape, p); return; }
@@ -248,26 +355,25 @@ struct Painter {
     }
     void path(const SceneItem& i) {
         SkPath p = skPath(i.path);
-        if (i.fill) fill(p, i.fill->pattern, i.fill->color, i.fill->opacity, i.matrix);
+        if (i.fill) fill(p, i.fill->pattern, i.fill->color, i.fill->opacity, i.matrix, &*i.fill);
         if (!i.line || i.line->width <= 0) return;
-        double w = o.screen ? std::max(i.line->width, 1 / o.scale) : i.line->width;
         SkPaint s;
         s.setAntiAlias(true);
         s.setStyle(SkPaint::kStroke_Style);
-        s.setStrokeWidth(SkScalar(w));
-        s.setStrokeJoin(SkPaint::kMiter_Join);
-        s.setStrokeMiter(4);
+        style(s, *i.line);
         int pattern = i.line->pattern;
         if (pattern == 2 || pattern == 3 || !patternBits(pattern)) { s.setColor(color(pattern == 2 ? 0xFFFFFF : i.line->color, i.line->opacity, o.adaptive)); c.drawPath(p, s); return; }
         fill(skpathutils::FillPathWithPaint(p, s), pattern, i.line->color, i.line->opacity, i.matrix);
     }
     void item(const SceneItem& i) {
+        if (i.shadow) { shadow(i); return; }
         c.save();
         c.concat(skMatrix(i.matrix));
         SkRect box = SkRect::MakeXYWH(SkScalar(i.box.x), SkScalar(i.box.y), SkScalar(i.box.width), SkScalar(i.box.height));
         if (i.clipToBox) { if (i.kind == SceneItem::Kind::image) c.clipPath(skPath(i.path), true); else c.clipRect(box, true); }
         if (i.kind == SceneItem::Kind::path) path(i);
         else if (i.kind == SceneItem::Kind::text) paintText(c, *i.text, i.box, o.adaptive);
+        else if (i.adjust) { Rect b = adjustedBox(i); if (auto k = image(adjusted(i))) c.drawImageRect(k, SkRect::MakeXYWH(SkScalar(b.x), SkScalar(b.y), SkScalar(b.width), SkScalar(b.height)), SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear)); }
         else if (i.mime == "image/svg+xml") drawSvg(c, i.image, i.box);
         else if (auto k = image(i.image)) c.drawImageRect(k, box, SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear));
         c.restore();
@@ -282,6 +388,7 @@ void paint(SkCanvas& c, const Scene& s, const PaintOptions& o) {
         if (i.kind == SceneItem::Kind::path && !clip.isEmpty()) {       // cheap culling; text and pictures cull themselves
             Rect b = pathBounds(i.path, i.matrix);
             double g = i.line ? i.line->width * 2 + 2 : 1;
+            if (i.shadow) g += i.shadow->blur * 1.5 + std::max(std::fabs(i.shadow->dx), std::fabs(i.shadow->dy));
             if (b.right() + g < clip.left() || b.x - g > clip.right() || b.bottom() + g < clip.top() || b.y - g > clip.bottom()) continue;
         }
         p.item(i);

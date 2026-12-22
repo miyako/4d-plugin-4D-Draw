@@ -1,6 +1,6 @@
 # Tutorial project
 
-Ten lessons for 4D Draw. Each step shows its code beside the drawing it makes. The drawing is live: change it with the mouse, the tools and the menus.
+Eleven lessons for 4D Draw. Each step shows its code beside the drawing it makes. The drawing is live: change it with the mouse, the tools and the menus.
 
 | Lesson | Steps |
 |:--|:--|
@@ -14,6 +14,7 @@ Ten lessons for 4D Draw. Each step shows its code beside the drawing it makes. T
 | 8. Fields in a drawing | a label, show values, next record, print merge to PDF |
 | 9. Save and export | save and open, export, in a field, print to PDF |
 | 10. Errors and speed | two ways to check, draw once |
+| 11. Styles, connectors and live data | styles, connectors, a live plan, change a record |
 
 ## Open it
 

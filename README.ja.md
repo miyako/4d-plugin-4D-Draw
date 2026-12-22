@@ -20,11 +20,11 @@ $area.close()
 
 `Draw.bundle`をプロジェクトの`Plugins`フォルダにコピーします。クラスを使う場合は`DrawKit.4dbase`を`Components`にコピーします。4D 21 LTS以降が必要です。
 
-macOS版（AppleシリコンとIntel）はビルドとテストが済んでいます。Windows x64版はコードのみで、**ビルドもテストもまだ行っていません**。[現在の状況](docs/STATUS.md)をご覧ください。
+macOS（AppleシリコンとIntel）とWindows x64で動作します。テスト済みの範囲は[現在の状況](docs/STATUS.md)をご覧ください。
 
 ## 使い方を学ぶ
 
-- [チュートリアル](Samples/DrawTutorial/README.md)：実行できる10レッスン（英語）
+- [チュートリアル](Samples/DrawTutorial/README.md)：実行できる11レッスン（英語）
 - [マニュアル](docs/manual/README.md)と[コマンドリファレンス](docs/manual/reference/README.md)（英語）
 - 4D Draw 2004からの[移行ガイド](docs/migration/README.md)（英語）
 - [製品パンフレット](docs/brochure/4D-Draw-brochure.ja.pdf)

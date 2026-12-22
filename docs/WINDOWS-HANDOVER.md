@@ -37,7 +37,7 @@ You need Visual Studio 2022 with **C++ Clang tools for Windows** (ClangCL), CMak
 Git, Python 3.12 or later and 4D 21 LTS (tested here with 21.3).
 
 ```powershell
-git clone --branch draw-1.0.0 https://github.com/miyako/4d-plugin-4D-Draw.git
+git clone --branch draw-1.1.0 https://github.com/miyako/4d-plugin-4D-Draw.git
 cd 4d-plugin-4D-Draw
 git submodule update --init --recursive
 ./tools/build-windows.ps1
@@ -156,7 +156,7 @@ window procedure is restored).
 |:--|:--|
 | Windows: drawing, printing, clipboard, input method | `Draw/src/plugin/HostWin.cpp` (macOS: `HostMac.mm`; interface: `Adapter.h`) |
 | Area events, autosave, templates, full window | `Draw/src/plugin/PluginArea.cpp` |
-| Arguments of the 148 commands | `Draw/src/plugin/Marshal.cpp`, generated table `Draw/src/core/Tables.inc` |
+| Arguments of the 150 commands | `Draw/src/plugin/Marshal.cpp`, generated table `Draw/src/core/Tables.inc` |
 | 4D calls | `Draw/src/plugin/SdkHost.cpp` |
 | Commands and drawing model, without 4D | `Draw/src/core` |
 | PNG, PDF, SVG, text layout | `Draw/src/render` |
@@ -186,4 +186,16 @@ Report anything you could not do. A build that succeeds is not a test that passe
 
 - `Samples/DrawTutorial`: run `tutorial_check` in tool4d and `tutorial_form_check` in 4D. Its README has the commands.
 - `test_manual` and `test_migration` run as part of `test_all`.
-- When the Windows build passes, change the words "in preparation" in `site/`, `docs/brochure/strings/` and the READMEs, and rebuild the brochures.
+- The words "in preparation" are gone from the site, the brochures and the READMEs, because the Windows build passed.
+
+## 7. Next: styles, connectors and live data
+
+Branch `draw-1.1.0` adds two commands, file version 2, a connector tool and three panels. It was written and tested on
+macOS. **Nothing of it has been built or run on Windows.** Shared code changed in `core`, `render`, `ui` and `cli`; nothing in `HostWin.cpp`.
+
+1. Build, then run all checks of section 2. New: `test_extensions` in 4D, and `format2` and `editor` in `Draw/tests/cli.py`.
+   `run_4d_tests.py --compiled` now compiles DrawKit too.
+2. Run the tutorial: 32 steps in tool4d.
+3. Print `lesson11_styles` to Microsoft Print to PDF. Windows prints pixels, so shadows and see-through fills must sit on white paper, without a black or grey box.
+4. Drag a connected box in the editor at 200%: the lines follow without lag. `draw_tests drawing_speed` prints times for 1,000 objects; the goal is 33 ms, and an Apple silicon Mac needs about 30 ms for cards.
+5. Open **Object > Styles**, **Data** and **Connector** in all five languages: no cut-off text.

@@ -79,5 +79,24 @@ Function textStyle($value : Variant) : Integer
 	End case 
 	return $sum
 	
+	// The 8 colors of a palette, as "#RRGGBB": 1 to 5 strong, 6 to 8 pale, except in "pastel". Null for
+	// an unknown name.
+Function palette($name : Text) : Collection
+	Case of 
+		: ($name="ocean")
+			return ["#0B5CAD"; "#0E7068"; "#155E75"; "#3B4CB8"; "#1E3A5F"; "#7DD3FC"; "#99F6E4"; "#C7D2FE"]
+		: ($name="forest")
+			return ["#2F6B3A"; "#4D6B1F"; "#1F5F54"; "#6B5B2A"; "#374B2E"; "#BBE5B3"; "#E3E8A4"; "#F2DDB0"]
+		: ($name="sunset")
+			return ["#B4371F"; "#A8480A"; "#9D2F5B"; "#7A2E6E"; "#5B2333"; "#FFC9A3"; "#FFE08A"; "#F9BFD0"]
+		: ($name="berry")
+			return ["#8E2A7B"; "#5E35A8"; "#A82255"; "#3F3D9E"; "#4A1F4F"; "#E9C3F0"; "#F8BFD4"; "#CFCBFA"]
+		: ($name="slate")
+			return ["#3C4F65"; "#546173"; "#2B3A4A"; "#5B5F6B"; "#1F2A36"; "#CBD5E1"; "#E2E8F0"; "#D9DDE3"]
+		: ($name="pastel")
+			return ["#A9D3F5"; "#B8E6C4"; "#FBE3A1"; "#F9C6C0"; "#D9C8F3"; "#A8E3E0"; "#FAD4B0"; "#DCE1E8"]
+	End case 
+	return Null
+	
 Function _byte($value : Variant) : Boolean
 	return ((Value type($value)=Is longint) | (Value type($value)=Is real)) && ($value>=0) && ($value<=255)

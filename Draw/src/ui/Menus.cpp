@@ -129,7 +129,7 @@ void EditorImpl::drawMenus() {
             if (sub(4008)) { for (int c = 17001; c <= 17004; ++c) item(c); sep(); item(17006); item(17007); ImGui::EndMenu(); }
             sep();
             item(4010); item(4011); item(4012); item(4013); item(4015); sep();
-            item(4017); item(4018); sep();
+            item(4017); item(4018); item(4023); item(4024); item(4025); sep();
             item(4020); item(4021);
             ImGui::EndMenu();
         }
@@ -151,11 +151,11 @@ void EditorImpl::drawMenus() {
         }
         if (menu("menu.database")) {
             item(7001); item(7002); item(7003); item(7004); sep();
-            item(7006); sep();
+            item(7006); item(7016); sep();
             item(7014);
             ImGui::EndMenu();
         }
-        if (menu("menu.tools")) { for (int c = 1; c <= 9; ++c) item(c); ImGui::EndMenu(); }
+        if (menu("menu.tools")) { for (int c = 1; c <= kToolCount; ++c) item(c); ImGui::EndMenu(); }
         ImGui::EndMenuBar();
     }
     ImGui::End();

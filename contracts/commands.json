@@ -5730,6 +5730,77 @@
       ],
       "contract": "One object as in the document schema.",
       "syntax": "DR Get object(&L;&L):J"
+    },
+    {
+      "selector": 150,
+      "name": "DR SET DATA",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "data",
+          "legacyType": "Object",
+          "token": "&J",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "1",
+        "58",
+        "72"
+      ],
+      "contract": "Rows for the rules of live drawings, one property per source: an array of rows with the key ID, or {key, rows}. Null removes a source. Not an undo step. On error the area keeps its rows.",
+      "syntax": "DR SET DATA(&L;&J)"
+    },
+    {
+      "selector": 151,
+      "name": "DR SET OBJECT",
+      "theme": "Extensions",
+      "legacySyntax": null,
+      "params": [
+        {
+          "name": "area",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "scope",
+          "legacyType": "Longint",
+          "token": "&L",
+          "dir": "in"
+        },
+        {
+          "name": "properties",
+          "legacyType": "Object",
+          "token": "&J",
+          "dir": "in"
+        }
+      ],
+      "returns": null,
+      "threadSafe": true,
+      "status": "extension",
+      "errors": [
+        "1",
+        "2",
+        "28",
+        "37",
+        "38",
+        "47",
+        "57",
+        "58"
+      ],
+      "contract": "Merges style, data, connector, shadow and parts of fill, line and picture into each object of the scope, as in the document schema. Null removes one. style, a name or {name, palette, color}, is applied first and not stored. On error nothing changes.",
+      "syntax": "DR SET OBJECT(&L;&L;&J)"
     }
   ]
 }

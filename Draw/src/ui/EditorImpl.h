@@ -55,6 +55,12 @@ struct EditorImpl {
     ObjectId target = 0;
     double angle = 0, barStart = 0;
     std::map<ObjectId, Object> preview;                       // objects as they will be when the drag ends
+    std::map<ObjectId, ObjectPtr> following;                  // connectors of the objects in preview
+    void follow();
+    Connector::Route connectorRoute = Connector::Route::elbow;   // of the next connector
+    struct Port { ObjectPtr object; Attachment at; };
+    Port portAt(Point doc, ObjectId except = 0) const;        // what an end of a connector would be attached to
+    void bend(Object&, Point doc) const;
     std::vector<Vertex> points;                               // polygon and freehand in progress
     std::optional<Object> ghost;                              // the object being drawn
     std::string cursorName = "arrow";
@@ -135,6 +141,16 @@ struct EditorImpl {
     } fields;
     Catalog catalog;
     void loadPanel();
+    struct RuleRow { Rule rule; bool simple = true; int set = 0, op = 0, from = 0; std::string field, value, result; };   // op 0: always; from 0 value, 1 column
+    std::vector<RuleRow> rules;
+    bool rulesChanged = false;
+    void loadRules();
+    void ruleRows();
+    void styleRows();
+    void previewStyle();
+    bool applyData();
+    Err applyConnector();
+    bool ruled(int code) const;                               // a rule of live data sets this attribute
     bool applyPanel();                                        // false: a value is not acceptable
     void loadAttributes(std::vector<int> codes);
     Err applyAttributes();

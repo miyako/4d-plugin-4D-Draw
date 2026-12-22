@@ -14,17 +14,21 @@ $area.save(File("/DATA/hello.png"))
 $area.close()
 ```
 
+Shapes can have [styles, lines that stay attached, and colours that come from your records](docs/manual/08-styles-connectors-data.md):
+
+![A live plan](docs/manual/images/lesson11_live.png)
+
 It has all 142 commands of the 4D Draw plug-in that came with 4D 2004, so old code runs again.
 
 ## Install
 
 Copy `Draw.bundle` to your project's `Plugins` folder, and `DrawKit.4dbase` to `Components` if you want the classes. You need 4D 21 LTS or later.
 
-macOS (Apple silicon and Intel) is built and tested. The Windows x64 code is written but **not yet built or tested**: see [status](docs/STATUS.md).
+It runs on macOS (Apple silicon and Intel) and Windows x64. [Status](docs/STATUS.md) says what was tested.
 
 ## Learn
 
-- [Tutorial project](Samples/DrawTutorial/README.md): ten lessons to run
+- [Tutorial project](Samples/DrawTutorial/README.md): eleven lessons to run
 - [Manual](docs/manual/README.md) and [command reference](docs/manual/reference/README.md)
 - [Migration guide](docs/migration/README.md) from 4D Draw 2004
 - [Brochure](docs/brochure/4D-Draw-brochure.pdf), also in [Japanese](docs/brochure/4D-Draw-brochure.ja.pdf), [French](docs/brochure/4D-Draw-brochure.fr.pdf), [German](docs/brochure/4D-Draw-brochure.de.pdf) and [Spanish](docs/brochure/4D-Draw-brochure.es.pdf)

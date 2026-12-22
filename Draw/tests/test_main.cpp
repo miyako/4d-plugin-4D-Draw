@@ -11,6 +11,7 @@ std::vector<TestCase>& registry() {
 int gFailures = 0;
 
 int main(int argc, char** argv) {
+    std::setvbuf(stdout, nullptr, _IOLBF, 1024);              // a crash must not hide what came before
     int failedTests = 0;
     for (const auto& t : registry()) {
         if (argc > 1 && std::string(argv[1]) != t.name) continue;

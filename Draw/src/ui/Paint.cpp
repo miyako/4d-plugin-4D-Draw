@@ -1,6 +1,7 @@
 // The editor: everything it draws. The page goes through the same renderer as files and print.
 #include "EditorImpl.h"
 #include "../core/Format.h"
+#include "../core/Route.h"
 #include "../render/Skia.h"
 #include "ImGuiSkia.h"
 #include "imgui.h"
@@ -45,6 +46,7 @@ void icon(SkCanvas& c, int tool, SkColor ink) {
         case 7: c.drawArc(SkRect::MakeLTRB(-8, 4, 16, 28), -90, 90, false, s); break;
         case 8: p.moveTo(4, 8); p.lineTo(10, 3.5f); p.lineTo(16.5f, 8); p.lineTo(13.5f, 16); p.lineTo(6, 16); p.close(); c.drawPath(p.detach(), s); break;
         case 9: p.moveTo(3.5f, 13); p.cubicTo(6, 2, 9, 4, 8.5f, 10); p.cubicTo(8, 17, 12, 16, 13, 11); p.cubicTo(14, 7, 16, 8, 16.5f, 10); c.drawPath(p.detach(), s); break;
+        case 10: c.drawRect(SkRect::MakeLTRB(2.5f, 3, 8, 8), s); c.drawRect(SkRect::MakeLTRB(12, 12, 17.5f, 17), s); p.moveTo(8, 5.5f); p.lineTo(14.7f, 5.5f); p.lineTo(14.7f, 12); c.drawPath(p.detach(), s); break;
         default: break;
     }
 }
@@ -69,7 +71,7 @@ bool EditorImpl::render(void* pixels, int w, int h, std::size_t row) {
     bool asked = area->redraws != shownRedraws;
     if (!area->updating && !asked && !shownView.empty()) return false;
     if (area->panel) openPanel(std::exchange(area->panel, 0));
-    if (((panel >= 3000 && panel < 5000) || panel == 7002 || panel == 7003 || panel == 16006) && area->document.selection() != panelObjects) { panel = 0; fields = {}; }   // code changed the drawing
+    if (((panel >= 3000 && panel < 5000) || panel == 7002 || panel == 7003 || panel == 16006) && area->document.selection() != panelObjects) { panel = 0; fields = {}; preview.clear(); }   // code changed the drawing
     layoutChrome();
     if (area->edit && !editedObject()) { area->edit.reset(); marked.clear(); }
     auto canvasOf = SkCanvas::MakeRasterDirect(SkImageInfo::Make(w, h, kBGRA_8888_SkColorType, kPremul_SkAlphaType), pixels, row);
@@ -209,6 +211,8 @@ void EditorImpl::paintCanvas(SkCanvas& c) {
     Snapshot part;
     part.settings = s;
     part.resources = d.state().resources;
+    part.live = d.state().live;
+    part.showData = d.state().showData;
     std::int32_t markedCaretAt = 0;
     ObjectId composing = area->edit && !marked.empty() ? area->edit->object : 0;
     double margin = 40;
@@ -216,8 +220,15 @@ void EditorImpl::paintCanvas(SkCanvas& c) {
     for (const auto& o : d.state().objects) {
         if (o->hidden) continue;
         if (!preview.empty()) if (auto i = preview.find(o->id); i != preview.end()) { part.objects.push_back(std::make_shared<Object>(i->second)); continue; }
+        if (!preview.empty()) if (auto i = following.find(o->id); i != following.end()) { part.objects.push_back(i->second); continue; }
+        if (area->edit && o->data && d.topLevel(area->edit->object) == o->id && o->id != composing) {       // its own text while it is edited
+            Object n = *o;
+            n.data = nullptr;
+            part.objects.push_back(std::make_shared<Object>(std::move(n)));
+            continue;
+        }
         if (o->id == composing) { part.objects.push_back(std::make_shared<Object>(withMarked(*o, markedCaretAt))); continue; }
-        Rect b = boundary(*o);
+        Rect b = o->shadow ? inkBounds(*o) : boundary(*o);
         if (const Line* q = lineOf(*o)) { double g = q->width * 5; b = {b.x - g, b.y - g, b.width + 2 * g, b.height + 2 * g}; }
         if (intersects(wide, b)) part.objects.push_back(o);
     }
@@ -225,7 +236,7 @@ void EditorImpl::paintCanvas(SkCanvas& c) {
     c.save();
     c.translate(SkScalar(canvas.x - area->scroll.x * k()), SkScalar(canvas.y - area->scroll.y * k()));
     c.scale(SkScalar(k()), SkScalar(k()));
-    render::paint(c, buildScene(part, services().text()), {scale * k(), true, adaptive, false});
+    render::paint(c, buildScene(part, services().text(), Layer::all, {}, &d.state()), {scale * k(), true, adaptive, false});
     c.restore();
     if (shows(2) && s.ruler.linesThroughObjects) grid();
 
@@ -253,12 +264,13 @@ void EditorImpl::paintCanvas(SkCanvas& c) {
             for (Rect r : services().text().selection(shownText.text, n.frame.width, shownText.fromContent(area->edit->first), shownText.fromContent(area->edit->last)))
                 c.drawRect(sk(view({n.frame.x + r.x, n.frame.y + r.y, r.width, r.height})), fill(l.soft));
         else if (auto r = caretRect()) c.drawRect(SkRect::MakeXYWH(SkScalar(r->x - 0.5), SkScalar(r->y), SkScalar(std::max(1.2, hair)), SkScalar(r->height)), fill(adaptive ? 0xFFF2F2F2 : 0xFF000000));
+    } else if (panel == 4025) {                                  // nothing over the style that is tried
     } else if (d.selection().size() <= 500 && area->enterable) {
         // Handles.
         for (ObjectId id : d.selection()) {
             auto i = preview.find(id);
             ObjectPtr p = i == preview.end() ? d.find(id) : std::make_shared<const Object>(i->second);
-            if (!p || p->hidden) continue;
+            if (!p || p->hidden || (i == preview.end() && d.topLevel(id) == id && !visible(d, *p))) continue;
             auto v = handles(*p);
             bool fixed = locked(d, id, 5) && locked(d, id, 7), round = area->mode == Area::Mode::rotate;
             if (!p->handles) continue;
@@ -284,6 +296,21 @@ void EditorImpl::paintCanvas(SkCanvas& c) {
         dash(p, 4, 3);
         c.drawRect(sk(view(unionBounds(d, d.selection()))), p);
     }
+
+    // The connector tool: where a line can be attached.
+    bool attaching = area->enterable && ((area->tool == kToolCount && (drag == Drag::none || drag == Drag::create)) ||
+        (drag == Drag::resize && handle < 2 && [&] { auto o = d.find(target); auto* g = o ? std::get_if<Segment>(&o->shape) : nullptr; return g && g->connector; }()));
+    if (attaching && !panel && !menuOpen && canvas.x <= lastView.x && canvas.y <= lastView.y && lastView.x < canvas.right() && lastView.y < canvas.bottom())
+        if (Port at = portAt(toDoc(lastView)); at.object) {
+            if (at.at.port == Attachment::Port::automatic) c.drawRect(sk(view(boundary(*at.object))), stroke(l.accent, 1.5));
+            auto ports = portPoints(*at.object);
+            for (std::size_t n = 0; n < ports.size(); ++n) {
+                Point q = toView(ports[n]);
+                bool on = at.at.port == Attachment::Port(n + 1);
+                c.drawCircle(SkScalar(q.x), SkScalar(q.y), on ? 6 : 4, fill(on ? l.accent : SK_ColorWHITE));
+                c.drawCircle(SkScalar(q.x), SkScalar(q.y), on ? 6 : 4, stroke(l.accent, 1.4));
+            }
+        }
 
     // Work in progress.
     if (moved && (drag == Drag::marquee || drag == Drag::crossing || (drag == Drag::create && ghost && ghost->type == ObjectType::text))) {
@@ -319,7 +346,7 @@ void EditorImpl::paintChrome(SkCanvas& c) {
     if (tools.width > 0) {
         c.drawRect(sk(tools), fill(l.bar));
         int perColumn = std::max(1, int((tools.height - 4) / 28));
-        for (int i = 0; i < 9; ++i) {
+        for (int i = 0; i < kToolCount; ++i) {
             double x = tools.x + 2 + 28 * (i / perColumn), y = tools.y + 2 + 28 * (i % perColumn);
             MenuState m = menuState(*area, i + 1);
             if (m.checked) c.drawRRect(SkRRect::MakeRectXY(SkRect::MakeXYWH(SkScalar(x + 1), SkScalar(y + 1), 26, 26), 5, 5), fill(l.active));

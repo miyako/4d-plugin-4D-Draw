@@ -333,6 +333,21 @@
       "code": 4021
     },
     {
+      "menu": "Object",
+      "name": "Connector",
+      "code": 4023
+    },
+    {
+      "menu": "Object",
+      "name": "Data",
+      "code": 4024
+    },
+    {
+      "menu": "Object",
+      "name": "Styles",
+      "code": 4025
+    },
+    {
       "menu": "Arrange",
       "name": "Bring to Front",
       "code": 5001
@@ -501,6 +516,11 @@
       "menu": "Database",
       "name": "Binding",
       "code": 7014
+    },
+    {
+      "menu": "Database",
+      "name": "Show Data",
+      "code": 7016
     },
     {
       "menu": "Tools",

@@ -10,6 +10,8 @@ Commands the 2004 plug-in did not have.
 - [DR Get document](#dr-get-document)
 - [DR SET DOCUMENT](#dr-set-document)
 - [DR Get object](#dr-get-object)
+- [DR SET DATA](#dr-set-data)
+- [DR SET OBJECT](#dr-set-object)
 
 ### DR SET AREA OPTIONS
 
@@ -99,3 +101,30 @@ One object as in the document schema.
 **Returns** Object
 
 **Errors** [1](errors.md#error-1 "Invalid 4D Draw area reference."), [2](errors.md#error-2 "Invalid object ID."), [37](errors.md#error-37 "There are no selected objects."), [57](errors.md#error-57 "Invalid scope.")
+
+### DR SET DATA
+
+`DR SET DATA (area; data)`
+
+Rows for the rules of live drawings, one property per source: an array of rows with the key ID, or {key, rows}. Null removes a source. Not an undo step. On error the area keeps its rows.
+
+| Parameter | Type | | Description |
+|:--|:--|:--|:--|
+| `area` | Longint | → | Area reference. |
+| `data` | Object | → | One property per source, such as {rooms: [{ID: 1; free: 3}]}. See [Live data](../08-styles-connectors-data.md#live-data). |
+
+**Errors** [1](errors.md#error-1 "Invalid 4D Draw area reference."), [58](errors.md#error-58 "One or more values are out of range."), [72](errors.md#error-72 "This operation would cause the maximum number of objects to be exceeded.")
+
+### DR SET OBJECT
+
+`DR SET OBJECT (area; scope; properties)`
+
+Merges style, data, connector, shadow and parts of fill, line and picture into each object of the scope, as in the document schema. Null removes one. style, a name or {name, palette, color}, is applied first and not stored. On error nothing changes.
+
+| Parameter | Type | | Description |
+|:--|:--|:--|:--|
+| `area` | Longint | → | Area reference. |
+| `scope` | Longint | → | Which objects: an object ID, 0 the selection, -1 all, -4 foreground, -5 background. See [Scope](../02-concepts.md#scope). |
+| `properties` | Object | → | Any of style, data, connector, shadow, fill, line and picture. See [Styles, connectors and live data](../08-styles-connectors-data.md). |
+
+**Errors** [1](errors.md#error-1 "Invalid 4D Draw area reference."), [2](errors.md#error-2 "Invalid object ID."), [28](errors.md#error-28 "Object(s) specified do not have this attribute."), [37](errors.md#error-37 "There are no selected objects."), [38](errors.md#error-38 "All of these objects have this attribute locked."), [47](errors.md#error-47 "This operation cannot be performed on this type of object."), [57](errors.md#error-57 "Invalid scope."), [58](errors.md#error-58 "One or more values are out of range.")

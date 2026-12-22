@@ -155,12 +155,44 @@ Path polygonPath(const Polygon& g, bool closeOpen) {
     if (g.closed || closeOpen) p.push_back({PathVerb::close, {}, {}, {}});
     return p;
 }
+std::int32_t stopColor(const Fill& f, const Stop& s) {
+    if (s.color) return *s.color;
+    double to = s.shade > 0 ? 255 : 0, k = std::fabs(s.shade);
+    std::int32_t out = 0;
+    for (int b = 16; b >= 0; b -= 8) { double c = f.color >> b & 255; out |= std::int32_t(std::lround(c + (to - c) * k)) << b; }
+    return out;
+}
+GradientLine gradientLine(const Gradient& g, const Rect& b) {
+    double s, c;
+    sincosDegrees(g.angle, s, c);
+    double r = (std::fabs(b.width * c) + std::fabs(b.height * s)) / 2;
+    Point m = b.center();
+    return {{m.x - c * r, m.y + s * r}, {m.x + c * r, m.y - s * r}};
+}
+Path segmentPath(const Segment& s) {
+    Path p{{PathVerb::move, s.from, {}, {}}};
+    if (s.connector && s.connector->points.size() >= 2) {
+        const auto& v = s.connector->points;
+        if (s.connector->route == Connector::Route::curve && v.size() == 4) p.push_back({PathVerb::cubic, s.to, v[1], v[2]});
+        else { for (std::size_t i = 1; i + 1 < v.size(); ++i) p.push_back({PathVerb::line, v[i], {}, {}}); p.push_back({PathVerb::line, s.to, {}, {}}); }
+    } else p.push_back({PathVerb::line, s.to, {}, {}});
+    return p;
+}
+// The points of a line: both ends and, for a connector, its route.
+template <class F> static void eachPoint(Segment& s, F f) {
+    f(s.from.x, s.from.y);
+    f(s.to.x, s.to.y);
+    if (!s.connector || s.connector->points.empty()) return;
+    auto c = std::make_shared<Connector>(*s.connector);
+    for (Point& p : c->points) f(p.x, p.y);
+    s.connector = std::move(c);
+}
 Path outlinePath(const Object& o) {
     Path p;
     if (auto* r = std::get_if<Rectangle>(&o.shape)) p = rectanglePath(o.frame, r->cornerRadius);
     else if (std::holds_alternative<Oval>(o.shape)) p = ovalPath(o.frame);
     else if (auto* a = std::get_if<Arc>(&o.shape)) p = wedgePath(o.frame, a->start, a->length, false);
-    else if (auto* s = std::get_if<Segment>(&o.shape)) return {{PathVerb::move, s->from, {}, {}}, {PathVerb::line, s->to, {}, {}}};
+    else if (auto* s = std::get_if<Segment>(&o.shape)) return segmentPath(*s);
     else if (auto* g = std::get_if<Polygon>(&o.shape)) return polygonPath(*g, false);
     else if (std::holds_alternative<Group>(o.shape)) return p;
     else return rectanglePath(o.frame, 0);
@@ -353,7 +385,7 @@ double perimeter(const Object& o) {
         return curve(s, e) + std::hypot(a * std::cos(s), b * std::sin(s)) + std::hypot(a * std::cos(e), b * std::sin(e));
     }
     if (auto* r = std::get_if<Rectangle>(&o.shape)) { double q = cornerRadius(o.frame, r->cornerRadius); return 2 * (w + h) - (8 - 2 * kPi) * q; }
-    if (auto* s = std::get_if<Segment>(&o.shape)) return hypot2(s->from, s->to);
+    if (auto* s = std::get_if<Segment>(&o.shape)) return s->connector ? pathLength(segmentPath(*s)) : hypot2(s->from, s->to);
     if (auto* p = std::get_if<Polygon>(&o.shape)) return pathLength(polygonPath(*p, false));
     return 2 * (w + h);
 }
@@ -402,14 +434,15 @@ void refreshGroup(Object& o) { if (o.type == ObjectType::group) o.frame = bounda
 
 // The frame of a line or polygon is always computed from its points, as when a drawing is opened.
 static void refit(Object& o) {
-    if (auto* s = std::get_if<Segment>(&o.shape)) o.frame = {std::min(s->from.x, s->to.x), std::min(s->from.y, s->to.y), std::fabs(s->from.x - s->to.x), std::fabs(s->from.y - s->to.y)};
+    if (auto* s = std::get_if<Segment>(&o.shape); s && s->connector) o.frame = pathBounds(segmentPath(*s), {});
+    else if (s) o.frame = {std::min(s->from.x, s->to.x), std::min(s->from.y, s->to.y), std::fabs(s->from.x - s->to.x), std::fabs(s->from.y - s->to.y)};
     if (auto* p = std::get_if<Polygon>(&o.shape)) o.frame = vertexBounds(p->vertices);
 }
 void translate(Object& o, double dx, double dy) {
     if (o.type == ObjectType::group) { editChildren(o, [&](Object& c) { translate(c, dx, dy); }); return; }
     o.frame.x += dx;
     o.frame.y += dy;
-    if (auto* s = std::get_if<Segment>(&o.shape)) { s->from.x += dx; s->from.y += dy; s->to.x += dx; s->to.y += dy; }
+    if (auto* s = std::get_if<Segment>(&o.shape)) eachPoint(*s, [&](double& x, double& y) { x += dx; y += dy; });
     if (auto* p = std::get_if<Polygon>(&o.shape)) for (auto& v : p->vertices) { v.x += dx; v.y += dy; }
     refit(o);
 }
@@ -417,6 +450,12 @@ void rotateAround(Object& o, Point c, double degrees) {
     if (o.type == ObjectType::group) {
         o.rotation = normalizeAngle(o.rotation + degrees);
         editChildren(o, [&](Object& k) { rotateAround(k, c, degrees); });
+        return;
+    }
+    if (auto* s = std::get_if<Segment>(&o.shape); s && s->connector) {   // turning a connector turns its points
+        Matrix k = rotationAbout(c, degrees);
+        eachPoint(*s, [&](double& x, double& y) { Point p = apply(k, {x, y}); x = p.x; y = p.y; });
+        refit(o);
         return;
     }
     Point m = o.frame.center(), to = apply(rotationAbout(c, degrees), m);
@@ -439,7 +478,7 @@ void scaleAround(Object& o, Point z, double sx, double sy) {
         f(o.frame.x, o.frame.y);
         o.frame.width *= sx;
         o.frame.height *= sy;
-        if (auto* s = std::get_if<Segment>(&o.shape)) { f(s->from.x, s->from.y); f(s->to.x, s->to.y); }
+        if (auto* s = std::get_if<Segment>(&o.shape)) eachPoint(*s, f);
         if (auto* p = std::get_if<Polygon>(&o.shape)) for (auto& v : p->vertices) f(v.x, v.y);
         refit(o);
         return;
@@ -464,7 +503,7 @@ void setFrame(Object& o, const Rect& f) {
     }
     Point c = old.center();
     auto map = [&](double& x, double& y) { x = f.x + (x - old.x) * sx; y = f.y + (y - old.y) * sy; };
-    if (auto* s = std::get_if<Segment>(&o.shape)) { map(s->from.x, s->from.y); map(s->to.x, s->to.y); }
+    if (auto* s = std::get_if<Segment>(&o.shape)) eachPoint(*s, map);
     if (auto* p = std::get_if<Polygon>(&o.shape)) for (auto& v : p->vertices) map(v.x, v.y);
     o.frame = f;
     refit(o);
@@ -478,7 +517,7 @@ void mirror(Object& o, bool horizontal, double axis) {
     }
     Point c = o.frame.center();
     auto flip = [&](double& x, double& y) { if (horizontal) x = 2 * c.x - x; else y = 2 * c.y - y; };
-    if (auto* s = std::get_if<Segment>(&o.shape)) { flip(s->from.x, s->from.y); flip(s->to.x, s->to.y); }
+    if (auto* s = std::get_if<Segment>(&o.shape)) eachPoint(*s, flip);
     else if (auto* p = std::get_if<Polygon>(&o.shape)) for (auto& v : p->vertices) flip(v.x, v.y);
     else if (horizontal) o.flipH = !o.flipH;
     else o.flipV = !o.flipV;
@@ -494,6 +533,14 @@ void setVertices(Object& o, std::vector<Vertex> v) {
 void setEndpoints(Object& o, Point a, Point b) {
     Point c = o.frame.center();
     auto& s = std::get<Segment>(o.shape);
+    if (s.connector) {                                       // an end that is moved directly comes loose
+        auto k = std::make_shared<Connector>(*s.connector);
+        if (hypot2(a, s.from) > 1e-9) k->from = {};
+        if (hypot2(b, s.to) > 1e-9) k->to = {};
+        k->points.clear();
+        k->stale = true;
+        s.connector = std::move(k);
+    }
     s.from = a;
     s.to = b;
     refit(o);

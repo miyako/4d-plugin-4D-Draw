@@ -496,6 +496,11 @@ static constexpr ParamInfo kParams[] = {
     {"mode", 'L', false},
     {"area", 'L', false},
     {"scope", 'L', false},
+    {"area", 'L', false},
+    {"data", 'J', false},
+    {"area", 'L', false},
+    {"scope", 'L', false},
+    {"properties", 'J', false},
 };
 
 static constexpr CommandRow kCommands[] = {
@@ -647,6 +652,8 @@ static constexpr CommandRow kCommands[] = {
     {"DR Get document", 147, 489, 1, 'J', true},
     {"DR SET DOCUMENT", 148, 490, 3, 0, true},
     {"DR Get object", 149, 493, 2, 'J', true},
+    {"DR SET DATA", 150, 495, 2, 0, true},
+    {"DR SET OBJECT", 151, 497, 3, 0, true},
 };
 
 static constexpr CodeText kErrors[] = {
@@ -830,6 +837,9 @@ static constexpr MenuRow kMenus[] = {
     {4018, 4018, "Object", "Attributes"},
     {4020, 4020, "Object", "Hide"},
     {4021, 4021, "Object", "Show All"},
+    {4023, 4023, "Object", "Connector"},
+    {4024, 4024, "Object", "Data"},
+    {4025, 4025, "Object", "Styles"},
     {5001, 5001, "Arrange", "Bring to Front"},
     {5002, 5002, "Arrange", "Send to Back"},
     {5003, 5003, "Arrange", "Move Forward"},
@@ -864,6 +874,7 @@ static constexpr MenuRow kMenus[] = {
     {7004, 7004, "Database", "Unreference"},
     {7006, 7006, "Database", "Show Values/Show References"},
     {7014, 7014, "Database", "Binding"},
+    {7016, 7016, "Database", "Show Data"},
     {1, 1, "Tools", "Pointer"},
     {2, 2, "Tools", "Text"},
     {3, 3, "Tools", "Line"},

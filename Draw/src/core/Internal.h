@@ -118,6 +118,8 @@ void newDrawing(Area&);
 
 // ---- text editing ------------------------------------------------------------------------------
 Displayed shown(const Document&, const Text&);
+std::u16string visibleText(const Document&, const Object&);  // with the rules of live data; empty for other types
+bool visible(const Document&, const Object& topLevel);       // neither hidden nor hidden by a rule
 void clusterRange(const Displayed&, const Text&, std::int32_t& first, std::int32_t& last);   // content positions
 std::optional<Area::Edit> currentEdit(Area&);             // checked against the document
 

@@ -746,6 +746,16 @@
       "theme": "4D Draw: Extensions",
       "syntax": "DR Get object(&L;&L):J",
       "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR SET DATA(&L;&J)",
+      "threadSafe": true
+    },
+    {
+      "theme": "4D Draw: Extensions",
+      "syntax": "DR SET OBJECT(&L;&L;&J)",
+      "threadSafe": true
     }
   ]
 }

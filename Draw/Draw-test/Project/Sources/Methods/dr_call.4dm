@@ -2701,6 +2701,37 @@ Case of
 	$object:=DR Get object($l1; $l2)
 	$answer.result:=$object
 	$answer.error:=DR Error($text)
+: ($name="DR SET DATA")
+	If ($n>=1)
+	If ($args[0]#Null)
+	$l1:=$args[0]
+	End if 
+	End if 
+	If ($n>=2)
+	If ($args[1]#Null)
+	$o2:=$args[1]
+	End if 
+	End if 
+	DR SET DATA($l1; $o2)
+	$answer.error:=DR Error($text)
+: ($name="DR SET OBJECT")
+	If ($n>=1)
+	If ($args[0]#Null)
+	$l1:=$args[0]
+	End if 
+	End if 
+	If ($n>=2)
+	If ($args[1]#Null)
+	$l2:=$args[1]
+	End if 
+	End if 
+	If ($n>=3)
+	If ($args[2]#Null)
+	$o3:=$args[2]
+	End if 
+	End if 
+	DR SET OBJECT($l1; $l2; $o3)
+	$answer.error:=DR Error($text)
 End case 
 $answer.out:=$out
 return $answer

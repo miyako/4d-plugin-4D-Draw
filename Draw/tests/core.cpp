@@ -160,11 +160,17 @@ TEST(broken_files) {
         CHECK(e.error == Err::ok);
         files.push_back(std::get<Bytes>(e.result.v));
     }
+    // The same drawing with everything of file version 2
+    auto shape = dr_("DR Draw rectangle", {L(id), D(1), D(1), D(2), D(2), L(0), D(0)}), line = dr_("DR Draw line", {L(id), D(1), D(1), D(2), D(2)});
+    std::int32_t box = std::get<std::int32_t>(shape.result.v), join = std::get<std::int32_t>(line.result.v);
+    CHECK(dr_("DR SET OBJECT", {L(id), L(box), {JsonText{R"({"style":"card","line":{"dash":[4,2],"cap":"round"},"data":{"source":"s","key":7,"rules":[{"set":"fill.color","when":[{"field":"a","op":"in","value":[1,2]}],"value":"#FF0000"},{"set":"line.width","field":"b","scale":{"from":[0,9],"to":[1,5]}}]}})"}}}).error == Err::ok);
+    CHECK(dr_("DR SET OBJECT", {L(id), L(join), {JsonText{R"({"connector":{"from":{"object":)" + std::to_string(box) + R"(,"port":"top","gap":2},"route":"elbow"}})"}}}).error == Err::ok);
+    files.push_back(saved(id));
     dr_("DR Draw oval", {L(other), D(1), D(1), D(2), D(2), L(0)});
     int accepted = 0, refused = 0;
     for (int k = 0; k < 6000 * scale(); ++k) {
         std::size_t f = std::size_t(r.i(0, 9));
-        Bytes b = files[f < 7 ? 0 : f == 7 ? 1 : 2];
+        Bytes b = files[f < 4 ? 0 : f < 7 ? 3 : f == 7 ? 1 : 2];
         for (int n = r.i(1, 6); n > 0 && !b.empty(); --n) {
             std::size_t at = std::size_t(r.i(0, int(b.size()) - 1));
             switch (r.i(0, 4)) {

@@ -170,5 +170,7 @@
  "fontName": "Font family name",
  "DR AREA TO FIELD.saveMethod": "Picture fields: 0 picture with the drawing inside, 1 picture only, 2 the drawing with a 1 × 1 picture; -1 the area's own preference",
  "DR GET LINE ATTRIBUTES.pattern": "Pattern 1 to 36",
- "DR ADD TO BACKGROUND.scope": "0 the selection, -1 all, or an object ID"
+ "DR ADD TO BACKGROUND.scope": "0 the selection, -1 all, or an object ID",
+ "DR SET DATA.data": "One property per source, such as {rooms: [{ID: 1; free: 3}]}. See [Live data](../08-styles-connectors-data.md#live-data)",
+ "DR SET OBJECT.properties": "Any of style, data, connector, shadow, fill, line and picture. See [Styles, connectors and live data](../08-styles-connectors-data.md)"
 }

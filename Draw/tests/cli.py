@@ -14,6 +14,7 @@ from pathlib import Path
 TOOL = sys.argv[1]
 HERE = Path(__file__).resolve().parent
 EXAMPLE = HERE / "documents/example.4dw"
+SCHEMAS = HERE.parents[1] / "contracts/schemas"
 SCHEMA = json.loads((HERE.parents[1] / "contracts/schemas/response.schema.json").read_text())
 failed = 0
 
@@ -31,13 +32,21 @@ def check(ok, what):
 
 
 def valid(value, schema, root):
-    """The part of JSON Schema that response.schema.json uses."""
+    """The part of JSON Schema that the schemas in contracts use."""
     if "$ref" in schema:
         node = root
         for k in schema["$ref"].lstrip("#/").split("/"):
             node = node[k]
         return valid(value, node, root)
     if "oneOf" in schema and sum(valid(value, s, root) for s in schema["oneOf"]) != 1:
+        return False
+    if any(not valid(value, s, root) for s in schema.get("allOf", [])) or ("not" in schema and valid(value, schema["not"], root)):
+        return False
+    if "if" in schema and not valid(value, schema.get("then" if valid(value, schema["if"], root) else "else", {}), root):
+        return False
+    if isinstance(value, str) and not (re.search(schema.get("pattern", ""), value) and schema.get("minLength", 0) <= len(value) <= schema.get("maxLength", 1e9)):
+        return False
+    if type(value) in (int, float) and not (schema.get("minimum", -1e99) <= value <= schema.get("maximum", 1e99) and schema.get("exclusiveMinimum", -1e99) < value < schema.get("exclusiveMaximum", 1e99)):
         return False
     if "const" in schema and value != schema["const"]:
         return False
@@ -52,11 +61,15 @@ def valid(value, schema, root):
         p = schema.get("properties", {})
         if any(k not in value for k in schema.get("required", [])):
             return False
+        if any(k in value and any(n not in value for n in needs) for k, needs in schema.get("dependentRequired", {}).items()):
+            return False
         for k, v in value.items():
             extra = schema.get("additionalProperties", True)
             s = p.get(k, extra)
             if s is False or (isinstance(s, dict) and not valid(v, s, root)):
                 return False
+    if isinstance(value, list) and not schema.get("minItems", 0) <= len(value) <= schema.get("maxItems", 1e9):
+        return False
     if isinstance(value, list) and isinstance(schema.get("items"), dict):
         return all(valid(v, schema["items"], root) for v in value)
     return True
@@ -133,7 +146,69 @@ def files():  # R2, R5, R7, and the PDF rules
         check(code == 3 and b"false" in out, f"old binary file: {code} {out[:100]}")
 
 
-for test in (options, lines, files):
+def session(requests, folder="."):
+    """The answers of one exec, by request: (command, arguments) or an operation."""
+    text = [json.dumps({"id": i, **(r if isinstance(r, dict) else {"cmd": r[0], "args": r[1]})}) for i, r in enumerate(requests)]
+    code, out, err = run("exec", "--root", folder, data="\n".join(text).encode())
+    answers = [json.loads(x) for x in out.splitlines()]
+    check(len(answers) == len(requests), f"exec: exit {code} {err}")
+    return answers
+
+
+NEW = {
+    "shadow": {"dx": 0, "dy": 3, "blur": 10, "color": "#102A43", "opacity": 0.25},
+    "fill": {"opacity": 0.8, "gradient": {"kind": "linear", "angle": 270, "stops": [{"at": 0, "shade": 0.2}, {"at": 1, "color": "#112233"}]}},
+    "line": {"dash": [4, 2], "cap": "round", "join": "round"},
+    "data": {"source": "rooms", "key": 7, "rules": [
+        {"set": "fill.color", "when": [{"field": "free", "op": ">", "value": 0}, {"field": "kind", "op": "in", "value": ["a", "b"]}, {"field": "note", "op": "empty"}], "value": "#BFE8C5"},
+        {"set": "line.width", "field": "load", "scale": {"from": [0, 100], "to": [1, 5]}}]}}
+
+
+def format2():  # both document schemas agree with what is written and read
+    schemas = [json.loads((SCHEMAS / n).read_text()) for n in ("document.schema.json", "document-2.schema.json")]
+    a = session([("DR New offscreen area", []), ("DR Draw rectangle", [1, 1, 1, 3, 2, 0, 0]), ("DR Draw oval", [1, 5, 1, 7, 2, 0]), ("DR Draw line", [1, 3, 1, 5, 1, 0]),
+                 ("DR Get document", [1]), ("DR SET OBJECT", [1, 1, NEW]), ("DR SET OBJECT", [1, 3, {"connector": {"from": {"object": 1}, "to": {"object": 2, "port": "top", "gap": 3}, "route": "elbow"}}]), ("DR Get document", [1])])
+    check(all(x["ok"] for x in a), f"format 2: {a}")
+    old, new = a[4]["result"], a[7]["result"]
+    check((old["version"], new["version"]) == (1, 2), "the lowest version that holds the drawing")
+    check(valid(old, schemas[0], schemas[0]), "version 1 fits its schema")
+    check(valid(new, schemas[1], schemas[1]), f"version 2 fits its schema: {json.dumps(new)}")
+    check(not valid(new, schemas[0], schemas[0]), "the schemas differ")
+    # What one refuses, the other refuses
+    wrong = [("shadow", {"blur": -1}), ("shadow", {"size": 1}), ("fill", {"pattern": 3, "color": "#000000", "gradient": {"kind": "linear", "stops": [{"at": 0}, {"at": 1, "shade": 1}]}}),
+             ("line", {"pattern": 3, "color": "#000000", "width": 1, "dash": [1]}), ("data", {"key": True}), ("data", {"rules": [{"set": "x", "value": 1}]}), ("data", {"rules": [{"set": "text", "value": "a", "field": "b"}]}),
+             ("data", {"rules": [{"set": "level", "field": "a", "when": [{"field": "b", "op": "in", "value": 1}]}]}), ("data", {"rules": [{"set": "level", "value": 1, "scale": {"from": [0, 1], "to": [0, 1]}}]}), ("connector", {"route": "elbow"})]
+    for name, value in wrong:
+        d = json.loads(json.dumps(new))
+        d["objects"][0][name] = value
+        r = session([("DR New offscreen area", []), ("DR SET DOCUMENT", [1, d, 0])])[1]
+        check(r["error"] == 52, f"refused by the plugin: {name} {value}: {r}")
+        check(not valid(d, schemas[1], schemas[1]), f"refused by the schema: {name} {value}")
+
+
+def editor():  # the connector tool and the panels, by mouse and keyboard
+    def drag(a, b):
+        steps = [{"type": "mouseMove", "x": a[0] + (b[0] - a[0]) * i / 6, "y": a[1] + (b[1] - a[1]) * i / 6} for i in range(7)]
+        return {"op": "input", "area": 1, "events": [steps[0], {"type": "mouseDown", "x": a[0], "y": a[1]}, *steps[1:], {"type": "mouseUp", "x": b[0], "y": b[1]}]}
+    key = lambda k: {"op": "input", "area": 1, "events": [{"type": "key", "key": k}]}
+    boxes = [("DR New offscreen area", []), ("DR Draw rectangle", [1, 1, 1, 2.5, 1.8, 0, 0]), ("DR Draw rectangle", [1, 3.6, 1, 5.1, 1.8, 0, 0]), ("DR Draw text", [1, 3.6, 1.2, 5.1, 1.6, "Check", 0, 0]), ("DR SET FILL ATTRIBUTES", [1, -1, 3, 0xBBDDFF])]
+    tool, first, second = ("DR DO COMMAND", [1, 10]), (265, 136), (452, 136)
+    a = session(boxes + [tool, drag(first, second), ("DR Get object", [1, 4]), ("DR SELECT", [1, -1, 0]), drag((480, 157), (480, 300)), ("DR Get object", [1, 4]), ("DR Count", [1, -1])])
+    line = a[7].get("result", {})
+    check(line.get("connector", {}).get("from") == {"object": 1} and line["connector"].get("to") == {"object": 2}, f"dropped on a label, attached to its box: {a[7]}")
+    check(a[10]["result"]["endpoints"] != line["endpoints"], "the line follows a dragged box")
+    check(a[11]["result"] == 4, "one line was made")
+    a = session(boxes + [tool, drag((200, 400), (300, 440)), ("DR Get object", [1, 4])])
+    check("from" not in a[7]["result"]["connector"] and "to" not in a[7]["result"]["connector"], f"free ends: {a[7]}")
+    # Every panel: Escape changes nothing, OK without a change changes nothing
+    linked = boxes + [("DR SET OBJECT", [1, 1, {"data": NEW["data"], "shadow": NEW["shadow"]}]), ("DR SET OBJECT", [1, 2, {"fill": NEW["fill"]}]), tool, drag(first, second)]
+    for panel in (4018, 4023, 4024, 4025):
+        for end in ("escape", "enter"):
+            a = session(linked + [("DR SELECT", [1, 4 if panel == 4023 else 1, 2]), ("DR Get document", [1]), ("DR DO COMMAND", [1, panel]), key(end), ("DR Get document", [1])])
+            check(a[-1]["result"] == a[-4]["result"], f"panel {panel} {end} changes nothing: {json.dumps(a[-4]['result']['objects'])} {json.dumps(a[-1]['result']['objects'])}")
+
+
+for test in (options, lines, files, format2, editor):
     test()
 print("cli: ok" if not failed else f"cli: {failed} failed")
 sys.exit(1 if failed else 0)

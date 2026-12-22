@@ -26,6 +26,7 @@ Choose a tool, then drag. The tool returns to the pointer after one object; doub
 - **Shift** makes squares, circles and lines at 45°.
 - **H** or **V** locks one direction. `DR SET GLOBAL PREFERENCES` changes the keys.
 - **Polygon**: click each corner. Click the first corner again to close it. Press Enter or double-click to leave it open.
+- **Connector**: drag from one object to another. The line [stays attached](08-styles-connectors-data.md#connectors).
 - **Freehand**: drag. End where you began to close the shape. **Object > Smooth** rounds it.
 
 ## Write
@@ -43,6 +44,8 @@ Rotated text must be turned back to 0° before it is edited.
 Commands that need more than a click open a panel inside the area.
 
 ![The Attributes panel](images/panel-en.png)
+
+**Object > Styles** gives the selection a [ready-made look](08-styles-connectors-data.md#styles). **Object > Data** ties it to [your records](08-styles-connectors-data.md#live-data).
 
 **OK** is one undo step. **Cancel** changes nothing. An empty value means the selected objects differ; leave it empty to keep them different.
 

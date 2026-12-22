@@ -48,6 +48,8 @@ End for
 ```
 <!-- END lesson -->
 
+To keep a drawing up to date without colouring objects one by one, use [live data](08-styles-connectors-data.md#live-data).
+
 For many objects, arrays are faster than one command per object:
 
 <!-- BEGIN lesson lesson6_arrays -->

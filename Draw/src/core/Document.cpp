@@ -1,7 +1,9 @@
 #include "Document.h"
 #include "Geometry.h"
+#include "Route.h"
 #include "Text.h"
 #include <algorithm>
+#include <cmath>
 #include <unordered_set>
 
 namespace dr {
@@ -87,6 +89,7 @@ void Document::applyChange(const Change& c, bool forward) {
     }
 }
 void Document::record(Change c) {
+    touch(c);
     applyChange(c, true);
     if (open_) open_->changes.push_back(std::move(c));
 }
@@ -108,7 +111,7 @@ Err Document::transact(std::string_view label, const std::function<Err(Document&
         selection_ = step.selectionBefore;
     };
     Err e;
-    try { e = fn(*this); }
+    try { e = fn(*this); if (e == Err::ok) settle(step.changes); }
     catch (...) { rollback(); open_ = nullptr; --depth_; throw; }
     open_ = nullptr;
     --depth_;
@@ -135,8 +138,11 @@ Err Document::transactMerging(std::string_view label, const std::function<Err(Do
         Step& to = undo_.back();
         for (auto& c : last.changes) {
             // Typing replaces one object over and over: keep only the first and last version.
-            if (c.kind == Change::change && !to.changes.empty() && to.changes.back().kind == Change::change && to.changes.back().index == c.index)
-                to.changes.back().after = std::move(c.after);
+            // A connector that follows a growing text takes turns with it, hence the search.
+            Change* same = nullptr;
+            if (c.kind == Change::change)
+                for (auto it = to.changes.rbegin(); it != to.changes.rend() && it->kind == Change::change && !same; ++it) if (it->index == c.index) same = &*it;
+            if (same) same->after = std::move(c.after);
             else to.changes.push_back(std::move(c));
         }
         to.selectionAfter = std::move(last.selectionAfter);
@@ -266,7 +272,7 @@ bool Document::undo() {
     if (undo_.empty() || depth_) return false;
     Step s = std::move(undo_.back());
     undo_.pop_back();
-    for (auto it = s.changes.rbegin(); it != s.changes.rend(); ++it) applyChange(*it, false);
+    for (auto it = s.changes.rbegin(); it != s.changes.rend(); ++it) { touch(*it); applyChange(*it, false); }
     selection_ = s.selectionBefore;
     prune();
     redo_.push_back(std::move(s));
@@ -278,7 +284,7 @@ bool Document::redo() {
     if (redo_.empty() || depth_) return false;
     Step s = std::move(redo_.back());
     redo_.pop_back();
-    for (const auto& c : s.changes) applyChange(c, true);
+    for (const auto& c : s.changes) { touch(c); applyChange(c, true); }
     selection_ = s.selectionAfter;
     prune();
     undo_.push_back(std::move(s));
@@ -291,13 +297,125 @@ void Document::setUndoLevels(int n) {
     levels_ = std::size_t(std::clamp(n, 0, 1000));
     if (undo_.size() > levels_) undo_.erase(undo_.begin(), undo_.end() - std::ptrdiff_t(levels_));
 }
+static const Connector* connectorOf(const Object& o) { auto* s = std::get_if<Segment>(&o.shape); return s ? s->connector.get() : nullptr; }
+static bool holdsConnector(const Object& o) {
+    if (auto* g = std::get_if<Group>(&o.shape)) return std::any_of(g->children.begin(), g->children.end(), [](const ObjectPtr& c) { return holdsConnector(*c); });
+    return connectorOf(o) != nullptr;
+}
+static void collectConnectors(const Object& o, std::vector<ObjectId>& out) {
+    if (auto* g = std::get_if<Group>(&o.shape)) { for (const auto& c : g->children) collectConnectors(*c, out); return; }
+    if (connectorOf(o)) out.push_back(o.id);
+}
 void Document::load(Snapshot s) {
+    if (!s.live) { s.live = std::move(state_.live); s.showData = state_.showData; }
     state_ = std::move(s);
+    linksKnown_ = false;
     selection_.clear();
     hint_.clear();
     clearHistory();
     ++revision_;
     saved_ = revision_;
+    std::vector<Change> fresh;                               // connectors written without a route
+    for (std::size_t i = 0; i < state_.objects.size(); ++i) {
+        std::vector<ObjectId> ids;
+        collectConnectors(*state_.objects[i], ids);
+        if (std::none_of(ids.begin(), ids.end(), [&](ObjectId id) { return std::get<Segment>(findIn(state_.objects[i], id)->shape).connector->stale; })) continue;
+        Change c{};
+        c.kind = Change::add;
+        c.after = state_.objects[i];
+        fresh.push_back(std::move(c));
+    }
+    settle(fresh);
+}
+
+void Document::setLive(std::shared_ptr<const LiveData> rows, bool show) {
+    state_.live = std::move(rows);
+    state_.showData = show;
+    bool clean = saved_ == revision_;                        // drawn again, but not changed
+    ++revision_;
+    if (clean) saved_ = revision_;
+}
+
+// ---- connectors --------------------------------------------------------------------------------
+
+void Document::touch(const Change& c) {
+    if (linksKnown_ && ((c.before && holdsConnector(*c.before)) || (c.after && holdsConnector(*c.after)))) linksKnown_ = false;
+}
+// What changed, object by object: the first version seen before, by ID.
+static void compare(const ObjectPtr& before, const ObjectPtr& after, std::unordered_map<ObjectId, ObjectPtr>& old, std::unordered_set<ObjectId>& touched) {
+    if (before == after) return;
+    const ObjectPtr& any = before ? before : after;
+    touched.insert(any->id);
+    if (before) old.try_emplace(before->id, before);
+    auto* a = before ? std::get_if<Group>(&before->shape) : nullptr;
+    auto* b = after ? std::get_if<Group>(&after->shape) : nullptr;
+    if (a && b && a->children.size() == b->children.size() && std::equal(a->children.begin(), a->children.end(), b->children.begin(), [](const ObjectPtr& p, const ObjectPtr& q) { return p->id == q->id; })) {
+        for (std::size_t i = 0; i < a->children.size(); ++i) compare(a->children[i], b->children[i], old, touched);
+        return;
+    }
+    if (a) for (const auto& c : a->children) compare(c, nullptr, old, touched);
+    if (b) for (const auto& c : b->children) compare(nullptr, c, old, touched);
+}
+void Document::settle(const std::vector<Change>& changes) {
+    if (changes.empty()) return;
+    if (!linksKnown_) {
+        links_.clear();
+        for (const auto& o : state_.objects) collectConnectors(*o, links_);
+        linksKnown_ = true;
+    }
+    if (links_.empty()) return;
+    std::unordered_map<ObjectId, ObjectPtr> old;
+    std::unordered_set<ObjectId> touched;
+    for (const Change& c : changes) if (c.kind == Change::add || c.kind == Change::erase || c.kind == Change::change) compare(c.before, c.after, old, touched);
+    if (touched.empty()) return;
+    auto near = [](Point a, Point b) { return std::fabs(a.x - b.x) < 1e-6 && std::fabs(a.y - b.y) < 1e-6; };
+    std::vector<ObjectId> links = links_;                     // replace() below makes the list unknown
+    for (ObjectId id : links) {
+        ObjectPtr now = find(id);
+        if (!now) continue;
+        const Segment& s = std::get<Segment>(now->shape);
+        const Connector& c = *s.connector;
+        bool self = touched.count(id) != 0;
+        if (!self && !touched.count(c.from.object) && !touched.count(c.to.object)) continue;
+        auto was = old.find(id);
+        const Segment* before = was == old.end() ? nullptr : std::get_if<Segment>(&was->second->shape);
+        ObjectPtr target[2];
+        bool again = c.stale, loose[2] = {};
+        for (int k = 0; k < 2; ++k) {
+            const Attachment& a = k ? c.to : c.from;
+            if (!a.object) continue;
+            target[k] = find(a.object);
+            if (!target[k] || connectorOf(*target[k])) { loose[k] = true; target[k] = nullptr; continue; }
+            if (c.stale) continue;
+            Point end = k ? s.to : s.from, last = before && before->connector ? (k ? before->to : before->from) : end;
+            if (!touched.count(a.object)) {
+                if (near(last, end)) continue;
+                again = true;
+                if (!touched.count((k ? c.from : c.to).object)) { loose[k] = true; target[k] = nullptr; }   // the line was moved alone
+                continue;
+            }
+            auto o = old.find(a.object);
+            if (o == old.end()) continue;                     // added in this step, with its line
+            bool together = near(placeIn(*o->second, last), placeIn(*target[k], end));
+            Rect b0 = boundary(*o->second), b1 = boundary(*target[k]);
+            bool changed = !together || !near({b0.x, b0.y}, {b1.x, b1.y}) || !near({b0.width, b0.height}, {b1.width, b1.height});
+            if (changed && !(self && together)) again = true;
+        }
+        if (!again && !loose[0] && !loose[1]) continue;
+        Object n = *now;
+        auto& t = std::get<Segment>(n.shape);
+        if (loose[0] || loose[1]) {
+            auto k = std::make_shared<Connector>(c);
+            if (loose[0]) k->from = {};
+            if (loose[1]) k->to = {};
+            t.connector = std::move(k);
+        }
+        if (again) route(t, target[0].get(), target[1].get());
+        n.frame = pathBounds(segmentPath(t), {});
+        n.rotation = 0;
+        n.flipH = n.flipV = false;
+        replace(id, std::move(n));
+    }
 }
 
 bool Document::refresh(const std::function<bool(Object&)>& fn) {
@@ -319,7 +437,18 @@ bool Document::refresh(const std::function<bool(Object&)>& fn) {
         return fn(*n) ? n : nullptr;
     };
     bool any = false;
-    for (auto& o : state_.objects) if (auto n = visit(o)) { o = std::move(n); any = true; }
+    std::vector<Change> changed;
+    for (std::size_t i = 0; i < state_.objects.size(); ++i) if (auto n = visit(state_.objects[i])) {
+        Change c{};
+        c.kind = Change::change;
+        c.index = i;
+        c.before = std::move(state_.objects[i]);
+        c.after = n;
+        state_.objects[i] = std::move(n);
+        changed.push_back(std::move(c));
+        any = true;
+    }
+    settle(changed);                                         // open_ is null: outside undo, like the values
     if (any) { bool clean = saved_ == revision_; ++revision_; if (clean) saved_ = revision_; }
     return any;
 }

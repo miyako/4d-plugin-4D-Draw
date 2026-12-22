@@ -146,6 +146,7 @@ DR SET AREA OPTIONS($area; {language: "fr"; canvas: "adaptive"; expressions: "ne
 | `pictureScale` | Pixels per point in those PNG pictures, 1 to 8 | 2 |
 | `bitmapDpi` | Resolution of `DR Objects to bitmap`, 72 to 1200 | 300 |
 | `expressions` | `never`, `trusted`, `always`. See [Expressions](04-database.md#expressions-and-safety) | `trusted` |
+| `showData` | False shows a [live drawing](08-styles-connectors-data.md#live-data) without its data | true |
 | `undoLevels` | Steps the user can undo, 0 to 1000 | 100 |
 
 ## Processes and threads

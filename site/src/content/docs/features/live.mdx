@@ -1,0 +1,38 @@
+---
+title: Styles and live drawings
+description: "Ready-made styles, lines that stay attached, and drawings whose colours and texts come from your records."
+---
+
+import Figure from '../../../components/Figure.astro';
+
+## Drawings that show today's data
+
+Give a shape rules, hand over the records, and the plan shows which rooms are free. When a record changes, one line of code updates the drawing.
+
+<Figure name="lesson11_live" />
+
+```4d
+$area.showData("rooms"; ds.Rooms.all())
+```
+
+People can write rules without code, too.
+
+<Figure name="data" />
+
+## Six styles, six palettes
+
+Soft shadows, gradients and see-through fills, with text colours that stay readable. Print and PDF keep shapes and text as vectors.
+
+<Figure name="lesson11_styles" />
+
+The drawing shows each style before you choose it.
+
+<Figure name="styles" />
+
+## Lines that follow
+
+Drag from one box to another. The line stays attached when a box moves, and finds its way with right angles or curves.
+
+<Figure name="lesson11_connectors" />
+
+[Styles, connectors and live data in the manual](../../docs/manual/08-styles-connectors-data/)

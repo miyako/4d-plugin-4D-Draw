@@ -8,6 +8,7 @@
 property ref : Integer
 property offscreen : Boolean
 property errors : Collection
+property _style : Object
 
 Class constructor($ref : Integer)
 	This.errors:=[]
@@ -201,7 +202,99 @@ Function picture($picture : Picture; $x : Real; $y : Real) : cs.Shape
 		$id:=DR Get ID(This.ref; -1; DR Count(This.ref; -1))
 	End if 
 	DR SET ORIGIN(This.ref; $h; $v; 0)
-	return cs.Shape.new(This; $id)
+	return $id=0 ? cs.Shape.new(This; 0) : This._shape($id; "DR SET ORIGIN")
+	
+	// A line that stays attached to both objects when one of them moves. $from and $to are Shapes, or
+	// {x; y} for a free end. $options: {route; bend; endmarks; kind; from; to}. route is "straight",
+	// "elbow" or "curve"; bend 0 to 1; endmarks and kind as for .endmarks(); from and to are {port; gap}
+	// with port "auto", "top", "right", "bottom", "left" or "center" and gap in points.
+	//   $area.connect($order; $approve; {route: "elbow"; endmarks: "end"})
+Function connect($from : Object; $to : Object; $options : Object) : cs.Shape
+	var $a; $b; $o; $connector : Object
+	var $line : cs.Shape
+	var $errors : Integer
+	$o:=$options=Null ? {} : $options
+	$connector:={}
+	$a:=This._end($from; "from"; $o; $connector)
+	$b:=This._end($to; "to"; $o; $connector)
+	If ($a=Null) | ($b=Null)
+		This._fail(2; "Nothing to connect to."; "connect")
+		return cs.Shape.new(This; 0)
+	End if 
+	If ($o.route#Null)
+		$connector.route:=$o.route
+	End if 
+	If ($o.bend#Null)
+		$connector.bend:=$o.bend
+	End if 
+	$line:=This.line($a.x; $a.y; $b.x; $b.y)
+	If ($line.id#0)
+		$errors:=This.errors.length
+		$line.set({connector: $connector})
+		If (This.errors.length>$errors)
+			DR DELETE(This.ref; $line.id)
+			return cs.Shape.new(This; 0)
+		End if 
+		If ($o.endmarks#Null)
+			$line.endmarks($o.endmarks; $o.kind=Null ? "arrow" : $o.kind)
+		End if 
+	End if 
+	return $line
+	
+	// The style of objects drawn by these functions from now on, as for .style() of a Shape. "" goes
+	// back to the plain look. Objects that exist don't change.
+Function style($style : Variant; $palette : Text; $color : Integer) : cs.Area
+	If (Value type($style)=Is text) && ($style="")
+		This._style:=Null
+	Else 
+		This._style:={style: $style; palette: $palette; color: $color}
+	End if 
+	return This
+	
+	// MARK: - Data
+	
+	// Shows records in the objects that are linked to a source: see .link() and .rules() of a Shape.
+	// $rows: an entity selection, of which only the records and attributes that the drawing uses are
+	// read, or a collection of objects, whose key is the property $key, "ID" when omitted. Null removes
+	// the source's data. The drawing itself does not change.
+	//   $area.showData("rooms"; ds.Rooms.all())
+Function showData($source : Text; $rows : Variant; $key : Text) : cs.Area
+	var $data; $sent; $row; $used : Object
+	var $list; $keys : Collection
+	var $name; $primary : Text
+	var $number : Boolean
+	$data:={}
+	Case of 
+		: (Value type($rows)=Is null) | (Value type($rows)=Is undefined)
+			$data[$source]:=Null
+		: (Value type($rows)=Is collection)
+			$data[$source]:={key: $key="" ? "ID" : $key; rows: $rows}
+		: (Value type($rows)=Is object) && (OB Instance of($rows; 4D.EntitySelection))
+			$primary:=$rows.getDataClass().getInfo().primaryKey
+			$name:=$key="" ? $primary : $key
+			$number:=$rows.getDataClass()[$name].fieldType#Is alpha field
+			$used:=This._used($source)
+			$keys:=$number ? $used.keys.filter(Formula(Value type($1.value)#Is text)) : $used.keys.filter(Formula(Value type($1.value)=Is text))
+			$list:=[]
+			If ($keys.length>0)
+				$list:=$rows.query($name+" in :1"; $keys).toCollection($used.columns.push($name).distinct().join(","))
+				// Dates as rules compare them, whatever the database's settings
+				For each ($row; $list)
+					For each ($name; $row)
+						If (Value type($row[$name])=Is date)
+							$row[$name]:=$row[$name]=!00-00-00! ? "" : String($row[$name]; "yyyy-MM-dd")
+						End if 
+					End for each 
+				End for each 
+			End if 
+			$data[$source]:={key: $key="" ? $primary : $key; rows: $list}
+		Else 
+			This._fail(58; "Rows must be an entity selection or a collection."; "showData")
+			return This
+	End case 
+	DR SET DATA(This.ref; $data)
+	This._check("DR SET DATA")
+	return This
 	
 	// MARK: - Objects
 	
@@ -279,8 +372,96 @@ Function _fail($code : Integer; $message : Text; $command : Text)
 	This.errors.push({code: $code; message: $message; command: $command})
 	
 Function _shape($id : Integer; $command : Text) : cs.Shape
-	This._check($command)
-	return cs.Shape.new(This; $id)
+	var $shape : cs.Shape
+	$shape:=cs.Shape.new(This; $id)
+	If (This._check($command)) && (This._style#Null)
+		$shape.style(This._style.style; This._style.palette; This._style.color)
+	End if 
+	return $shape
+	
+	// Where a connector's end starts out, and its attachment. Null for something else.
+Function _end($to : Object; $end : Text; $options : Object; $connector : Object) : Object
+	var $bounds; $more : Object
+	Case of 
+		: ($to=Null)
+			return Null
+		: (OB Instance of($to; cs.Shape))
+			$bounds:=$to.exists ? $to.bounds : Null
+			If ($bounds=Null)
+				return Null
+			End if 
+			$more:=$options[$end]=Null ? {} : OB Copy($options[$end])
+			$more.object:=$to.id
+			$connector[$end]:=$more
+			return {x: ($bounds.left+$bounds.right)/2; y: ($bounds.top+$bounds.bottom)/2}
+		: ($to.x#Null) && ($to.y#Null)
+			return {x: $to.x; y: $to.y}
+	End case 
+	return Null
+	
+	// The keys and columns that the drawing uses of a source.
+Function _used($source : Text) : Object
+	var $used; $object : Object
+	var $id : Integer
+	$used:={keys: []; columns: []}
+	For each ($id; This._ids(-1))
+		$object:=DR Get object(This.ref; $id)
+		If (This._check("DR Get object"))
+			This._collect($object; False; $source; $used)
+		End if 
+	End for each 
+	$used.keys:=$used.keys.distinct()
+	$used.columns:=$used.columns.distinct()
+	return $used
+	
+	// $inherited: the nearest group around the object shows a row of the source.
+Function _collect($object : Object; $inherited : Boolean; $source : Text; $used : Object)
+	var $rule; $condition; $child : Object
+	If ($object.data#Null)
+		If ($object.data.source#Null) && (String($object.data.source)#"")
+			$inherited:=(Length($object.data.source)=Length($source)) && (Position($source; $object.data.source; *)=1)
+			If ($inherited)
+				$used.keys.push($object.data.key#Null ? $object.data.key : Num($object.refnum))
+			End if 
+		End if 
+		If ($inherited) && ($object.data.rules#Null)
+			For each ($rule; $object.data.rules)
+				If ($rule.field#Null)
+					$used.columns.push($rule.field)
+				End if 
+				If ($rule.when#Null)
+					For each ($condition; $rule.when)
+						$used.columns.push($condition.field)
+					End for each 
+				End if 
+				If ($rule.set="text") && ($rule.value#Null)
+					This._placeholders(String($rule.value); $used.columns)
+				End if 
+			End for each 
+		End if 
+	End if 
+	If ($object.children#Null)
+		For each ($child; $object.children)
+			This._collect($child; $inherited; $source; $used)
+		End for each 
+	End if 
+	
+	// The names in "{name}: {area;##0.0} m²".
+Function _placeholders($text : Text; $columns : Collection)
+	var $start; $end; $format : Integer
+	var $name : Text
+	$text:=Replace string($text; "{{"; "")
+	$start:=Position("{"; $text)
+	While ($start>0)
+		$end:=Position("}"; $text; $start)
+		If ($end=0)
+			return 
+		End if 
+		$name:=Substring($text; $start+1; $end-$start-1)
+		$format:=Position(";"; $name)
+		$columns.push($format=0 ? $name : Substring($name; 1; $format-1))
+		$start:=Position("{"; $text; $end)
+	End while 
 	
 Function _ids($scope : Integer) : Collection
 	var $ids : Collection

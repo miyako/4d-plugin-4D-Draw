@@ -88,6 +88,71 @@ Function font($name : Text; $size : Integer; $style : Variant; $color : Variant)
 	End if 
 	return This
 	
+	// A ready-made look: "classic", "flat", "card", "outline", "glass" or "blueprint". $palette:
+	// "ocean", "forest", "sunset", "berry", "slate" or "pastel", and $color 1 to 8 in it; without one
+	// the object keeps its color. Or your own style, an object with any of name, palette, color, corner,
+	// fill, line, shadow, picture and font; what doesn't fit the object is left out. A style sets
+	// attributes and is then forgotten.
+Function style($style : Variant; $palette : Text; $color : Integer) : cs.Shape
+	var $s : Object
+	If (Value type($style)=Is object) && ($style#Null)
+		If ($style.name#Null)
+			This.style(String($style.name); String($style.palette); Num($style.color))
+		End if 
+		If (This.data#Null)
+			This._custom(This.data; $style)
+		End if 
+		return This
+	End if 
+	$s:={name: String($style)}
+	If ($palette#"")
+		$s.palette:=$palette
+		$s.color:=$color=0 ? 1 : $color
+	End if 
+	return This.set({style: $s})
+	
+	// 0, see-through, to 1. Leave one out, or pass Null, to keep it.
+Function opacity($fill : Variant; $line : Variant) : cs.Shape
+	If (Value type($fill)=Is real) | (Value type($fill)=Is longint)
+		This.set({fill: {opacity: $fill}})
+	End if 
+	If (Value type($line)=Is real) | (Value type($line)=Is longint)
+		This.set({line: {opacity: $line}})
+	End if 
+	return This
+	
+	// Shows a row of a data source in the object, by its rules: the row with this key, or with the
+	// object's reference number as its key when $key is omitted. Members of a group use the row of the
+	// group unless they have their own. "" removes the link and the rules.
+	//   $shape.link("rooms"; $room.ID).rules([{set: "text"; value: "{name}"}])
+Function link($source : Text; $key : Variant) : cs.Shape
+	var $data : Object
+	If ($source="")
+		return This.set({data: Null})
+	End if 
+	$data:=This._data()
+	$data.source:=$source
+	If (Value type($key)=Is undefined) | (Value type($key)=Is null)
+		OB REMOVE($data; "key")
+	Else 
+		$data.key:=$key
+	End if 
+	return This.set({data: $data})
+	
+	// How the row changes the look: a collection of rules as in DR SET OBJECT. For each attribute the
+	// first rule that applies counts.
+Function rules($rules : Collection) : cs.Shape
+	var $data : Object
+	$data:=This._data()
+	$data.rules:=$rules=Null ? [] : $rules
+	return This.set({data: $data})
+	
+	// Any properties of DR SET OBJECT: shadows, gradients, dashes, picture adjustments and more.
+Function set($properties : Object) : cs.Shape
+	DR SET OBJECT(This.area.ref; This.id; $properties)
+	This.area._check("DR SET OBJECT")
+	return This
+	
 	// "left", "center" or "right".
 Function justify($value : Text) : cs.Shape
 	var $code : Integer
@@ -191,6 +256,56 @@ Function hide($hidden : Boolean) : cs.Shape
 Function delete()
 	DR DELETE(This.area.ref; This.id)
 	This.area._check("DR DELETE")
+	
+Function _data() : Object
+	var $object : Object
+	$object:=This.data
+	return ($object=Null) || ($object.data=Null) ? {} : $object.data
+	
+	// The parts of the user's own style that fit the object, or the members of a group.
+Function _custom($object : Object; $style : Object)
+	var $child; $more : Object
+	var $name : Text
+	If ($object.children#Null)
+		For each ($child; $object.children)
+			cs.Shape.new(This.area; $child.id)._custom($child; $style)
+		End for each 
+		return 
+	End if 
+	$more:={}
+	If ($style.corner#Null) && ($object.type="rectangle")
+		DR SET CORNER ROUNDING(This.area.ref; This.id; $style.corner)
+		This.area._check("DR SET CORNER ROUNDING")
+	End if 
+	If ($style.fill#Null) && ($object.fill#Null)
+		If ($style.fill.color#Null) | ($style.fill.pattern#Null)
+			This.fill($style.fill.color; Num($style.fill.pattern))
+		End if 
+		$more.fill:=OB Copy($style.fill)
+		OB REMOVE($more.fill; "color")
+		OB REMOVE($more.fill; "pattern")
+	End if 
+	If ($style.line#Null) && ($object.line#Null)
+		If ($style.line.color#Null) | ($style.line.width#Null) | ($style.line.pattern#Null)
+			This.stroke($style.line.color; Num($style.line.width); Num($style.line.pattern))
+		End if 
+		$more.line:=OB Copy($style.line)
+		For each ($name; ["color"; "width"; "pattern"])
+			OB REMOVE($more.line; $name)
+		End for each 
+	End if 
+	If ($style.picture#Null) && ($object.picture#Null)
+		$more.picture:=$style.picture
+	End if 
+	If ($style.font#Null) && ($object.text#Null)
+		This.font(String($style.font.name); Num($style.font.size); $style.font.style; $style.font.color)
+	End if 
+	If ($style.shadow#Null) && ($object.text=Null)
+		$more.shadow:=$style.shadow
+	End if 
+	If (Not(OB Is empty($more)))
+		This.set($more)
+	End if 
 	
 	// -1 to leave the color, -2 (with an error) for something that is not a color.
 Function _color($value : Variant) : Integer

@@ -8,3 +8,4 @@
 | `.rgb($color)` → Object | `{red; green; blue; hex}` of a color. |
 | `.font($name)` → Integer | The session's number for an installed font family, or -1. |
 | `.textStyle($value)` → Integer | A style sum from a number, a name or a collection of names: `"bold", "italic", "underline", "outline", "shadow", "plain"`. |
+| `.palette($name)` → Collection | The 8 colors of a palette, as `"#RRGGBB"`: 1 to 5 strong, 6 to 8 pale, except in `"pastel"`. Null for an unknown name. |

@@ -25,6 +25,8 @@ struct AreaOptions {
     std::int32_t bitmapDpi = 300, undoLevels = 100;
 };
 
+inline constexpr std::int32_t kToolCount = 10;            // 10: connector, since 1.1
+
 struct Area {
     std::mutex mutex;
     AreaId id = 0;
@@ -44,7 +46,7 @@ struct Area {
     struct Edit { ObjectId object = 0; std::int32_t first = 0, last = 0; };
     std::optional<Edit> edit;                             // UTF-16 offsets in the content; first == last is a caret
     std::optional<TextStyle> typing;                      // style of the next typed character at a caret
-    std::int32_t tool = 1;                                // tool code 1-9
+    std::int32_t tool = 1;                                // tool code 1 to kToolCount
     enum class Mode { select, reshape, rotate } mode = Mode::select;
     std::int32_t panel = 0;                               // menu code of a panel the editor must open
     std::string path, pathType;                           // the file behind Save

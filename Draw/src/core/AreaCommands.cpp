@@ -47,7 +47,7 @@ void doCommand(Ctx& c) {
     c.open();
     auto area = c.area;
     std::int32_t code = c.i(1);
-    require((code >= 1 && code <= 9) || menuName(code), Err::badCommand);
+    require((code >= 1 && code <= kToolCount) || menuName(code), Err::badCommand);
     c.unlock();
     check(runMenu(c.host, area, code));
 }
@@ -60,7 +60,7 @@ void eventFilter(Ctx& c) { c.open(); std::int32_t m = c.i(1); c.area->eventMask 
 void expertCommand(Ctx& c) {
     c.open();
     std::int32_t code = c.i(1);
-    require((code >= 1 && code <= 9) || menuName(code), Err::badCommand);
+    require((code >= 1 && code <= kToolCount) || menuName(code), Err::badCommand);
     std::int32_t off = choice(c, 2, 0, 1);
     auto& v = c.area->expertDisabled;
     v.erase(std::remove(v.begin(), v.end(), code), v.end());
@@ -402,6 +402,7 @@ void setAreaOptions(Ctx& c) {
     std::string text = c.json(1);
     require(!text.empty() && json::parse(text, v) && v.isObject(), Err::outOfRange);
     AreaOptions o = c.area->options;
+    bool showData = c.doc().state().showData;
     auto word = [](const json::Value& x, std::string& out, std::initializer_list<const char*> allowed) {
         require(x.isString() && std::any_of(allowed.begin(), allowed.end(), [&](const char* a) { return x.string() == a; }), Err::outOfRange);
         out = x.string();
@@ -416,8 +417,10 @@ void setAreaOptions(Ctx& c) {
         else if (k == "pictureScale") { require(x.isNumber() && x.number() >= 1 && x.number() <= 8, Err::outOfRange); o.pictureScale = x.number(); }
         else if (k == "bitmapDpi") whole(x, o.bitmapDpi, 72, 1200);
         else if (k == "undoLevels") whole(x, o.undoLevels, 0, 1000);
+        else if (k == "showData") { require(x.isBool(), Err::outOfRange); showData = x.boolean(); }
         else fail(Err::outOfRange, "Unknown area option: " + k);
     }
+    if (showData != c.doc().state().showData) c.doc().setLive(c.doc().state().live, showData);
     bool policy = o.expressions != c.area->options.expressions;
     c.area->options = o;
     c.doc().setUndoLevels(o.undoLevels);
@@ -436,6 +439,7 @@ void getAreaOptions(Ctx& c) {
     v.append("bitmapDpi", o.bitmapDpi);
     v.append("expressions", o.expressions);
     v.append("undoLevels", o.undoLevels);
+    v.append("showData", c.doc().state().showData);
     c.result({JsonText{v.dump()}});
 }
 

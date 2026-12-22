@@ -137,6 +137,7 @@ void EditorImpl::attributeRow(int c) {
         case 27: case 28: case kFrame: case kExpand: checkRow(c, name.c_str()); break;
         default: textRow(c, name.c_str()); break;
     }
+    if (ruled(c)) { ImGui::SameLine(); ImGui::TextDisabled("%s", t("panel.ruled").c_str()); }
 }
 
 // ---- attributes: the same rows serve Attributes, Specifications, Round Corners and Line Width --------------------
@@ -328,6 +329,7 @@ void EditorImpl::openPanel(std::int32_t code) {
                 f.choice[b] = on == 0 ? 0 : on == n ? 1 : -1;
             }
             break;
+        case 4023: case 4024: case 4025: loadPanel(); break;
         case 5006: f.choice[1] = f.choice[2] = 0; break;
         case 6010: f.text[1] = plain(s.width / unit); f.text[2] = plain(s.height / unit); break;
         case 6011:
@@ -382,6 +384,11 @@ bool EditorImpl::applyPanel() {
     switch (panel) {
         case 1001: calls.push_back([A](Host& h) { return runMenu(h, A, 1001); }); return true;
         case 3005: case 4015: case 4018: case 16006: return finish(applyAttributes());
+        case 4023: return finish(applyConnector());
+        case 4024: return applyData();
+        case 4025:
+            for (int k : {13, 14}) if (f.touched[k] && !f.text[k].empty() && !value(k, 0, 100)) return false;
+            return finish(commit("Style", -1));
         case 4017: {
             std::uint32_t on = 0, off = 0;
             for (const auto& [b, t] : f.touched) if (t) (f.choice[b] ? on : off) |= 1u << b;
@@ -491,10 +498,11 @@ void EditorImpl::drawPanel() {
     ImVec2 most{float(std::max(80.0, width - 16) * scale), float(std::max(60.0, height - 16) * scale)};
     double column = labelWidth(*this) + 8 + std::min(190.0, width * 0.42) + (panel == 4018 || panel == 3005 ? 74 : 34);
     bool wide = fields.shown.size() > 12 && 2 * column + 44 < width - 16;
-    double w0 = std::min(width - 16, (wide ? 2 * column + 20 : panel == 7014 ? std::max(column, 430.0) : panel == 5006 || panel == 1001 || panel == 4017 ? std::max(column, 300.0) : column) + 24);
+    double w0 = std::min(width - 16, (wide ? 2 * column + 20 : panel == 7014 ? std::max(column, 430.0) : panel == 4024 ? std::max(column, 480.0) : panel == 4025 ? std::max(column, 360.0) : panel == 5006 || panel == 1001 || panel == 4017 ? std::max(column, 300.0) : column) + 24);
     ImGui::SetNextWindowSizeConstraints({float(w0 * scale), 0}, {float(w0 * scale), most.y});
-    if (panelNew) { ImGui::SetNextWindowPos({float(width * scale / 2), float(height * scale / 2)}, ImGuiCond_Always, {0.5f, 0.5f}); ImGui::SetNextWindowFocus(); }
-    ImGui::GetBackgroundDrawList()->AddRectFilled({0, 0}, {float(width * scale), float(height * scale)}, IM_COL32(0, 0, 0, 40));
+    bool aside = panel == 4025;                                   // the drawing shows the style while it is chosen
+    if (panelNew) { ImGui::SetNextWindowPos({float(width * scale) * (aside ? 1.f : 0.5f), float(height * scale / 2)}, ImGuiCond_Always, {aside ? 1.f : 0.5f, 0.5f}); ImGui::SetNextWindowFocus(); }
+    if (!aside) ImGui::GetBackgroundDrawList()->AddRectFilled({0, 0}, {float(width * scale), float(height * scale)}, IM_COL32(0, 0, 0, 40));
     bool open = true, ok = false, cancel = false;
     ImGui::Begin((title() + "###panel").c_str(), &open, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
     // Kept inside the area while its size settles.
@@ -514,7 +522,7 @@ void EditorImpl::drawPanel() {
             ImGui::EndCombo();
         }
     };
-    if (panelNew && panel != 4017 && panel != 6012) ImGui::SetKeyboardFocusHere();
+    if (panelNew && panel != 4017 && panel != 6012 && panel != 4025) ImGui::SetKeyboardFocusHere();
     switch (panel) {
         case 1001: ImGui::PushTextWrapPos(float(std::min(320.0, width - 50) * scale)); ImGui::TextUnformatted(t("panel.new.text").c_str()); ImGui::PopTextWrapPos(); break;
         case 3005: case 4015: case 4018: case 16006:
@@ -543,6 +551,19 @@ void EditorImpl::drawPanel() {
             if (ImGui::Button(t("panel.none").c_str())) all(0);
             break;
         }
+        case 4023: {
+            std::vector<std::string> ports = words({"port.0", "port.1", "port.2", "port.3", "port.4", "port.5"});
+            if (f.choice[2] == 6 || f.choice[3] == 6) ports.push_back(t("port.6"));
+            comboRow(1, "panel.route", words({"route.0", "route.1", "route.2", "route.3"}));
+            comboRow(2, "panel.from", ports);
+            comboRow(3, "panel.to", ports);
+            textRow(4, "panel.gapFrom");
+            textRow(5, "panel.gapTo");
+            if (f.choice[1] == 2) textRow(6, "panel.bend");
+            break;
+        }
+        case 4024: ruleRows(); break;
+        case 4025: styleRows(); break;
         case 5006:
             comboRow(1, "panel.horizontal", words({"align.none", "align.left", "align.center", "align.right"}));
             comboRow(2, "panel.vertical", words({"align.none", "align.top", "align.middle", "align.bottom"}));
@@ -647,7 +668,7 @@ void EditorImpl::drawPanel() {
     panelNew = false;
     if (cancel || !open) panel = 0;
     else if (ok && applyPanel()) panel = 0;
-    if (!panel) { fields = {}; frames = std::max(frames, 2); ImGui::SetWindowFocus(nullptr); }
+    if (!panel) { preview.clear(); fields = {}; frames = std::max(frames, 2); ImGui::SetWindowFocus(nullptr); }
 }
 
 }  // namespace dr::ui

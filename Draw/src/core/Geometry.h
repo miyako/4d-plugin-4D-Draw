@@ -21,6 +21,10 @@ Path rectanglePath(const Rect&, double radius);
 Path ovalPath(const Rect&);
 Path wedgePath(const Rect&, double start, double length, bool curveOnly);
 Path polygonPath(const Polygon&, bool closeOpen);
+std::int32_t stopColor(const Fill&, const Stop&);          // a shade is mixed into the fill colour
+struct GradientLine { Point from, to; };
+GradientLine gradientLine(const Gradient&, const Rect& bounds);   // touches the corners
+Path segmentPath(const Segment&);                           // with the route of a connector
 Path outlinePath(const Object&);                                // unrotated, flips applied; groups: empty
 Matrix placement(const Object&);                            // the object's own rotation
 Rect pathBounds(const Path&, const Matrix&);

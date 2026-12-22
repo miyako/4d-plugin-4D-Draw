@@ -20,7 +20,10 @@ struct SceneItem {
     Rect box;                                     // text frame or image destination
     std::shared_ptr<const Bytes> image;
     std::string mime;
-    bool clipToBox = false;
+    bool clipToBox = false;                       // box also clips a path: the filled part of a level
+    std::shared_ptr<const Shadow> shadow;         // this item is only the shadow of its path, text or box
+    bool outside = false;                         // the shadow is left out under the object, which is see-through
+    std::shared_ptr<const Adjust> adjust;         // image
 };
 struct Scene { Rect area; std::vector<SceneItem> items; };
 
@@ -38,6 +41,6 @@ public:
 };
 
 enum class Layer { all, foreground, background };
-Scene buildScene(const Snapshot&, TextEngine&, Layer = Layer::all, const std::vector<ObjectId>& only = {});
+Scene buildScene(const Snapshot&, TextEngine&, Layer = Layer::all, const std::vector<ObjectId>& only = {}, const Snapshot* whole = nullptr);  // whole: where connectors look for their objects, when s is a part
 
 }  // namespace dr

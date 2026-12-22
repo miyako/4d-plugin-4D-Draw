@@ -2,6 +2,7 @@
 #include "Internal.h"
 #include <algorithm>
 #include <cmath>
+#include <unordered_map>
 #include <unordered_set>
 
 namespace dr::detail {
@@ -46,7 +47,10 @@ Rect inkBounds(const Object& o) {
     double grow = 0;
     if (const Line* l = lineOf(o)) if (l->pattern != 1) grow = std::max(l->width, 0.25) / 2;
     if (auto* s = std::get_if<Segment>(&o.shape)) if (s->endmarks.at != EndmarkAt::none) grow = std::max(grow, std::max(6.0, s->line.width * 4) / 2 + s->line.width / 2);
-    return {b.x - grow, b.y - grow, b.width + 2 * grow, b.height + 2 * grow};
+    Rect r{b.x - grow, b.y - grow, b.width + 2 * grow, b.height + 2 * grow};
+    if (!o.shadow || o.shadow->opacity <= 0) return r;
+    double soft = o.shadow->blur * 1.5;
+    return unite(r, {r.x + o.shadow->dx - soft, r.y + o.shadow->dy - soft, r.width + 2 * soft, r.height + 2 * soft});
 }
 Rect unionBounds(const Document& d, const Ids& ids) {
     Rect r;
@@ -55,10 +59,30 @@ Rect unionBounds(const Document& d, const Ids& ids) {
     return r;
 }
 
-static ObjectPtr renumbered(const ObjectPtr& o, Document& d) {
+using NewIds = std::unordered_map<ObjectId, ObjectId>;
+static ObjectPtr renumbered(const ObjectPtr& o, Document& d, NewIds& ids) {
     auto n = std::make_shared<Object>(*o);
-    if (auto* g = std::get_if<Group>(&n->shape)) for (auto& c : g->children) c = renumbered(c, d);
-    n->id = d.newId();
+    if (auto* g = std::get_if<Group>(&n->shape)) for (auto& c : g->children) c = renumbered(c, d, ids);
+    ids[o->id] = n->id = d.newId();
+    return n;
+}
+// Attachments of copied connectors: to the copy of their object, or none when it was not copied.
+static ObjectPtr reattached(const ObjectPtr& o, const std::function<ObjectId(ObjectId)>& to) {
+    if (auto* g = std::get_if<Group>(&o->shape)) {
+        std::shared_ptr<Object> n;
+        for (std::size_t i = 0; i < g->children.size(); ++i)
+            if (auto c = reattached(g->children[i], to); c != g->children[i]) {
+                if (!n) n = std::make_shared<Object>(*o);
+                std::get<Group>(n->shape).children[i] = std::move(c);
+            }
+        return n ? n : o;
+    }
+    auto* s = std::get_if<Segment>(&o->shape);
+    if (!s || !s->connector) return o;
+    auto k = std::make_shared<Connector>(*s->connector);
+    for (Attachment* a : {&k->from, &k->to}) if (a->object && !(a->object = to(a->object))) *a = {};
+    auto n = std::make_shared<Object>(*o);
+    std::get<Segment>(n->shape).connector = std::move(k);
     return n;
 }
 static void trust(Object& o) {
@@ -74,8 +98,11 @@ Ids append(Document& d, const Snapshot& from, double dx, double dy, bool trusted
     require(total <= kMaxObjects, Err::tooManyObjects);
     for (const auto& [key, r] : from.resources) d.addResource(r);
     Ids ids;
-    for (const auto& o : from.objects) {
-        auto n = std::make_shared<Object>(*renumbered(o, d));
+    NewIds renamed;
+    std::vector<ObjectPtr> copies;
+    for (const auto& o : from.objects) copies.push_back(renumbered(o, d, renamed));
+    for (const auto& o : copies) {
+        auto n = std::make_shared<Object>(*reattached(o, [&](ObjectId id) { auto it = renamed.find(id); return it == renamed.end() ? 0 : it->second; }));
         if (dx != 0 || dy != 0) translate(*n, dx, dy);
         if (trusted) trust(*n);
         ids.push_back(n->id);
@@ -87,6 +114,10 @@ Snapshot subset(const Document& d, const Ids& ids) {
     Snapshot s = d.state();
     s.objects.clear();
     for (ObjectId id : ids) if (auto o = d.find(id)) s.objects.push_back(o);
+    std::unordered_set<ObjectId> inside;
+    std::function<void(const Object&)> visit = [&](const Object& o) { inside.insert(o.id); if (auto* g = std::get_if<Group>(&o.shape)) for (const auto& c : g->children) visit(*c); };
+    for (const auto& o : s.objects) visit(*o);
+    for (auto& o : s.objects) o = reattached(o, [&](ObjectId id) { return inside.count(id) ? id : 0; });
     return s;
 }
 ObjectId addPicture(Document& d, Resource r, Point at) {
@@ -262,6 +293,14 @@ void changeText(Document& d, const Ids& ids, const Area::Edit* edit, std::option
 // ---- text editing ------------------------------------------------------------------------------
 
 Displayed shown(const Document& d, const Text& t) { return display(t, d.state().settings.showValues); }
+std::u16string visibleText(const Document& d, const Object& o) {
+    auto* t = std::get_if<Text>(&o.shape);
+    if (!t) return {};
+    if (d.state().data() && o.data) if (ObjectId top = d.topLevel(o.id))
+        if (auto l = lookIn(d.state().data(), *d.find(top), o.id)) return shown(d, std::get<Text>(l->object.shape)).text.content;
+    return shown(d, *t).text.content;
+}
+bool visible(const Document& d, const Object& o) { return !o.hidden && !shownHidden(d.state().data(), o); }
 void clusterRange(const Displayed& s, const Text& t, std::int32_t& first, std::int32_t& last) {
     TextEngine& e = services().text();
     std::int32_t n = std::int32_t(t.content.size());

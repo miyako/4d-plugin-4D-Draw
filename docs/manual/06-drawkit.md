@@ -51,6 +51,9 @@ $group.name("Skyline").lock(["deletion"]; True)
 | `.polygon($points; $closed)` → cs.Draw.Shape | `$points`: [`{x; y}`], or [`{x; y; c1; c2}`] where c1 and c2, also `{x; y}`, are the control points of the curve that ends at the point. |
 | `.text($text; $x; $y; $width; $height)` → cs.Draw.Shape | Without a height the frame follows the text; without a width it is as wide as the text. |
 | `.picture($picture; $x; $y)` → cs.Draw.Shape | The picture at its own size, with its top left at the point. |
+| `.connect($from; $to; $options)` → cs.Draw.Shape | A line that stays attached to both objects when one of them moves. `$from` and `$to` are Shapes, or `{x; y}` for a free end. `$options`: `{route; bend; endmarks; kind; from; to}`. route is `"straight", "elbow"` or `"curve"`; bend 0 to 1; endmarks and kind as for .endmarks(); from and to are `{port; gap}` with port `"auto", "top", "right", "bottom", "left"` or `"center"` and gap in points. `$area.connect($order; $approve; {route: "elbow"; endmarks: "end"})` |
+| `.style($style; $palette; $color)` → cs.Draw.Area | The style of objects drawn by these functions from now on, as for .style() of a Shape. `""` goes back to the plain look. Objects that exist don't change. |
+| `.showData($source; $rows; $key)` → cs.Draw.Area | Shows records in the objects that are linked to a source: see .link() and .rules() of a Shape. `$rows`: an entity selection, of which only the records and attributes that the drawing uses are read, or a collection of objects, whose key is the property `$key`, `"ID"` when omitted. Null removes the source's data. The drawing itself does not change. `$area.showData("rooms"; ds.Rooms.all()`) |
 | `.shape($id)` → cs.Draw.Shape | Null if it does not exist. |
 | `.named($name)` → cs.Draw.Selection | The objects with a name, back to front. |
 | `.all()` → cs.Draw.Selection | Every object, back to front. |
@@ -86,6 +89,11 @@ One object. The drawing functions return it, and so do `.shape($id)` and `.at($i
 | `.fill($color; $pattern)` → cs.Draw.Shape | The fill, or a text's color. A color alone also makes a `"none"` or white fill solid (pattern 3). |
 | `.stroke($color; $width; $pattern)` → cs.Draw.Shape | The line: a color, a width in points, a pattern. |
 | `.font($name; $size; $style; $color)` → cs.Draw.Shape | `$style`: `"bold"`, [`"bold"`; `"italic"`] or a style sum. `""` and 0 change nothing. |
+| `.style($style; $palette; $color)` → cs.Draw.Shape | A ready-made look: `"classic", "flat", "card", "outline", "glass"` or `"blueprint"`. `$palette`: `"ocean", "forest", "sunset", "berry", "slate"` or `"pastel"`, and `$color` 1 to 8 in it; without one the object keeps its color. Or your own style, an object with any of name, palette, color, corner, fill, line, shadow, picture and font; what doesn't fit the object is left out. A style sets attributes and is then forgotten. |
+| `.opacity($fill; $line)` → cs.Draw.Shape | 0, see-through, to 1. Leave one out, or pass Null, to keep it. |
+| `.link($source; $key)` → cs.Draw.Shape | Shows a row of a data source in the object, by its rules: the row with this key, or with the object's reference number as its key when `$key` is omitted. Members of a group use the row of the group unless they have their own. `""` removes the link and the rules. `$shape.link("rooms"; $room.ID)`.rules([`{set: "text"; value: "{name}`"}]) |
+| `.rules($rules)` → cs.Draw.Shape | How the row changes the look: a collection of rules as in DR SET OBJECT. For each attribute the first rule that applies counts. |
+| `.set($properties)` → cs.Draw.Shape | Any properties of DR SET OBJECT: shadows, gradients, dashes, picture adjustments and more. |
 | `.justify($value)` → cs.Draw.Shape | `"left", "center"` or `"right"`. |
 | `.endmarks($at; $kind)` → cs.Draw.Shape | `$at`: `"none", "start", "end", "both"`. `$kind`: `"arrow"` or `"bar"`; `""` leaves it. |
 | `.name($name)` → cs.Draw.Shape | Names it. |
@@ -141,7 +149,7 @@ Several objects, from `.all()`, `.named()`, `.selected()` or `.where()`. It is y
 | `.group()` → cs.Draw.Shape | Makes one group and returns it. |
 | `.align($horizontal; $vertical)` → cs.Draw.Selection | `"left", "center", "right"` and `"top", "middle", "bottom"`; `""` leaves that direction. |
 
-These do to every member what they do to a shape: `toFront`, `toBack`, `fill`, `stroke`, `font`, `justify`, `endmarks`, `name`, `refnum`, `moveTo`, `moveBy`, `resize`, `rotate`, `lock`, `hide`, `delete`.
+These do to every member what they do to a shape: `toFront`, `toBack`, `fill`, `stroke`, `font`, `style`, `opacity`, `link`, `rules`, `set`, `justify`, `endmarks`, `name`, `refnum`, `moveTo`, `moveBy`, `resize`, `rotate`, `lock`, `hide`, `delete`.
 <!-- END drawkit -->
 
 ![Steps found by name](images/lesson5_named.png)
@@ -186,6 +194,7 @@ A shared object, `cs.Draw.Style.me`, that turns names into the numbers the comma
 | `.rgb($color)` → Object | `{red; green; blue; hex}` of a color. |
 | `.font($name)` → Integer | The session's number for an installed font family, or -1. |
 | `.textStyle($value)` → Integer | A style sum from a number, a name or a collection of names: `"bold", "italic", "underline", "outline", "shadow", "plain"`. |
+| `.palette($name)` → Collection | The 8 colors of a palette, as `"#RRGGBB"`: 1 to 5 strong, 6 to 8 pale, except in `"pastel"`. Null for an unknown name. |
 <!-- END drawkit -->
 
 ## cs.Draw.Window

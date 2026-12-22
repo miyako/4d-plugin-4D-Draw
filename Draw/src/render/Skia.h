@@ -33,6 +33,8 @@ std::vector<TextPiece> textPieces(const Text&, double width, bool outlines);
 
 sk_sp<SkImage> image(const std::shared_ptr<const Bytes>&);    // cached; null for SVG and bad data
 bool drawSvg(SkCanvas&, const std::shared_ptr<const Bytes>&, const Rect& box);
+std::shared_ptr<const Bytes> adjusted(const SceneItem&);      // PNG of an image with its adjustments
+Rect adjustedBox(const SceneItem&);                           // where it goes: larger than the image when blurred
 SkPath skPath(const std::vector<PathVerb>&);
 SkMatrix skMatrix(const Matrix&);
 

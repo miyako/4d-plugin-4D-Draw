@@ -203,6 +203,9 @@ For `DR DO COMMAND`, `DR MENU STATUS`, `DR EXPERT COMMAND` and `DR ON MENU`.
 | Object | Attributes | 4018 |
 | Object | Hide | 4020 |
 | Object | Show All | 4021 |
+| Object | Connector | 4023 |
+| Object | Data | 4024 |
+| Object | Styles | 4025 |
 | Arrange | Bring to Front | 5001 |
 | Arrange | Send to Back | 5002 |
 | Arrange | Move Forward | 5003 |
@@ -237,6 +240,7 @@ For `DR DO COMMAND`, `DR MENU STATUS`, `DR EXPERT COMMAND` and `DR ON MENU`.
 | Database | Unreference | 7004 |
 | Database | Show Values/Show References | 7006 |
 | Database | Binding | 7014 |
+| Database | Show Data | 7016 |
 | Tools | Pointer | 1 |
 | Tools | Text | 2 |
 | Tools | Line | 3 |

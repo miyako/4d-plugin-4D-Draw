@@ -130,7 +130,7 @@ std::optional<Value> attribute(const Document& d, const Object& o, int c, const 
         case 20: return style([](const TextStyle& x) { return Value{x.size}; });
         case 21: return style([](const TextStyle& x) { return Value{x.style}; });
         case 22: if (t) return Value{std::int32_t(t->justify)}; return {};
-        case 23: if (t) return Value{hostText(shown(d, *t).text.content)}; return {};
+        case 23: if (t) return Value{hostText(visibleText(d, o))}; return {};
         case 24: if (auto* r = std::get_if<Rectangle>(&o.shape)) return Value{r->cornerRadius * k}; return {};
         case 25: return Value{surface(o) * k * k};
         case 26: return Value{perimeter(o) * k};
@@ -460,7 +460,7 @@ void getText(Ctx& c) {
     }
     if (scope > 0) c.result({std::string("*****")});
     Object o = first<Text>(c, scope);
-    c.result({hostText(shown(c.doc(), std::get<Text>(o.shape)).text.content)});
+    c.result({hostText(visibleText(c.doc(), o))});
 }
 void getTextAttributes(Ctx& c) {
     c.undefinedOutputs();

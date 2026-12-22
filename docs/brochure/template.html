@@ -29,7 +29,7 @@
     </div>
     <p class="lead" style="margin-top: 6mm">{{ov_lead}}</p>
     <div class="stats">
-      <div class="stat"><b>148</b><span>{{stat_commands}}</span></div>
+      <div class="stat"><b>150</b><span>{{stat_commands}}</span></div>
       <div class="stat"><b>9</b><span>{{stat_objects}}</span></div>
       <div class="stat"><b>36</b><span>{{stat_patterns}}</span></div>
       <div class="stat"><b>5</b><span>{{stat_languages}}</span></div>
@@ -88,6 +88,36 @@
 
 <section class="page">
   <div class="inner">
+    <div class="eyebrow">{{live_eyebrow}}</div>
+    <h2>{{live_title}}</h2>
+    <div class="two" style="margin-top: 6mm">
+      <div>
+        <figure><div class="shot shadow" style="padding: 3mm"><img src="../../site/public/gallery/lesson11_live.png" alt=""></div><figcaption>{{live_cap}}</figcaption></figure>
+      </div>
+      <div>
+        <h3>{{live_h}}</h3><p>{{live}}</p>
+<pre class="code">$room.rules([{set: <span class="s">"fill.color"</span>; \
+  when: [{field: <span class="s">"free"</span>; op: <span class="s">">"</span>; value: 0}]; \
+  value: <span class="s">"#A7DDB5"</span>}])
+
+$area.showData(<span class="s">"rooms"</span>; <span class="k">ds</span>.Rooms.all())</pre>
+      </div>
+    </div>
+    <div class="two" style="margin-top: 7mm">
+      <div><h3>{{style_h}}</h3><p>{{style}}</p></div>
+      <div><h3>{{conn_h}}</h3><p>{{conn}}</p></div>
+    </div>
+    <div class="two">
+      <div class="shot shadow" style="padding: 3mm; height: 52mm; display: flex; align-items: center; justify-content: center; background: #fff"><img style="width: auto; max-width: 100%; max-height: 100%" src="../../site/public/gallery/lesson11_styles.png" alt=""></div>
+      <div class="shot shadow" style="padding: 3mm; height: 52mm; display: flex; align-items: center; justify-content: center; background: #fff"><img style="width: auto; max-width: 100%; max-height: 100%" src="../../site/public/gallery/lesson11_connectors.png" alt=""></div>
+    </div>
+    <div class="shot shadow" style="margin-top: 7mm; height: 84mm; overflow: hidden"><img style="width: 100%" src="images/product/{{lang}}/styles.png" alt=""></div>
+  </div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <div class="inner">
     <div class="banner strong" style="height: 52mm">
       <img src="images/art/curves.png" alt="">
       <div class="over"><div class="eyebrow">{{data_eyebrow}}</div><h2>{{data_title}}</h2></div>
@@ -122,7 +152,7 @@ $area.save(<span class="k">File</span>(<span class="s">"/DATA/plan.pdf"</span>))
       </div>
     </div>
   </div>
-  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>5</span></div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>6</span></div>
 </section>
 
 <section class="page">
@@ -161,7 +191,7 @@ $area.close()</pre>
       </table>
     </div>
   </div>
-  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>6</span></div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}}</span><span>7</span></div>
 </section>
 
 <section class="page back">
@@ -180,7 +210,7 @@ $area.close()</pre>
     </div>
     <p class="fine">{{fine}}</p>
   </div>
-  <div class="folio"><span><b>4D Draw</b> · {{version}} · {{date}}</span><span>7</span></div>
+  <div class="folio"><span><b>4D Draw</b> · {{version}} · {{date}}</span><span>8</span></div>
 </section>
 </body>
 </html>

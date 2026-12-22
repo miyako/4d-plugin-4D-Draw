@@ -1,5 +1,6 @@
 // The editor: input and interaction. Every edit goes through the core.
 #include "EditorImpl.h"
+#include "../core/Route.h"
 #include "imgui.h"
 #include "ImGuiSkia.h"
 #include <algorithm>
@@ -81,7 +82,7 @@ void EditorImpl::layoutChrome() {
         if (shows(5)) { menuBar = {0, 0, width, 23}; y = 23; }
         if (shows(4)) { status = {0, b - 20, width, 20}; b -= 20; }
         if (shows(6)) {
-            int perColumn = std::max(1, int((b - y - 4) / 28)), columns = (9 + perColumn - 1) / perColumn;
+            int perColumn = std::max(1, int((b - y - 4) / 28)), columns = (kToolCount + perColumn - 1) / perColumn;
             tools = {0, y, columns * 28.0 + 4, b - y};
             x = tools.width;
         }
@@ -112,7 +113,7 @@ void EditorImpl::say(Err e) {
     frames = std::max(frames, 1);
 }
 void EditorImpl::queue(std::int32_t code) {
-    if (code != kRedo && !(code >= 1 && code <= 9) && !available(code)) return;
+    if (code != kRedo && !(code >= 1 && code <= kToolCount) && !available(code)) return;
     const Document& d = area->document;
     if (code == 1001 && d.modified() && d.state().settings.preferences.confirm && !d.state().objects.empty()) { openPanel(1001); return; }
     if (code == 2001 || code == kRedo) endText();
@@ -133,8 +134,62 @@ void EditorImpl::select(Ids ids) {
 ObjectPtr EditorImpl::hit(Point p, bool background) const {
     const auto& v = area->document.state().objects;
     double tolerance = 3 / k();
-    for (std::size_t i = v.size(); i-- > 0;) if (!v[i]->hidden && (background || !v[i]->background) && hitTest(*v[i], p, tolerance)) return v[i];
+    for (std::size_t i = v.size(); i-- > 0;) if ((background || !v[i]->background) && hitTest(*v[i], p, tolerance) && visible(area->document, *v[i])) return v[i];
     return nullptr;
+}
+EditorImpl::Port EditorImpl::portAt(Point p, ObjectId except) const {
+    const auto& v = area->document.state().objects;
+    double near = 9 / k();
+    Port best;
+    double least = near;
+    // A label usually lies on the box that is meant: texts come second.
+    for (bool texts : {false, true}) for (std::size_t i = v.size(); i-- > 0;) {
+        const Object& o = *v[i];
+        if ((o.type == ObjectType::text) != texts) continue;
+        auto* s = std::get_if<Segment>(&o.shape);
+        if (o.id == except || (s && s->connector)) continue;
+        Rect b = boundary(o);
+        if (p.x < b.x - near || p.y < b.y - near || p.x > b.right() + near || p.y > b.bottom() + near || !visible(area->document, o)) continue;
+        auto ports = portPoints(o);
+        for (std::size_t n = 0; n < ports.size(); ++n) if (double r = std::hypot(ports[n].x - p.x, ports[n].y - p.y); r < least) { least = r; best.object = v[i]; best.at.object = o.id; best.at.port = Attachment::Port(n + 1); }
+        if (!best.object && (hitTest(o, p, 3 / k()) || (p.x >= b.x && p.y >= b.y && p.x <= b.right() && p.y <= b.bottom()))) { best.object = v[i]; best.at.object = o.id; best.at.port = Attachment::Port::automatic; return best; }
+        if (best.object) return best;
+    }
+    return best;
+}
+// Sets the position of the middle part of an elbow to the nearest one possible.
+void EditorImpl::bend(Object& o, Point p) const {
+    auto& s = std::get<Segment>(o.shape);
+    const Document& d = area->document;
+    ObjectPtr a = s.connector->from.object ? d.find(s.connector->from.object) : nullptr, b = s.connector->to.object ? d.find(s.connector->to.object) : nullptr;
+    Segment best = s;
+    double least = 1e18;
+    for (int i = 0; i <= 50; ++i) {
+        Segment t = s;
+        auto c = std::make_shared<Connector>(*s.connector);
+        c->bend = i / 50.0;
+        t.connector = std::move(c);
+        route(t, a.get(), b.get());
+        const auto& q = t.connector->points;
+        if (q.size() < 4) continue;
+        std::size_t m = q.size() / 2;
+        double r = std::fabs(q[m].x - q[m - 1].x) < 1e-6 ? std::fabs(p.x - q[m].x) : std::fabs(p.y - q[m].y);
+        if (r < least - 1e-9) { least = r; best = t; }
+    }
+    s = best;
+    o.frame = pathBounds(segmentPath(s), {});
+}
+// The drag as a transaction on a copy: connectors move as they will when it ends.
+void EditorImpl::follow() {
+    following.clear();
+    const Snapshot& now = area->document.state();
+    if (preview.empty()) return;
+    Document copy;
+    copy.load(now);
+    std::vector<ObjectPtr> before = copy.state().objects;
+    copy.transact("", [&](Document& t) { for (const auto& [id, o] : preview) t.replace(id, o); return Err::ok; });
+    const auto& after = copy.state().objects;
+    for (std::size_t i = 0; i < after.size() && i < before.size(); ++i) if (after[i] != before[i] && !preview.count(after[i]->id)) following[after[i]->id] = after[i];
 }
 std::vector<Point> EditorImpl::handles(const Object& o) const {
     std::vector<Point> v;
@@ -151,7 +206,15 @@ std::vector<Point> EditorImpl::handles(const Object& o) const {
             return v;
         }
     }
-    if (area->mode != Area::Mode::rotate) if (auto* s = std::get_if<Segment>(&o.shape)) return {dr::apply(m, s->from), dr::apply(m, s->to)};
+    if (auto* s = std::get_if<Segment>(&o.shape); s && (area->mode != Area::Mode::rotate || s->connector)) {
+        v = {dr::apply(m, s->from), dr::apply(m, s->to)};
+        if (s->connector && s->connector->route == Connector::Route::elbow && s->connector->points.size() >= 4) {      // the middle part
+            const auto& q = s->connector->points;
+            std::size_t n = q.size() / 2;
+            v.push_back({(q[n - 1].x + q[n].x) / 2, (q[n - 1].y + q[n].y) / 2});
+        }
+        return v;
+    }
     Rect f = o.frame;
     double x[] = {f.x, f.center().x, f.right()}, y[] = {f.y, f.center().y, f.bottom()};
     static const int at[8][2] = {{0, 0}, {1, 0}, {2, 0}, {2, 1}, {2, 2}, {1, 2}, {0, 2}, {0, 1}};
@@ -194,6 +257,7 @@ Rect EditorImpl::resized(const Object& o, int h, Point p, bool proportional) con
 Err EditorImpl::commit(const char* label, int lock) {
     if (preview.empty()) return Err::ok;
     auto p = std::exchange(preview, {});
+    following.clear();
     Document& d = area->document;
     return d.transact(label, [&](Document& t) {
         bool any = false;
@@ -239,7 +303,7 @@ bool EditorImpl::handleInput(const Input& e) {
             if (drag == Drag::none) {
                 lastView = e.at;
                 if (overlay || inside(menuBar, e.at) || button()) cursorName = "arrow"; else hover(e.at);
-                if (shows(1) || (shows(4) && area->document.selection().empty())) frames = std::max(frames, 1);
+                if (area->tool == kToolCount || shows(1) || (shows(4) && area->document.selection().empty())) frames = std::max(frames, 1);
             } else if (drag != Drag::chrome) mouseMove(e);
             if (!points.empty()) frames = std::max(frames, 1);
             break;
@@ -341,6 +405,7 @@ void EditorImpl::hover(Point v) {
 void EditorImpl::cancelDrag() {
     if (drag == Drag::chrome || drag == Drag::none) return;
     preview.clear();
+    following.clear();
     ghost.reset();
     if (drag == Drag::freehand) points.clear();
     drag = Drag::none;
@@ -355,7 +420,7 @@ void EditorImpl::mouseDown(const Input& e) {
     if (inside(tools, e.at)) {
         int perColumn = std::max(1, int((tools.height - 4) / 28)), i = int((e.at.x - tools.x - 2) / 28) * perColumn + int((e.at.y - tools.y - 2) / 28);
         drag = Drag::chrome;
-        if (i < 0 || i > 8 || !available(i + 1)) return;
+        if (i < 0 || i >= kToolCount || !available(i + 1)) return;
         toolKept = e.clicks >= 2;
         endText();
         points.clear();
@@ -419,6 +484,7 @@ void EditorImpl::mouseDown(const Input& e) {
         return;
     }
     endText();
+    if (tool == kToolCount) { drag = Drag::create; return; }
     if (tool >= 3 && tool <= 7) { start = last = snap(start); drag = Drag::create; return; }
 
     // The pointer.
@@ -521,6 +587,25 @@ void EditorImpl::updateDrag(Point v) {
         default: break;
     }
     if (!moved) return;
+    if (drag == Drag::create && area->tool == kToolCount) {
+        Port from = portAt(start), to = portAt(last, from.at.object);
+        Object o;
+        o.type = ObjectType::line;
+        Segment g{{}, from.object ? start : snap(start), to.object ? last : snap(last), {}};
+        auto c = std::make_shared<Connector>();
+        c->route = connectorRoute;
+        c->from = from.at;
+        c->to = to.at;
+        g.connector = std::move(c);
+        route(g, from.object.get(), to.object.get());
+        o.shape = std::move(g);
+        applyDefaults(s.defaults, o);
+        auto& n = std::get<Segment>(o.shape);
+        if (n.endmarks.at == EndmarkAt::none) n.endmarks = {EndmarkKind::arrow, EndmarkAt::end};
+        o.frame = pathBounds(segmentPath(n), {});
+        ghost = std::move(o);
+        return;
+    }
     if (drag == Drag::create) {
         Point a = start, b = snap(last);
         if (area->tool == 3) { if (modifiers & shift) b = diagonal(a, b); }
@@ -562,13 +647,32 @@ void EditorImpl::updateDrag(Point v) {
         if (dy != 0) dy = p.y - u.y;
         for (ObjectId id : d.selection()) { if (locked(d, id, 7)) continue; Object o = object(d, id); translate(o, dx, dy); preview[id] = std::move(o); }
         spare = preview.empty();
+        follow();
         return;
     }
     ObjectPtr p = d.find(target);
     if (!p) { cancelDrag(); return; }
     Object o = *p;
     if (drag == Drag::resize) {
-        if (auto* g = std::get_if<Segment>(&o.shape)) {
+        if (auto* g = std::get_if<Segment>(&o.shape); g && g->connector) {
+            if (handle == 2) bend(o, last);
+            else {
+                auto c = std::make_shared<Connector>(*g->connector);
+                ObjectId other = (handle ? c->from : c->to).object;
+                Port at = portAt(last, other);
+                at.at.gap = (handle ? c->to : c->from).gap;
+                if (!at.object) at.at = {};
+                (handle ? c->to : c->from) = at.at;
+                (handle ? g->to : g->from) = at.object ? last : snap(last);
+                g->connector = std::move(c);
+                ObjectPtr far = other ? d.find(other) : nullptr;
+                route(*g, handle ? far.get() : at.object.get(), handle ? at.object.get() : far.get());
+                o.frame = pathBounds(segmentPath(*g), {});
+            }
+            auto c = std::make_shared<Connector>(*g->connector);
+            c->stale = true;                                    // the commit routes it again and keeps what it is attached to
+            g->connector = std::move(c);
+        } else if (g) {
             Matrix m = invert(placement(o));
             Point q = snap(last), a = g->from, b = g->to, fixed = dr::apply(placement(o), handle ? a : b);
             if (modifiers & shift) q = diagonal(fixed, q);
@@ -610,6 +714,7 @@ void EditorImpl::updateDrag(Point v) {
         if (a.length > 359) a.length = 359;
     }
     preview[target] = std::move(o);
+    follow();
 }
 void EditorImpl::createObject(Object o) {
     Document& d = area->document;
@@ -686,6 +791,10 @@ void EditorImpl::mouseUp(const Input& e) {
                 typingLabel = label;
                 newText = true;
                 if (!toolKept) area->tool = 1;
+            } else if (ghost && area->tool == kToolCount) {
+                Object o = std::move(*ghost);
+                ghost.reset();
+                if (moved) createObject(std::move(o));
             } else if (ghost && (ghost->frame.width > 0 || ghost->frame.height > 0)) {
                 Object o = std::move(*ghost);
                 ghost.reset();
@@ -715,12 +824,12 @@ void EditorImpl::mouseUp(const Input& e) {
                 Object line;                                    // every object the line crosses
                 int steps = std::max(2, int(std::hypot(last.x - start.x, last.y - start.y) * k()));
                 for (const auto& o : d.state().objects) {
-                    if (o->background || o->hidden) continue;
+                    if (o->background || !visible(d, *o)) continue;
                     for (int i = 0; i <= steps; ++i) if (hitTest(*o, {start.x + (last.x - start.x) * i / steps, start.y + (last.y - start.y) * i / steps}, 1 / k())) { found.push_back(o->id); break; }
                 }
             } else {
                 Rect r{std::min(start.x, last.x), std::min(start.y, last.y), std::fabs(last.x - start.x), std::fabs(last.y - start.y)};
-                for (const auto& o : d.state().objects) if (!o->background && !o->hidden && (touched ? intersects(r, boundary(*o)) : contains(r, boundary(*o)))) found.push_back(o->id);
+                for (const auto& o : d.state().objects) if (!o->background && visible(d, *o) && (touched ? intersects(r, boundary(*o)) : contains(r, boundary(*o)))) found.push_back(o->id);
             }
             if (modifiers & shift) {
                 Ids now = d.selection();

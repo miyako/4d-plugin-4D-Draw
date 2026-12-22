@@ -1,5 +1,6 @@
 // Immutable-by-convention object records. Coordinates are absolute points, y down.
 #pragma once
+#include "Json.h"
 #include "Types.h"
 #include <variant>
 
@@ -30,14 +31,45 @@ struct Text {
 struct Rectangle { Fill fill; Line line; double cornerRadius = 0; };
 struct Oval { Fill fill; Line line; };
 struct Arc { Fill fill; Line line; double start = 0, length = 90; };   // degrees, counter-clockwise
-struct Segment { Line line; Point from, to; Endmarks endmarks; };
+struct Attachment {                                // one end of a connector
+    enum class Port { automatic, top, right, bottom, left, center, custom } port = Port::automatic;
+    ObjectId object = 0;                          // 0: a free end
+    double x = 0.5, y = 0.5, gap = 0;             // x and y: custom port, 0 to 1 in the object's frame
+    bool operator==(const Attachment&) const = default;
+};
+struct Connector {
+    enum class Route { straight, elbow, curve } route = Route::straight;
+    Attachment from, to;
+    double bend = 0.5;
+    std::vector<Point> points;                    // elbow: every corner with both ends; curve: one cubic; straight: empty
+    bool stale = false;                           // must be routed when the transaction ends; never saved
+};
+struct Segment { Line line; Point from, to; Endmarks endmarks; std::shared_ptr<const Connector> connector = {}; };
 struct Vertex { double x = 0, y = 0; bool control = false; };
 struct Polygon { Fill fill; Line line; std::vector<Vertex> vertices; bool closed = false, smooth = false; };
 struct Picture {
     enum class Display { scaled, truncatedCentered, truncated } display = Display::scaled;
     std::string resource;                         // key into Document resources
     std::optional<Reference> reference;           // picture field
+    std::shared_ptr<const Adjust> adjust = {};
+    double cornerRadius = 0;
 };
+
+// Live drawings: rules turn a row of data into a look (Live.h).
+struct Condition { std::string field; enum class Op { equal, different, less, lessEqual, greater, greaterEqual, in, empty } op = Op::equal; json::Value value; };
+struct Rule {
+    enum class Set { fillColor, fillPattern, fillOpacity, lineColor, linePattern, lineOpacity, lineWidth, textColor, text, level, hidden, shadowColor, shadowOpacity } set = Set::fillColor;
+    std::vector<Condition> when;                  // all must be true
+    json::Value value;                            // null: take it from field
+    std::string field;
+    std::vector<std::pair<double, json::Value>> scale;
+};
+struct DataLink {
+    std::string source;                           // empty: the row of the nearest group
+    json::Value key;                              // null: the object's reference number
+    std::vector<Rule> rules;
+};
+
 struct Object;
 struct Group { std::vector<std::shared_ptr<const Object>> children; };  // back to front
 
@@ -49,6 +81,8 @@ struct Object {
     double rotation = 0;                          // [0, 360), counter-clockwise, about frame center
     bool flipH = false, flipV = false, hidden = false, background = false, handles = true;
     std::uint32_t locks = 0;                      // bit n = attribute number n
+    std::shared_ptr<const Shadow> shadow = {};
+    std::shared_ptr<const DataLink> data = {};
     ObjectType type = ObjectType::rectangle;      // picture and bitmap both use Picture
     std::variant<Text, Rectangle, Oval, Arc, Segment, Polygon, Picture, Group> shape;
 };

@@ -1,5 +1,29 @@
 [
  {
+  "name": "lesson11_live",
+  "group": "drawing",
+  "title": "Live plan",
+  "caption": "Records decide the colours, the texts and the gauges.",
+  "width": 959,
+  "height": 732
+ },
+ {
+  "name": "lesson11_styles",
+  "group": "drawing",
+  "title": "Styles",
+  "caption": "Six ready-made looks, and one of your own.",
+  "width": 1048,
+  "height": 661
+ },
+ {
+  "name": "lesson11_connectors",
+  "group": "drawing",
+  "title": "Connectors",
+  "caption": "Lines that stay attached when a box moves.",
+  "width": 1025,
+  "height": 593
+ },
+ {
   "name": "lesson6_plan",
   "group": "drawing",
   "title": "Floor plan",
@@ -29,7 +53,7 @@
   "title": "Shapes",
   "caption": "Rectangle, oval, rounded rectangle, arc and text.",
   "width": 940,
-  "height": 764
+  "height": 774
  },
  {
   "name": "lesson1_patterns",
@@ -37,7 +61,7 @@
   "title": "Patterns",
   "caption": "The 36 patterns for fills and lines.",
   "width": 966,
-  "height": 916
+  "height": 920
  },
  {
   "name": "lesson6_find",
@@ -109,7 +133,7 @@
   "title": "Text frames",
   "caption": "Left, centred, right and rotated.",
   "width": 951,
-  "height": 491
+  "height": 499
  },
  {
   "name": "lesson5_named",
@@ -164,6 +188,22 @@
   "group": "screen",
   "title": "Attributes",
   "caption": "A panel inside the area.",
+  "width": 1800,
+  "height": 1240
+ },
+ {
+  "name": "styles",
+  "group": "screen",
+  "title": "Styles panel",
+  "caption": "The drawing shows each style before you choose.",
+  "width": 1800,
+  "height": 1240
+ },
+ {
+  "name": "data",
+  "group": "screen",
+  "title": "Data panel",
+  "caption": "Rules without code.",
   "width": 1800,
   "height": 1240
  }

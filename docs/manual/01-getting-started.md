@@ -87,4 +87,4 @@ DR SET TEXT ATTRIBUTES($area.ref; $id; DR Font number("Arial"); 24; 1; 1; -1; -1
 
 ## Learn by doing
 
-The [tutorial project](../../Samples/DrawTutorial/README.md) has 10 lessons. Each step shows its code beside the drawing it makes.
+The [tutorial project](../../Samples/DrawTutorial/README.md) has 11 lessons. Each step shows its code beside the drawing it makes.

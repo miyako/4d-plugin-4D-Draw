@@ -87,6 +87,52 @@ struct Writer {
         if (added) defs += "<pattern id=\"" + it->second + "\"" + t;
         return "url(#" + it->second + ")";
     }
+    std::string gradient(const Fill& f, const Path& p) {
+        Rect b = pathBounds(p, {});
+        std::string t;
+        if (f.gradient->radial) t = "<radialGradient gradientUnits=\"userSpaceOnUse\" cx=\"" + n4(b.center().x) + "\" cy=\"" + n4(b.center().y) + "\" r=\"" + n4(std::max(0.01, std::hypot(b.width, b.height) / 2)) + "\"";
+        else { GradientLine l = gradientLine(*f.gradient, b); t = "<linearGradient gradientUnits=\"userSpaceOnUse\" x1=\"" + n4(l.from.x) + "\" y1=\"" + n4(l.from.y) + "\" x2=\"" + n4(l.to.x) + "\" y2=\"" + n4(l.to.y) + "\""; }
+        std::string id = "g" + std::to_string(++clips);
+        t += " id=\"" + id + "\">";
+        for (const Stop& s : f.gradient->stops) t += "<stop offset=\"" + n4(s.at) + "\" stop-color=\"" + hex(stopColor(f, s)) + "\"/>";
+        defs += t + (f.gradient->radial ? "</radialGradient>\n" : "</linearGradient>\n");
+        return "url(#" + id + ")";
+    }
+    void blurred(const SceneItem& i, const std::string& t, bool outlines) {
+        const Shadow& s = *i.shadow;
+        std::string look = " transform=\"translate(" + n4(s.dx) + " " + n4(s.dy) + ")\" opacity=\"" + n4(s.opacity) + "\"";
+        if (s.blur > 0) {
+            Rect b = i.kind == SceneItem::Kind::path ? pathBounds(i.path, i.matrix) : pathBounds(rectanglePath(i.box, 0), i.matrix);
+            double g = s.blur * 1.5 + (i.line ? i.line->width : 0) + 1;
+            std::string id = "s" + std::to_string(++clips);
+            defs += "<filter id=\"" + id + "\" filterUnits=\"userSpaceOnUse\" x=\"" + n4(b.x - g) + "\" y=\"" + n4(b.y - g) + "\" width=\"" + n4(b.width + 2 * g) + "\" height=\"" + n4(b.height + 2 * g) + "\"><feGaussianBlur stdDeviation=\"" + n4(s.blur / 2) + "\"/></filter>\n";
+            look += " filter=\"url(#" + id + ")\"";
+        }
+        if (i.outside) {                                           // everything but the shape
+            Rect b = pathBounds(i.path, i.matrix);
+            double g = s.blur * 1.5 + std::max(std::fabs(s.dx), std::fabs(s.dy)) + 2;
+            Path hole = rectanglePath({b.x - g, b.y - g, b.width + 2 * g, b.height + 2 * g}, 0);
+            for (PathVerb v : i.path) { v.p = apply(i.matrix, v.p); v.c1 = apply(i.matrix, v.c1); v.c2 = apply(i.matrix, v.c2); hole.push_back(v); }
+            std::string id = "c" + std::to_string(++clips);
+            defs += "<clipPath id=\"" + id + "\"><path clip-rule=\"evenodd\" d=\"" + data(std::as_const(hole)) + "\"/></clipPath>\n";
+            body += "<g clip-path=\"url(#" + id + ")\">\n";
+        }
+        body += "<g" + look + ">\n";
+        SceneItem k = i;
+        k.shadow = nullptr;
+        if (k.kind == SceneItem::Kind::text) {
+            Text x = *k.text;
+            x.style.color = s.color;
+            for (Run& r : x.runs) r.style.color = s.color;
+            k.text = std::make_shared<const Text>(std::move(x));
+            text(k, t, outlines);
+        } else {
+            if (k.fill) { k.fill = Fill{3, s.color, 1}; k.line.reset(); }
+            else if (k.line) { k.line->pattern = 3; k.line->color = s.color; k.line->opacity = 1; }
+            path(k, t);
+        }
+        body += i.outside ? "</g>\n</g>\n" : "</g>\n";
+    }
     std::string clip(const std::string& d) {
         std::string id = "c" + std::to_string(++clips);
         defs += "<clipPath id=\"" + id + "\"><path d=\"" + d + "\"/></clipPath>\n";
@@ -94,11 +140,17 @@ struct Writer {
     }
     void path(const SceneItem& i, const std::string& t) {
         body += "<path" + t;
-        if (i.fill) { body += " fill=\"" + paintOf(i.fill->pattern, i.fill->color, i.matrix) + "\""; if (i.fill->opacity < 1) body += " fill-opacity=\"" + n4(i.fill->opacity) + "\""; }
+        if (i.clipToBox) body += clip(data(rectanglePath(i.box, 0)));
+        if (i.fill) { body += " fill=\"" + (i.fill->gradient && i.fill->pattern == 3 ? gradient(*i.fill, i.path) : paintOf(i.fill->pattern, i.fill->color, i.matrix)) + "\""; if (i.fill->opacity < 1) body += " fill-opacity=\"" + n4(i.fill->opacity) + "\""; }
         else body += " fill=\"none\"";
         if (i.line && i.line->width > 0) {
             body += " stroke=\"" + paintOf(i.line->pattern, i.line->color, i.matrix) + "\" stroke-width=\"" + n4(i.line->width) + "\"";
             if (i.line->opacity < 1) body += " stroke-opacity=\"" + n4(i.line->opacity) + "\"";
+            if (i.line->style) {
+                if (!i.line->style->dash.empty()) { body += " stroke-dasharray=\""; for (double d : i.line->style->dash) body += n4(d) + " "; body.back() = '"'; }
+                if (i.line->style->roundCap) body += " stroke-linecap=\"round\"";
+                if (i.line->style->roundJoin) body += " stroke-linejoin=\"round\"";
+            }
         }
         body += " d=\"" + data(i.path) + "\"/>\n";
     }
@@ -130,6 +182,17 @@ struct Writer {
         body += "</g>\n";
     }
     void picture(const SceneItem& i, const std::string& t) {
+        if (i.adjust) {
+            auto b = adjusted(i);
+            if (!b) return;
+            SceneItem k = i;
+            k.adjust = nullptr;
+            k.image = b;
+            k.mime = "image/png";
+            k.box = adjustedBox(i);
+            picture(k, t);
+            return;
+        }
         body += "<image" + t + " x=\"" + n4(i.box.x) + "\" y=\"" + n4(i.box.y) + "\" width=\"" + n4(i.box.width) + "\" height=\"" + n4(i.box.height) + "\" preserveAspectRatio=\"none\"";
         if (i.clipToBox) body += clip(data(i.path));
         body += " xlink:href=\"data:" + i.mime + ";base64," + base64(*i.image) + "\"/>\n";
@@ -150,7 +213,8 @@ Bytes svg(const Scene& s, const ExportOptions& o, const Bytes* document) {
             if (!i.name.empty()) w.body += "<title>" + escape(i.name) + "</title>\n";
         }
         std::string t = identity(i.matrix) ? "" : " transform=\"" + matrixOf(i.matrix) + "\"";
-        if (i.kind == SceneItem::Kind::path) w.path(i, t);
+        if (i.shadow) w.blurred(i, t, o.textAsPaths);
+        else if (i.kind == SceneItem::Kind::path) w.path(i, t);
         else if (i.kind == SceneItem::Kind::text) w.text(i, t, o.textAsPaths);
         else w.picture(i, t);
     }

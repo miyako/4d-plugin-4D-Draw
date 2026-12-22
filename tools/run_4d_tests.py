@@ -38,7 +38,7 @@ def main():
                 text = (e.stdout or b"").decode("utf-8", "replace") + f"no answer after {a.timeout} s\n"
         print(text, end="")
         return "PASS" in text and "FAIL" not in text
-    if a.compiled and not run("test_compile", "interpreted"):      # never test old compiled code
+    if a.compiled and not (run("test_component_compile", "interpreted") and run("test_compile", "interpreted")):      # never test old compiled code
         return 1
     return 0 if run(a.method, "compiled" if a.compiled else "interpreted") else 1
 

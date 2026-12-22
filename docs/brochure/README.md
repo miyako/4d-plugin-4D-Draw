@@ -1,6 +1,6 @@
 # Brochure
 
-Seven A4 pages in English, Japanese, French, German and Spanish.
+Eight A4 pages in English, Japanese, French, German and Spanish.
 
 ```bash
 python3 docs/brochure/build.py

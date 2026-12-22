@@ -1,5 +1,6 @@
 // Document state, transactions and undo. No SDK, ImGui or Skia types.
 #pragma once
+#include "Live.h"
 #include "Object.h"
 #include <functional>
 #include <map>
@@ -51,6 +52,9 @@ struct Snapshot {
     std::vector<ObjectPtr> objects;                       // back to front
     std::map<std::string, Resource> resources;
     ObjectId nextId = 1;
+    std::shared_ptr<const LiveData> live;                 // rows of DR SET DATA; never saved, outside undo
+    bool showData = true;                                 // the area option
+    const LiveData* data() const { return showData ? live.get() : nullptr; }
 };
 
 enum class Conjunction : std::int32_t { only = 0, unite = 1, intersect = 2, subtract = 3 };
@@ -104,7 +108,8 @@ public:
 
     Bytes serialize() const;                                              // UTF-8 JSON
     static Result<Snapshot> parse(const Bytes&);                          // 52, 53 or 54
-    void load(Snapshot);
+    void load(Snapshot);                                  // keeps the rows of live data
+    void setLive(std::shared_ptr<const LiveData> rows, bool show);
 
 private:
     // One reversible change. An undo step stores only what changed; objects are shared.
@@ -121,6 +126,8 @@ private:
     void record(Change);
     void applyChange(const Change&, bool forward);
     void prune();
+    void settle(const std::vector<Change>&);              // connectors follow what changed
+    void touch(const Change&);
     ObjectPtr findIn(const ObjectPtr&, ObjectId) const;
 
     Snapshot state_;
@@ -131,6 +138,8 @@ private:
     std::size_t levels_ = 100;
     std::uint64_t revision_ = 0, saved_ = 0;
     int depth_ = 0;
+    std::vector<ObjectId> links_;                         // every connector, when linksKnown_
+    bool linksKnown_ = true;
     mutable std::unordered_map<ObjectId, std::size_t> hint_;              // object -> top-level index, checked on use
 };
 

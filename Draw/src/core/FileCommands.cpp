@@ -3,6 +3,7 @@
 #include "Format.h"
 #include "Json.h"
 #include "Persistence.h"
+#include "Styles.h"
 #include <algorithm>
 #include <cmath>
 #include <map>
@@ -706,6 +707,118 @@ void setDocument(Ctx& c) {
     c.unlock();
     refreshReferences(c.host, area);
 }
+// Rows for the rules of live drawings: {source: [row; ...]} or {source: {key: name; rows: [row; ...]}}.
+void setData(Ctx& c) {
+    c.open();
+    json::Value v;
+    std::string text = c.json(1);
+    require(!text.empty() && json::parse(text, v) && v.isObject(), Err::outOfRange);
+    auto live = c.doc().state().live ? std::make_shared<LiveData>(*c.doc().state().live) : std::make_shared<LiveData>();
+    for (const auto& [name, x] : v.members()) {
+        if (x.isNull()) { live->sources.erase(name); continue; }
+        auto s = std::make_shared<LiveSource>();
+        const json::Value* rows = &x;
+        if (x.isObject()) {
+            for (const auto& [k, y] : x.members()) {
+                if (k == "key") { if (!y.isString() || y.string().empty()) fail(Err::outOfRange, name + ".key must be a text"); s->key = y.string(); }
+                else if (k != "rows") fail(Err::outOfRange, "Unknown property: " + name + "." + k);
+            }
+            rows = x.find("rows");
+        }
+        if (!rows || !rows->isArray()) fail(Err::outOfRange, name + " must have an array of rows");
+        require(rows->size() <= kMaxRows, Err::tooManyObjects);
+        s->rows.reserve(rows->size());
+        for (std::size_t i = 0; i < rows->size(); ++i) {
+            const json::Value& row = rows->items()[i];
+            const json::Value* key = row.isObject() ? row.find(s->key) : nullptr;
+            std::string k = key ? rowKey(*key) : std::string();
+            if (k.empty()) fail(Err::outOfRange, name + ": row " + std::to_string(i) + " has no " + s->key);
+            s->rows.insert_or_assign(std::move(k), row);
+        }
+        live->sources[name] = std::move(s);
+    }
+    c.doc().setLive(std::move(live), c.doc().state().showData);
+    ++c.area->redraws;
+}
+
+bool isConnector(const Object& o) { auto* s = std::get_if<Segment>(&o.shape); return s && s->connector; }
+void setObject(Ctx& c) {
+    c.open();
+    Ids ids = c.scope(c.i(1));
+    json::Value v;
+    std::string text = c.json(2);
+    require(!text.empty() && json::parse(text, v) && v.isObject(), Err::outOfRange);
+    struct Use { bool applies = false, done = false; };
+    std::map<std::string, Use> uses;
+    for (const auto& [name, x] : v.members()) {
+        static const std::set<std::string> known{"style", "data", "connector", "shadow", "fill", "line", "picture"};
+        if (!known.count(name)) fail(Err::outOfRange, "Unknown property: " + name);
+        uses[name];
+    }
+    if (const json::Value* k = v.find("connector"); k && !k->isNull()) {
+        for (ObjectId id : ids) require(std::holds_alternative<Segment>(c.doc().find(id)->shape), Err::wrongType);
+        for (const char* end : {"from", "to"}) {
+            const json::Value* a = k->isObject() ? k->find(end) : nullptr;
+            const json::Value* n = a && a->isObject() ? a->find("object") : nullptr;
+            if (!n || !n->isInteger()) continue;                  // the reader reports a wrong shape
+            ObjectPtr o = c.doc().find(n->integer());
+            require(o != nullptr, Err::badObject);
+            if (isConnector(*o)) fail(Err::outOfRange, "A connector cannot be attached to a connector");
+            for (ObjectId id : ids) {
+                if (id == o->id) fail(Err::outOfRange, "A line cannot be attached to itself");
+                Ids inside = leaves(c.doc(), {o->id});
+                if (std::holds_alternative<Group>(o->shape) && std::find(inside.begin(), inside.end(), id) != inside.end()) fail(Err::outOfRange, "A line cannot be attached to its own group");
+            }
+        }
+    }
+    std::optional<StyleChoice> style;                             // a name, or {name; palette; color}
+    if (const json::Value* s = v.find("style")) {
+        style.emplace();
+        if (s->isString()) style->style = s->string();
+        else for (const auto& [k, x] : s->members()) {
+            if (k == "name" && x.isString()) style->style = x.string();
+            else if (k == "palette" && x.isString()) style->palette = x.string();
+            else if (k == "color" && x.isInteger()) style->color = x.integer();
+            else fail(Err::outOfRange, "Invalid property: style." + k);
+        }
+        if (!knownStyle(*style)) fail(Err::outOfRange, "Unknown style, palette or color");
+        uses.erase("style");
+    }
+    c.edit([&](Document& d) {
+        if (style) applyStyle(d, leaves(d, ids), *style);         // first: the other properties refine it
+        auto apply = [&](const Ids& targets, std::initializer_list<const char*> names) {
+            for (ObjectId id : targets) {
+                Object o = object(d, id);
+                json::Value part = json::Value::object();
+                for (const char* n : names) {
+                    const json::Value* x = v.find(n);
+                    if (!x) continue;
+                    std::string name = n;
+                    int lock = -1;
+                    if (name == "fill") { if (!fillOf(o)) continue; lock = 13; }
+                    else if (name == "line") { if (!lineOf(o)) continue; lock = 15; }
+                    else if (name == "picture") { if (!std::holds_alternative<Picture>(o.shape)) continue; lock = 25; }
+                    else if (name == "shadow") lock = 25;
+                    else if (name == "connector") { if (!std::holds_alternative<Segment>(o.shape)) continue; lock = 7; }
+                    uses[name].applies = true;
+                    if (locked(d, id, lock)) continue;
+                    uses[name].done = true;
+                    part.append(name, *x);
+                }
+                if (part.members().empty()) continue;
+                std::string why;
+                if (Err e = setProperties(o, part, why); e != Err::ok) fail(e, why.empty() ? errorMessage(e) : why);
+                put(d, std::move(o));
+            }
+        };
+        apply(ids, {"data", "connector"});
+        apply(leaves(d, ids), {"shadow", "fill", "line", "picture"});
+        for (const auto& [name, u] : uses) {
+            if (!u.applies) fail(Err::noAttribute);
+            require(u.done, Err::allLocked);
+        }
+    });
+}
 void getObject(Ctx& c) { c.open(); c.result({JsonText{toJson(*c.doc().find(c.scope(c.i(1))[0])).dump()}}); }
 
 }  // namespace
@@ -723,7 +836,8 @@ std::span<const Entry> detail::fileHandlers() {
         {"DR PICTURE TO AREA", pictureToArea}, {"DR AREA TO FIELD", areaToField}, {"DR FIELD TO AREA", fieldToArea},
         {"DR INSERT EXPRESSION", insertExpression}, {"DR INSERT FIELD", insertField}, {"DR Place field", placeField}, {"DR SET FORMAT", setFormat},
         {"DR PRINT", print}, {"DR PRINT BACKGROUND", printBackground}, {"DR PRINT FOREGROUND", printForeground}, {"DR PRINT MERGE", printMergeCommand},
-        {"DR Export to blob", exportToBlob}, {"DR Get document", getDocument}, {"DR SET DOCUMENT", setDocument}, {"DR Get object", getObject}};
+        {"DR Export to blob", exportToBlob}, {"DR Get document", getDocument}, {"DR SET DOCUMENT", setDocument}, {"DR Get object", getObject},
+        {"DR SET DATA", setData}, {"DR SET OBJECT", setObject}};
     return e;
 }
 

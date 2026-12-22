@@ -15,4 +15,4 @@
 | `.group()` → cs.Draw.Shape | Makes one group and returns it. |
 | `.align($horizontal; $vertical)` → cs.Draw.Selection | `"left", "center", "right"` and `"top", "middle", "bottom"`; `""` leaves that direction. |
 
-These do to every member what they do to a shape: `toFront`, `toBack`, `fill`, `stroke`, `font`, `justify`, `endmarks`, `name`, `refnum`, `moveTo`, `moveBy`, `resize`, `rotate`, `lock`, `hide`, `delete`.
+These do to every member what they do to a shape: `toFront`, `toBack`, `fill`, `stroke`, `font`, `style`, `opacity`, `link`, `rules`, `set`, `justify`, `endmarks`, `name`, `refnum`, `moveTo`, `moveBy`, `resize`, `rotate`, `lock`, `hide`, `delete`.

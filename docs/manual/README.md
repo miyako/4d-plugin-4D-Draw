@@ -15,10 +15,11 @@ This plug-in runs in **4D 21 LTS or later**, on macOS (Apple silicon and Intel) 
 5. [Files, pictures and printing](05-files-and-printing.md)
 6. [The DrawKit classes](06-drawkit.md): `cs.Draw`
 7. [Troubleshooting](07-troubleshooting.md)
+8. [Styles, connectors and live data](08-styles-connectors-data.md)
 
 ## Reference
 
-- [Commands](reference/README.md): all 148, by theme
+- [Commands](reference/README.md): all 150, by theme
 - [Codes](reference/codes.md): attributes, units, events, patterns, menus
 - [Error codes](reference/errors.md)
 - [Compatibility](../compatibility.md) with the 2004 plug-in, command by command

@@ -40,7 +40,7 @@ TESTS = {
     "gui_full": ({}, lambda r: {"no error": r["error"] == 0, "same drawing": [r["before"], r["after"]] == [1, 2]}),
     "gui_window": ({}, lambda r: {"opened": r["ref"] > 0 and r["errors"] == [] and r["title"] == "Plan", "a click selects": r["selected"] == 1,
                                   "events": {(3, 1), (3, 1024), (3, 2)} <= events(r)}),
-    "gui_print": ({}, lambda r: {"height": r["height"] == 700, "PDF": r["exists"] and r["size"] > 20000}),
+    "gui_print": ({}, lambda r: {"height": r["height"] == 700, "no error": r["error"] == 0, "PDF": r["exists"] and r["size"] > 20000}),
 }
 
 

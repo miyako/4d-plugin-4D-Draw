@@ -177,5 +177,27 @@
     "method": "lesson10_batch"
    }
   ]
+ },
+ {
+  "title": "11. Styles, connectors and live data",
+  "text": "Give shapes a finished look, join them with lines that follow, and let records decide the colours.",
+  "steps": [
+   {
+    "label": "Styles",
+    "method": "lesson11_styles"
+   },
+   {
+    "label": "Connectors",
+    "method": "lesson11_connectors"
+   },
+   {
+    "label": "A live plan",
+    "method": "lesson11_live"
+   },
+   {
+    "label": "Change a record",
+    "method": "lesson11_refresh"
+   }
+  ]
  }
 ]

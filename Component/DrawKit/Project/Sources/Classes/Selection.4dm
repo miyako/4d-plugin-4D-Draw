@@ -141,6 +141,41 @@ Function font($name : Text; $size : Integer; $style : Variant; $color : Variant)
 	End for each 
 	return This
 	
+Function style($style : Variant; $palette : Text; $color : Integer) : cs.Selection
+	var $id : Integer
+	For each ($id; This.ids)
+		cs.Shape.new(This.area; $id).style($style; $palette; $color)
+	End for each 
+	return This
+	
+Function opacity($fill : Variant; $line : Variant) : cs.Selection
+	var $id : Integer
+	For each ($id; This.ids)
+		cs.Shape.new(This.area; $id).opacity($fill; $line)
+	End for each 
+	return This
+	
+Function link($source : Text; $key : Variant) : cs.Selection
+	var $id : Integer
+	For each ($id; This.ids)
+		cs.Shape.new(This.area; $id).link($source; $key)
+	End for each 
+	return This
+	
+Function rules($rules : Collection) : cs.Selection
+	var $id : Integer
+	For each ($id; This.ids)
+		cs.Shape.new(This.area; $id).rules($rules)
+	End for each 
+	return This
+	
+Function set($properties : Object) : cs.Selection
+	var $id : Integer
+	For each ($id; This.ids)
+		cs.Shape.new(This.area; $id).set($properties)
+	End for each 
+	return This
+	
 Function justify($value : Text) : cs.Selection
 	var $id : Integer
 	For each ($id; This.ids)

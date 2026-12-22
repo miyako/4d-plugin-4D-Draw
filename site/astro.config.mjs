@@ -54,6 +54,7 @@ export default defineConfig({
             { label: 'Gallery', slug: 'features/gallery' },
             { label: 'Editor', slug: 'features/editor' },
             { label: 'Drawing by code', slug: 'features/code' },
+            { label: 'Styles and live drawings', slug: 'features/live' },
             { label: 'Records and print merge', slug: 'features/database' },
             { label: 'Files and printing', slug: 'features/export' },
             { label: 'Tutorial', slug: 'tutorial' },

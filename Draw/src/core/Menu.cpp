@@ -35,7 +35,7 @@ std::string menuText(std::int32_t code, const std::string& language, const Area&
 
 bool isPanelCode(std::int32_t code) {
     switch (code) {
-        case 1012: case 3005: case 4015: case 4017: case 4018: case 5006: case 6010: case 6011: case 6012:
+        case 1012: case 3005: case 4015: case 4017: case 4018: case 4023: case 4024: case 4025: case 5006: case 6010: case 6011: case 6012:
         case 7001: case 7002: case 7003: case 7014: case 16006: return true;
         default: return false;
     }
@@ -49,7 +49,7 @@ static const double kWidths[] = {0.25, 1, 2, 4, 6};
 
 MenuState menuState(const Area& a, std::int32_t code) {
     MenuState m;
-    m.known = (code >= 1 && code <= 9) || code == kRedo || menuName(code);
+    m.known = (code >= 1 && code <= kToolCount) || code == kRedo || menuName(code);
     if (!m.known) return m;
     const Document& d = a.document;
     const Settings& s = d.state().settings;
@@ -90,7 +90,7 @@ MenuState menuState(const Area& a, std::int32_t code) {
     } else if (oneText) for (ObjectId id : all) if (auto* t = std::get_if<Text>(&d.find(id)->shape)) { style = styleAt(*t, 0); justify = std::int32_t(t->justify); knownStyle = true; break; }
 
     bool on = a.enterable;
-    if (code >= 1 && code <= 9) { m.checked = a.tool == code; m.enabled = on; }
+    if (code >= 1 && code <= kToolCount) { m.checked = a.tool == code; m.enabled = on; }
     else if (code >= 8001 && code <= 8999) { auto f = services().families(); std::size_t i = std::size_t(code - 8001); m.enabled = on && i < f.size() && (oneText || a.edit || !any); m.checked = knownStyle && i < f.size() && sameName(f[i], style.font); }
     else if (code >= 9001 && code <= 9999) { std::size_t i = std::size_t(code - 9001); m.enabled = on && i < menuSizes().size() && (oneText || a.edit || !any); m.checked = knownStyle && i < menuSizes().size() && std::fabs(menuSizes()[i] - style.size) < 0.01; }
     else if (code >= 10001 && code <= 10006) { m.enabled = on && (oneText || a.edit || !any); m.checked = knownStyle && (code == 10001 ? style.style == 0 : (style.style >> (code - 10002) & 1)); }
@@ -129,6 +129,9 @@ MenuState menuState(const Area& a, std::int32_t code) {
         case 4011: m.enabled = on && smooth; break;
         case 4015: m.enabled = on && (oneRound || !any); break;
         case 4017: case 4018: m.enabled = any; break;
+        case 4023: m.enabled = on && std::any_of(some.begin(), some.end(), [&](ObjectId id) { auto o = d.find(id); return o && o->type == ObjectType::line; }); break;
+        case 4024: case 4025: m.enabled = on && any; break;
+        case 7016: m.enabled = d.state().live != nullptr || !d.state().showData; m.checked = d.state().showData; break;
         case 3005: m.enabled = on && (oneText || a.edit || !any); break;
         case 4021: m.enabled = on && std::any_of(d.state().objects.begin(), d.state().objects.end(), [](const ObjectPtr& o) { return o->hidden; }); break;
         case 5006: case 5011: m.enabled = on && sel.size() >= 2; break;
@@ -329,7 +332,7 @@ Err run(Host& host, const std::shared_ptr<Area>& area, std::int32_t code) {
     bool editing = currentEdit(a).has_value();
     std::int32_t scope = a.document.selection().empty() ? -2 : 0, text = editing ? -3 : scope;
     auto needsScope = [&] { return editing ? -3 : 0; };
-    if (code >= 1 && code <= 9) {
+    if (code >= 1 && code <= kToolCount) {
         a.tool = code;
         a.mode = Area::Mode::select;
         if (code != 1) { a.edit.reset(); a.typing.reset(); a.document.breakTyping(); }
@@ -410,7 +413,7 @@ Err run(Host& host, const std::shared_ptr<Area>& area, std::int32_t code) {
         case 2009: {
             if (editing) { auto o = d.find(a.edit->object); a.edit->first = 0; a.edit->last = std::int32_t(std::get<Text>(o->shape).content.size()); a.typing.reset(); return Err::ok; }
             Ids ids;
-            for (const auto& o : d.state().objects) if (!o->background && !o->hidden) ids.push_back(o->id);
+            for (const auto& o : d.state().objects) if (!o->background && visible(d, *o)) ids.push_back(o->id);
             d.select(ids);
             return Err::ok;
         }
@@ -418,6 +421,7 @@ Err run(Host& host, const std::shared_ptr<Area>& area, std::int32_t code) {
         case 4011: return smoothPolygons(a, false);
         case 4012: a.mode = a.mode == Area::Mode::reshape ? Area::Mode::select : Area::Mode::reshape; a.tool = 1; a.edit.reset(); return Err::ok;
         case 4013: a.mode = a.mode == Area::Mode::rotate ? Area::Mode::select : Area::Mode::rotate; a.tool = 1; a.edit.reset(); return Err::ok;
+        case 7016: d.setLive(d.state().live, !d.state().showData); ++a.redraws; return Err::ok;
         case 4021: return showAll(a);
         case 5001: case 5002: case 5003: case 5004: { Ids ids = take(d.resolve(0)); return d.transact(menuName(code), [&](Document& t) { restack(t, ids, code - 5000); return Err::ok; }); }
         case 5007: return alignToGrid(a);

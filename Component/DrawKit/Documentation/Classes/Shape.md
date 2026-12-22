@@ -11,6 +11,11 @@
 | `.fill($color; $pattern)` → cs.Draw.Shape | The fill, or a text's color. A color alone also makes a `"none"` or white fill solid (pattern 3). |
 | `.stroke($color; $width; $pattern)` → cs.Draw.Shape | The line: a color, a width in points, a pattern. |
 | `.font($name; $size; $style; $color)` → cs.Draw.Shape | `$style`: `"bold"`, [`"bold"`; `"italic"`] or a style sum. `""` and 0 change nothing. |
+| `.style($style; $palette; $color)` → cs.Draw.Shape | A ready-made look: `"classic", "flat", "card", "outline", "glass"` or `"blueprint"`. `$palette`: `"ocean", "forest", "sunset", "berry", "slate"` or `"pastel"`, and `$color` 1 to 8 in it; without one the object keeps its color. Or your own style, an object with any of name, palette, color, corner, fill, line, shadow, picture and font; what doesn't fit the object is left out. A style sets attributes and is then forgotten. |
+| `.opacity($fill; $line)` → cs.Draw.Shape | 0, see-through, to 1. Leave one out, or pass Null, to keep it. |
+| `.link($source; $key)` → cs.Draw.Shape | Shows a row of a data source in the object, by its rules: the row with this key, or with the object's reference number as its key when `$key` is omitted. Members of a group use the row of the group unless they have their own. `""` removes the link and the rules. `$shape.link("rooms"; $room.ID)`.rules([`{set: "text"; value: "{name}`"}]) |
+| `.rules($rules)` → cs.Draw.Shape | How the row changes the look: a collection of rules as in DR SET OBJECT. For each attribute the first rule that applies counts. |
+| `.set($properties)` → cs.Draw.Shape | Any properties of DR SET OBJECT: shadows, gradients, dashes, picture adjustments and more. |
 | `.justify($value)` → cs.Draw.Shape | `"left", "center"` or `"right"`. |
 | `.endmarks($at; $kind)` → cs.Draw.Shape | `$at`: `"none", "start", "end", "both"`. `$kind`: `"arrow"` or `"bar"`; `""` leaves it. |
 | `.name($name)` → cs.Draw.Shape | Names it. |
