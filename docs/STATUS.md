@@ -1,6 +1,6 @@
 # Status
 
-Version 1.0.0 with the additions of branches `draw-1.1.0` and `draw-pdf`, 23 December 2026. Not released yet.
+Version [1.0.0](https://github.com/miyako/4d-plugin-4D-Draw/releases/tag/v1.0.0), released on 23 December 2026 from commit `2a82bd2`. The [site](https://miyako.github.io/4d-plugin-4D-Draw/) is online.
 
 ## Works on macOS
 
@@ -13,9 +13,11 @@ All 152 commands, the editor, [styles, connectors and live data](manual/08-style
 | Commands and classes in tool4d, interpreted and compiled | `python3 tools/run_4d_tests.py`, then with `--compiled` | pass |
 | Forms, input methods, templates, records, windows, print in 4D | `python3 tools/run_gui_tests.py` | 7 of 7 |
 | Tutorial | [tutorial](../Samples/DrawTutorial/README.md#check-it) | 34 steps in tool4d, 35 in 4D |
-| Pipeline scripts | `python3 tools/run_pipeline_tests.py` | 230 pass |
+| Pipeline scripts | `python3 tools/run_pipeline_tests.py` | 240 pass |
 
-`python3 tools/package_local.py` makes a macOS package signed with a Developer ID. The last one includes everything above, and tool4d places PDF pages with it. It is **not notarized**, so Gatekeeper rejects a downloaded copy. The Build workflow notarizes.
+The published files were downloaded again and checked on macOS: signatures, notarization, checksums and, in tool4d, the packaged plug-in with a PDF page. Build checked the signature of `Draw.4DX` on Windows. `pdfium.dll` is not signed.
+
+`python3 tools/package_local.py` makes a macOS package for tests. It is signed but **not notarized**, so Gatekeeper rejects a downloaded copy.
 
 ## Works on Windows
 
@@ -34,10 +36,10 @@ Checked on 23 December 2026 with Windows 11 (10.0.26300) at 200% scaling and 4D 
 
 ## Not done
 
-- **Enrollment for Windows signing.** Proposed in [4d-windows-signing#146](https://github.com/miyako/4d-windows-signing/pull/146). Merge it after `release.yml` is on `main`.
 - **Windows, by hand.** 100% and 150% scaling, a display of another scale, the Microsoft IME, a real printer, keyboard menus, a computer without Visual Studio, 4D 21.3 and a real x64 processor. See the [handover](WINDOWS-HANDOVER.md#6-done-means).
 - **Speed on Windows.** 1,000 card objects take 58 ms to draw, not 33, on the emulating ARM computer. Not measured on a real x64 processor.
-- **A release.** Nothing is published. The site is built, not deployed.
+- **The released package on Windows.** Its signature was checked there, but the signed `Draw.4DX` has not been loaded in 4D on Windows.
+- **`gui_form` on macOS** failed once in a full run and then passed three times. The cause is not known.
 - **Translations** of the editor and the brochure have not been read by native speakers.
 - **`draw_export`**, in the migration guide, has not been run in 4D 2004.
 
