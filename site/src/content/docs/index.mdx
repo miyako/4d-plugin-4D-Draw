@@ -13,6 +13,12 @@ import Gallery from '../../components/Gallery.astro';
 import Downloads from '../../components/Downloads.astro';
 import Icon from '../../components/Icon.astro';
 import { href } from '../../components/url';
+import { Image } from 'astro:assets';
+import penArt from '../../assets/art/pen.jpg';
+import liveArt from '../../assets/art/live.jpg';
+import blocksArt from '../../../../docs/brochure/images/art/blocks.jpg';
+import planArt from '../../../../docs/brochure/images/art/plan.jpg';
+import paperArt from '../../../../docs/brochure/images/art/paper.jpg';
 
 <section class="ct-bleed" aria-labelledby="what">
 <div class="ct-inner">
@@ -20,28 +26,33 @@ import { href } from '../../components/url';
 <h2 id="what" class="ct-section-title">Draw, print and find things on a plan</h2>
 <p class="ct-lead">Put an area on a form and people can draw. Run a few lines of code and your records become a plan, a label or a diagram. Click an object and your code knows which record it is.</p>
 
-<div class="ct-grid">
+<div class="ct-grid ct-features">
   <a class="ct-card" href={href('features/editor/')}>
+    <Image src={penArt} alt="" class="ct-card-art" widths={[480, 960, 1440]} sizes="(min-width: 50rem) 48rem, 135vw" />
     <span class="ct-icon"><Icon name="cursor" /></span>
     <h3>An editor in your form</h3>
     <p>Shapes, lines, curves, text and pictures, with rulers, groups and undo.</p>
   </a>
   <a class="ct-card" href={href('features/code/')}>
+    <Image src={blocksArt} alt="" class="ct-card-art" widths={[480, 960, 1440]} sizes="(min-width: 50rem) 48rem, 135vw" />
     <span class="ct-icon"><Icon name="code" /></span>
     <h3>Drawing by code</h3>
     <p>Classes for new code, and all 142 commands of the 2004 plug-in for the code you have.</p>
   </a>
   <a class="ct-card" href={href('features/live/')}>
+    <Image src={liveArt} alt="" class="ct-card-art" widths={[480, 960, 1440]} sizes="(min-width: 50rem) 48rem, 135vw" />
     <span class="ct-icon"><Icon name="palette" /></span>
     <h3>Styles and live data</h3>
     <p>Shadows and gradients in one click, lines that follow, colours that come from your records.</p>
   </a>
   <a class="ct-card" href={href('features/database/')}>
+    <Image src={planArt} alt="" class="ct-card-art" widths={[480, 960, 1440]} sizes="(min-width: 50rem) 48rem, 135vw" />
     <span class="ct-icon"><Icon name="database" /></span>
     <h3>Tied to your records</h3>
     <p>Fields in text, drawings in fields, and one printed page per record.</p>
   </a>
   <a class="ct-card" href={href('features/export/')}>
+    <Image src={paperArt} alt="" class="ct-card-art" widths={[480, 960, 1440]} sizes="(min-width: 50rem) 48rem, 135vw" />
     <span class="ct-icon"><Icon name="export" /></span>
     <h3>Files and printing</h3>
     <p>PNG and SVG that can be edited again, PDF, JPEG, and sharp print.</p>
