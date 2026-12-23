@@ -19,7 +19,8 @@ jobs:
         include:
           - os: macos-latest
           - os: windows-latest
-    runs-on: ${{ matrix.os }}
+    # Build alone may use another Mac, named by a repository variable; pushes and pull requests never do.
+    runs-on: ${{ matrix.os == 'macos-latest' && github.workflow == 'Build' && github.event_name == 'workflow_dispatch' && vars.MACOS_RELEASE_RUNNER || matrix.os }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,7 +77,7 @@ jobs:
           retention-days: 2
   package-layout:
     needs: test
-    runs-on: macos-latest
+    runs-on: ${{ github.workflow == 'Build' && github.event_name == 'workflow_dispatch' && vars.MACOS_RELEASE_RUNNER || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:

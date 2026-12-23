@@ -446,6 +446,20 @@ class PipelineGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bundle_libraries"):
             generator.render({**config, "dependencies": []}, root=self.fixture)
 
+    def test_only_build_may_use_another_mac(self):
+        files = generator.render(self.config, root=self.fixture)
+        test = files[".github/workflows/test.yml"].decode()
+        release = files[".github/workflows/release.yml"].decode()
+        guard = ("github.workflow == 'Build' && github.event_name == 'workflow_dispatch'"
+                 " && vars.MACOS_RELEASE_RUNNER || ")
+        self.assertIn("runs-on: ${{ matrix.os == 'macos-latest' && " + guard + "matrix.os }}", test)
+        self.assertIn("runs-on: ${{ " + guard + "'macos-latest' }}", test)
+        self.assertEqual(test.count("vars.MACOS_RELEASE_RUNNER"), 2)
+        self.assertEqual(release.count("runs-on: ${{ vars.MACOS_RELEASE_RUNNER || 'macos-latest' }}"), 2)
+        self.assertEqual(release.count("vars.MACOS_RELEASE_RUNNER"), 2)
+        self.assertIn("name: Build\n", release)
+        self.assertNotIn("pull_request", release)
+
     def test_layout_job_seals_libraries_before_the_bundle(self):
         workflow = generator.render(self.config, root=self.fixture)[".github/workflows/test.yml"].decode()
         self.assertLess(workflow.index("package.py assemble"), workflow.index("package.py signable-libraries"))

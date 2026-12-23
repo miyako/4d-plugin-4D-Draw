@@ -51,6 +51,7 @@
   "artifact_scope": "same-run",
   "release_tag": "vVERSION",
   "release_inputs": [],
+  "macos_release_runner": "optional repository variable MACOS_RELEASE_RUNNER: one runner label for the macOS jobs of a manually dispatched Build; unset means macos-latest; Build and Test runs of pushes and pull requests always use macos-latest",
   "signing_credentials_jobs": ["sign-windows", "sign-package"],
   "production_verifier": "scripts/verify_distribution.py --directory --output",
   "tool4d_inputs": ["project", "startup_method"],

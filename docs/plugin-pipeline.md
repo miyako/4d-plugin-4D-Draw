@@ -551,6 +551,23 @@ the final distribution, refuses an existing release or conflicting tag, creates
 a draft, downloads and checks its bytes, rechecks the tag SHA and only then
 publishes. Do not run that publication helper without separate authorization.
 
+### Another Mac for Build
+
+When GitHub has no free Mac, the repository variable `MACOS_RELEASE_RUNNER` names
+the runner label for the four macOS jobs of **Build**: a larger or Intel runner
+of GitHub, or a self-hosted Mac. Without it they use `macos-latest`. Runs of
+**Build and Test** for pushes and pull requests ignore it. Read it when a run
+starts: change it, then dispatch **Build** again.
+
+A self-hosted Mac in a public repository is a risk: a pull request can bring its
+own workflow file that asks for that label. Use it only for the time of a
+release. Register it with `--ephemeral`, so that it takes one job and signs off,
+in a macOS account that holds no personal files, and approve no pull request
+workflow while it is online. The signing job uses the Apple secrets on it. It
+needs the Xcode command-line tools, CMake, `gh` and Python 3 on its `PATH`.
+Afterwards delete the variable, and check that no runner is left in the
+repository's settings.
+
 ### Post-release documentation handoff
 
 After an authorized production release succeeds, refresh download/install
