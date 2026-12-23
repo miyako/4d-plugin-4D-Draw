@@ -162,6 +162,9 @@ jobs:
           set -euo pipefail
           python3 scripts/package.py assemble --inputs .package-inputs --output .package-validation
           # This ad-hoc seal is test-only; production requires Developer ID.
+          # Libraries first, as in sign-package.sh: a bundle with an unsigned library fails verification.
+          python3 scripts/package.py signable-libraries --payload .package-validation/payload |
+            while IFS= read -r -d '' library; do codesign --force --sign - "$library"; done
           codesign --force --sign - ".package-validation/payload/@@PRODUCT@@.bundle"
           codesign --verify --strict ".package-validation/payload/@@PRODUCT@@.bundle"
           python3 scripts/package.py inventory --payload .package-validation/payload --output .package-validation/payload/PROVENANCE.json

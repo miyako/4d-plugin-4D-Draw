@@ -446,6 +446,11 @@ class PipelineGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bundle_libraries"):
             generator.render({**config, "dependencies": []}, root=self.fixture)
 
+    def test_layout_job_seals_libraries_before_the_bundle(self):
+        workflow = generator.render(self.config, root=self.fixture)[".github/workflows/test.yml"].decode()
+        self.assertLess(workflow.index("package.py assemble"), workflow.index("package.py signable-libraries"))
+        self.assertLess(workflow.index("package.py signable-libraries"), workflow.index("codesign --force --sign - \".package"))
+
     def test_components_compile_and_ignore_outputs(self):
         config = {**self.config, "components": ["Component/Kit"]}
         files = generator.render(config, root=self.fixture)

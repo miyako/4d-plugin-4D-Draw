@@ -8,7 +8,7 @@
     ".github/plugin-pipeline.json": "a6aede67c210b66d355a621025832e7bde90371e3349f6b6bf0370ea10e4c037",
     ".github/workflows/bump-version.yml": "21a646243297ae8650bcbfc2c70abcae4ba73f977f116ced18bec83e67fe6607",
     ".github/workflows/release.yml": "e223ad6de673b6b3cd8b2a48c6ec03c6205f9da9db4fa26c1d2c49ed7c404596",
-    ".github/workflows/test.yml": "c9f4b75bafbcfab76f78a7fe6f0e9b0817e5b46b438de27afc5ebb55e8d35792",
+    ".github/workflows/test.yml": "36658422b6e773164acdf9bdf10e5dd460dd67ab72c7430cec5f090a7b72e1e8",
     ".gitignore": "02111d91d49fd8382a3e5e9533300a8db5be93888702b5100c24f8df386e674d",
     "scripts/PIPELINE-LICENSE.txt": "175cd6137569620511706709ace1afe98a52c5e6c23ce92b7b2318ab4a6819c5",
     "scripts/check_pipeline.py": "67df52fd6fef95e871362a2cfab7c90fccec4605d3da457c07cb60bda05a2abf",
