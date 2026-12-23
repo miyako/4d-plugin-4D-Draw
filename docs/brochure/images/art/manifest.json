@@ -1,0 +1,96 @@
+{
+  "$comment": "Generated illustrations of the brochure and the site. Decoration only: they show no product interface. Re-encoded to JPEG, quality 84. Generated on 2026-12-23.",
+  "service": "OpenRouter Image API (generate-image)",
+  "images": [
+    {
+      "file": "docs/brochure/images/art/cover.jpg",
+      "used_on": "brochure page 1, cover",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "cost_usd": 0.1,
+      "prompt": "Editorial 3D illustration for the cover of a drawing software brochure. In the lower half of the frame, elegant drafting shapes float in space: a large rounded amber tile, a translucent teal disc with fine engraved hatching, a coral triangle with softly rounded corners, and one long smooth royal blue ribbon curve that sweeps through all of them from left to right, with small white spherical control points and thin straight tangent handles attached to the curve like a vector drawing. A very faint fine drafting grid is engraved in the background. The upper half is calm empty dark navy space. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    },
+    {
+      "file": "docs/brochure/images/art/plan.jpg",
+      "used_on": "brochure page 2; site card 'Tied to your records'",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "1.5K",
+      "cost_usd": 0.07,
+      "prompt": "Editorial 3D illustration, wide banner. Everything of interest sits in the right half of the frame; the left half is calm, empty dark navy. On the right, an architectural floor plan rises out of a thin dark slab as low walls of frosted glass, seen from above at an angle; three rooms have softly glowing floors in teal, amber and coral, and a few simple ceramic furniture blocks stand inside. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    },
+    {
+      "file": "docs/brochure/images/art/paper.jpg",
+      "used_on": "brochure page 6; site card 'Files and printing'",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "1.5K",
+      "cost_usd": 0.07,
+      "prompt": "Editorial 3D illustration, wide banner. Everything of interest sits in the right half of the frame; the left half is calm, empty dark navy. On the right, small glowing cubes of data stream in and settle onto a large sheet of matte white paper that curls gently at one corner, where they become crisp flat coloured outlines of simple shapes: rectangles, a circle and a smooth curve. No writing on the paper. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    },
+    {
+      "file": "docs/brochure/images/art/continuity.jpg",
+      "used_on": "brochure page 7, compatibility",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "1.5K",
+      "cost_usd": 0.07,
+      "prompt": "Editorial 3D illustration, wide banner. Everything of interest sits in the right half of the frame; the left half is calm, empty dark navy. On the right, a single continuous smooth line links old and new: it begins as a pencil line drawn by a worn classic brass drawing compass on aged cream paper, then lifts off the paper and becomes a glowing ribbon of blue and teal glass that forms a perfect floating circle further right. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    },
+    {
+      "file": "docs/brochure/images/art/blocks.jpg",
+      "used_on": "brochure page 7, DrawKit; site card 'Drawing by code'",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "1.5K",
+      "cost_usd": 0.07,
+      "prompt": "Editorial 3D illustration, wide banner. Everything of interest sits in the right half of the frame; the left half is calm, empty dark navy. On the right, four rounded tiles in blue, teal, amber and coral stand in a row and are joined like a chain by slim glass connector rods; each tile carries one simple raised shape: a sphere, a cube, a five-pointed star and a cone. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    },
+    {
+      "file": "docs/brochure/images/art/folder.jpg",
+      "used_on": "brochure page 8",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "1.5K",
+      "cost_usd": 0.07,
+      "prompt": "Editorial 3D illustration, wide banner. In the centre, a single open folder made of frosted royal blue glass stands on a dark reflective surface; a rounded amber tile, a teal disc, a coral triangle and a smooth glass ribbon curve float gently out of it, evenly spaced to both sides. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    },
+    {
+      "file": "docs/brochure/images/art/back.jpg",
+      "used_on": "brochure page 8, background",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "cost_usd": 0.1,
+      "prompt": "Quiet abstract background for the back page of a brochure. A smooth, plain, very dark navy (#1B2A4A) gradient fills the frame, completely empty from the top down to the lowest quarter. Along the bottom edge only, three long thin glass ribbon curves in royal blue, teal and a hint of amber sweep gently from the left edge to the right edge, softly glowing, slightly out of focus. No grid, no straight lines, no text, no letters, no numbers, no logos, no user interface."
+    },
+    {
+      "file": "site/src/assets/art/hero.jpg",
+      "used_on": "site home page, background",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "2K",
+      "cost_usd": 0.1,
+      "prompt": "Editorial 3D illustration, very wide website header background. Along the right side and the lower edge, large softly lit drafting shapes float in deep space: a translucent teal disc with fine hatching, a rounded amber tile, a coral triangle with rounded corners, and a long royal blue glass ribbon curve with small white control points sweeping from the lower left to the upper right. The left and upper left are calm empty dark navy with a very faint engraved drafting grid. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    },
+    {
+      "file": "site/src/assets/art/pen.jpg",
+      "used_on": "site card 'An editor in your form'",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "1.5K",
+      "cost_usd": 0.07,
+      "prompt": "Editorial 3D illustration, wide banner. Everything of interest sits in the right half of the frame; the left half is calm, empty dark navy. On the right, a sleek ceramic fountain pen nib hovers and draws a thick smooth royal blue glass curve through the air; small white spherical control points sit on the curve with thin straight tangent handles, and an amber rounded square and a coral disc float behind it. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    },
+    {
+      "file": "site/src/assets/art/live.jpg",
+      "used_on": "site card 'Styles and live data'",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "1.5K",
+      "cost_usd": 0.07,
+      "prompt": "Editorial 3D illustration, wide banner. Everything of interest sits in the right half of the frame; the left half is calm, empty dark navy. On the right, a small architectural floor plan model seen from above at an angle: six square rooms separated by low frosted glass walls on a dark slab. Inside each room stands one vertical rounded glass gauge column filled with glowing light to a different height; the floors of the nearly empty rooms glow teal, the floors of the full rooms glow coral, one floor glows amber. A thin stream of tiny glowing particles flows from the upper right into the rooms. No dishes, no laboratory objects. Materials: frosted glass and soft matte ceramic with subtle inner glow. Colour palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no logos, no brand marks, no user interface, no screens."
+    }
+  ]
+}

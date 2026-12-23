@@ -10,6 +10,7 @@ Add `--lang ja` for one edition, `--shots` to draw the pictures again and `--pre
 
 - `template.html` and `brochure.css`: the pages
 - `strings/<lang>.json`: the text
-- `images/`: drawings and screens, all made by the plug-in through `tools/render_images.py`
+- `images/product/`: screens, made by the plug-in through `tools/render_images.py`
+- `images/art/`: illustrations for the cover and banners, generated with OpenRouter; `manifest.json` has each model, prompt and cost. They show no product interface, and the last page says they are generated
 
 The translations have not been reviewed by native speakers.

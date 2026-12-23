@@ -152,6 +152,24 @@ body { overflow-x: clip; }
 a.ct-card:hover { transform: translateY(-2px); border-color: var(--sl-color-accent); }
 .ct-card h3 { font-size: 1.05rem; margin: 0.75rem 0 0.4rem !important; color: var(--sl-color-white); }
 .ct-card p { margin: 0 !important; color: var(--sl-color-gray-3); font-size: 0.93rem; }
+.ct-card-art {
+  display: block;
+  width: calc(100% + 2.8rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 100% 50%;
+  margin: -1.4rem -1.4rem 0;
+  border-radius: var(--ct-radius) var(--ct-radius) 0 0;
+}
+.ct-card-art + .ct-icon { position: relative; margin-top: -1.2rem; box-shadow: 0 0 0 4px var(--ct-surface); }
+/* Five feature cards: two wide, then three. */
+@media (min-width: 50rem) {
+  .ct-features { grid-template-columns: repeat(6, 1fr); }
+  .ct-features > * { grid-column: span 2; }
+  .ct-features > :nth-child(-n + 2) { grid-column: span 3; }
+}
 .ct-icon {
   display: inline-grid;
   place-items: center;
